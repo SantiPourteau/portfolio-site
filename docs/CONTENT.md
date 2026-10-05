@@ -149,6 +149,18 @@ planning workflow.
 - Explore the GitHub organization: https://github.com/Bumbledesa
 - Architecture and case-study detail: add only after sanitized assets are ready.
 
+### TensorTonic Solutions
+
+**Ongoing individual practice - ML and AI foundations**
+
+A growing public record of verified, from-scratch implementations completed
+through TensorTonic study plans across machine learning and related AI fields.
+
+**Evidence action**
+
+- Inspect the verified solutions:
+  https://github.com/SantiPourteau/TensorTonic-Solutions
+
 **Before publication**
 
 - Confirm the preferred wording for Santiago's primary ownership.

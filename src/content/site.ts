@@ -33,10 +33,13 @@ type SiteContent = {
   };
   work: {
     title: string;
-    project: string;
-    category: string;
-    summary: string;
-    linkLabel: string;
+    projects: Array<{
+      project: string;
+      category: string;
+      summary: string;
+      linkLabel: string;
+      href: string;
+    }>;
   };
   education: {
     title: string;
@@ -106,11 +109,24 @@ export const siteContent: Record<Locale, SiteContent> = {
     },
     work: {
       title: "Selected work",
-      project: "Bumbledesa",
-      category: "Team academic project: distributed product engineering",
-      summary:
-        "A social-location product spanning a mobile app, an administration backoffice, specialized backend services, deployment infrastructure, testing, security, and distributed observability.",
-      linkLabel: "Explore the GitHub organization",
+      projects: [
+        {
+          project: "Bumbledesa",
+          category: "Team academic project: distributed product engineering",
+          summary:
+            "A social-location product spanning a mobile app, an administration backoffice, specialized backend services, deployment infrastructure, testing, security, and distributed observability.",
+          linkLabel: "Explore the GitHub organization",
+          href: "https://github.com/Bumbledesa",
+        },
+        {
+          project: "TensorTonic Solutions",
+          category: "Ongoing individual practice: ML and AI foundations",
+          summary:
+            "A growing public record of verified, from-scratch implementations completed through TensorTonic study plans across machine learning and related AI fields.",
+          linkLabel: "Inspect the verified solutions",
+          href: "https://github.com/SantiPourteau/TensorTonic-Solutions",
+        },
+      ],
     },
     education: {
       title: "Education",
@@ -216,11 +232,24 @@ export const siteContent: Record<Locale, SiteContent> = {
     },
     work: {
       title: "Proyectos destacados",
-      project: "Bumbledesa",
-      category: "Proyecto académico grupal: ingeniería de producto distribuido",
-      summary:
-        "Un producto social basado en ubicación que incluye una aplicación móvil, un backoffice de administración, servicios backend especializados, infraestructura de despliegue, testing, seguridad y observabilidad distribuida.",
-      linkLabel: "Explorar la organización en GitHub",
+      projects: [
+        {
+          project: "Bumbledesa",
+          category: "Proyecto académico grupal: ingeniería de producto distribuido",
+          summary:
+            "Un producto social basado en ubicación que incluye una aplicación móvil, un backoffice de administración, servicios backend especializados, infraestructura de despliegue, testing, seguridad y observabilidad distribuida.",
+          linkLabel: "Explorar la organización en GitHub",
+          href: "https://github.com/Bumbledesa",
+        },
+        {
+          project: "TensorTonic Solutions",
+          category: "Práctica individual en curso: fundamentos de ML e IA",
+          summary:
+            "Un registro público en crecimiento de implementaciones verificadas y escritas desde cero a través de los distintos planes de estudio de TensorTonic sobre machine learning y áreas relacionadas de IA.",
+          linkLabel: "Revisar las soluciones verificadas",
+          href: "https://github.com/SantiPourteau/TensorTonic-Solutions",
+        },
+      ],
     },
     education: {
       title: "Educación",

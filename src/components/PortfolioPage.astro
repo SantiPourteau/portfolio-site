@@ -87,12 +87,16 @@ const content = siteContent[lang];
       <p class="section-index">03</p>
       <div>
         <h2 id="work-title">{content.work.title}</h2>
-        <article class="project-card">
-          <p class="eyebrow">{content.work.category}</p>
-          <h3>{content.work.project}</h3>
-          <p>{content.work.summary}</p>
-          <a href="https://github.com/Bumbledesa">{content.work.linkLabel} <span aria-hidden="true">↗</span></a>
-        </article>
+        <div class="project-list">
+          {content.work.projects.map((project) => (
+            <article class="project-card">
+              <p class="eyebrow">{project.category}</p>
+              <h3>{project.project}</h3>
+              <p>{project.summary}</p>
+              <a href={project.href}>{project.linkLabel} <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
