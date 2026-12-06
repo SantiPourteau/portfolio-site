@@ -86,9 +86,9 @@ export const siteContent: Record<Locale, SiteContent> = {
     ],
     hero: {
       eyebrow: "AI Engineer",
-      headline: "Reliable AI, end to end.",
+      headline: "AI, from models to real-world systems.",
       supportingCopy:
-        "I design and implement end-to-end AI systems, from classical machine learning to agentic systems, bringing together data, models, rigorous evaluation, and production software to solve real-world problems.",
+        "I work across machine learning, computer vision, NLP, and AI agents, combining research and engineering to turn data into practical solutions. My experience spans AI consulting and the development of end-to-end systems, from data preparation and model evaluation to software integration. I’m also drawn to research and enjoy exploring new ideas and questions in AI.",
       workAction: "View selected work",
     },
     about: {
@@ -208,10 +208,10 @@ export const siteContent: Record<Locale, SiteContent> = {
       { href: "#contact", label: "Contacto" },
     ],
     hero: {
-      eyebrow: "Ingeniero de IA",
-      headline: "IA confiable, de punta a punta.",
+      eyebrow: "Ingeniería en IA",
+      headline: "IA, desde los modelos hasta los sistemas reales.",
       supportingCopy:
-        "Diseño e implemento sistemas de IA de punta a punta, desde machine learning clásico hasta sistemas agénticos, integrando datos, modelos, evaluación rigurosa y software de producción para resolver problemas reales.",
+        "Trabajo en machine learning, visión por computadora, procesamiento del lenguaje natural y agentes de IA, combinando investigación e ingeniería para transformar datos en soluciones prácticas. Mi experiencia abarca consultoría en IA y desarrollo de sistemas de punta a punta, desde la preparación de datos y la evaluación de modelos hasta su integración en software. También me interesa la investigación y disfruto explorar nuevas ideas y preguntas en inteligencia artificial.",
       workAction: "Ver proyectos destacados",
     },
     about: {
