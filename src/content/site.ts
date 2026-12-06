@@ -119,6 +119,14 @@ export const siteContent: Record<Locale, SiteContent> = {
           href: "https://github.com/Bumbledesa",
         },
         {
+          project: "Convolutional Kolmogorov-Arnold Networks",
+          category: "Collaborative research: deep learning and computer vision",
+          summary:
+            "Repository for the research paper I co-authored on convolutional KANs, exploring learnable nonlinear functions in convolutional layers.",
+          linkLabel: "Explore the GitHub repository",
+          href: "https://github.com/AntonioTepsich/Convolutional-KANs",
+        },
+        {
           project: "TensorTonic Solutions",
           category: "Ongoing individual practice: ML and AI foundations",
           summary:
@@ -240,6 +248,14 @@ export const siteContent: Record<Locale, SiteContent> = {
             "Un producto social basado en ubicación que incluye una aplicación móvil, un backoffice de administración, servicios backend especializados, infraestructura de despliegue, testing, seguridad y observabilidad distribuida.",
           linkLabel: "Explorar la organización en GitHub",
           href: "https://github.com/Bumbledesa",
+        },
+        {
+          project: "Convolutional Kolmogorov-Arnold Networks",
+          category: "Investigación colaborativa: deep learning y visión por computadora",
+          summary:
+            "Repositorio del paper que coescribí sobre KANs convolucionales, que exploran funciones no lineales entrenables en capas convolucionales.",
+          linkLabel: "Explorar el repositorio en GitHub",
+          href: "https://github.com/AntonioTepsich/Convolutional-KANs",
         },
         {
           project: "TensorTonic Solutions",
