@@ -187,8 +187,7 @@ selected-work section until Santiago chooses to revisit it.
 
 **Ingeniería en Inteligencia Artificial - in progress**
 
-Coursework expected to be completed in November 2026. Thesis defense planned for
-February or March 2027.
+Coursework completed. Thesis defense planned for mid-2027.
 
 The degree combines mathematical and algorithmic foundations with classical
 machine learning, deep learning, computer vision, natural language processing,

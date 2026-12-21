@@ -142,7 +142,7 @@ export const siteContent: Record<Locale, SiteContent> = {
       degree: "Artificial Intelligence Engineering",
       status: "In progress",
       timeline:
-        "Coursework is expected to be completed in November 2026, with the thesis defense planned for February or March 2027.",
+        "Coursework completed; thesis defense planned for mid-2027.",
       summary:
         "Coursework combines mathematical and algorithmic foundations with classical machine learning, deep learning, computer vision, natural language processing, reinforcement learning, autonomous robotics, data systems, software engineering, cybersecurity, and responsible AI.",
       practice:
@@ -273,7 +273,7 @@ export const siteContent: Record<Locale, SiteContent> = {
       degree: "Ingeniería en Inteligencia Artificial",
       status: "En curso",
       timeline:
-        "Finalización de materias prevista para noviembre de 2026 y defensa de tesis planificada para febrero o marzo de 2027.",
+        "Cursada finalizada; defensa de tesis planificada para mediados de 2027.",
       summary:
         "La carrera combina fundamentos matemáticos y algorítmicos con machine learning clásico, deep learning, visión por computadora, procesamiento del lenguaje natural, aprendizaje por refuerzo, robótica autónoma, sistemas de datos, ingeniería de software, ciberseguridad e IA responsable.",
       practice:
