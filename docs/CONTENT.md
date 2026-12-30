@@ -206,7 +206,10 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
   on the two pages that embed it.
 
 Status: RL racing and webcam restyle are in place in both languages, awaiting
-Santiago's review of the copy. Sketch to landscape is not integrated yet.
+Santiago's review of the copy. Sketch to landscape is in the `demos/integration`
+branch as an unlisted, unindexed page (`listed: false` in `src/content/demos.ts`:
+no home-page card, `noindex`, not in the sitemap), awaiting Santiago's hands-on
+test, his confirmation of the licences and his approval of the texts.
 
 ## Education
 

@@ -42,6 +42,7 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
   description={copy.summary}
   skipLabel={siteContent[lang].accessibility.skipToContent}
   pagePath={`demos/${demo.slug}/`}
+  noindex={demo.listed === false}
 >
   <SiteHeader lang={lang} pagePath={`demos/${demo.slug}/`} />
 

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sketch2landscape</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 data-text="pageTitle"></h1>
+
+      <section id="demo" data-state="loading">
+        <p data-text="demoIntro"></p>
+        <p class="note" data-text="privacy"></p>
+
+        <h2 class="label" id="examples-title" data-text="examplesLabel"></h2>
+        <div class="examples" data-role="examples" role="group" aria-labelledby="examples-title"></div>
+
+        <div class="panels">
+          <section aria-labelledby="map-title">
+            <h2 id="map-title" data-text="mapTitle"></h2>
+            <div class="paint-area">
+              <canvas data-role="map" class="map" width="64" height="64" role="img" data-label="mapCanvasLabel"></canvas>
+              <div class="cursor" data-role="cursor" hidden></div>
+            </div>
+            <fieldset class="brushes" data-role="brushes">
+              <legend data-text="brushesLabel"></legend>
+            </fieldset>
+            <label class="size">
+              <span class="label" data-text="sizeLabel"></span>
+              <input type="range" data-role="size" min="1" max="12" step="0.5" value="5" />
+            </label>
+            <div class="tools">
+              <button type="button" class="secondary" data-role="fill" data-text="fill"></button>
+              <button type="button" class="secondary" data-role="undo" data-text="undo" disabled></button>
+              <button type="button" class="secondary" data-role="reset" data-text="reset"></button>
+            </div>
+          </section>
+
+          <section class="result" aria-labelledby="output-title">
+            <h2 id="output-title" data-text="outputTitle"></h2>
+            <figure>
+              <canvas data-role="output" class="output" width="256" height="256" role="img"></canvas>
+              <figcaption data-role="caption"></figcaption>
+            </figure>
+            <div class="run">
+              <progress data-role="progress" value="0" max="1" aria-hidden="true"></progress>
+              <p class="counters"><span data-role="step"></span><span data-role="timing"></span></p>
+              <p class="state" data-role="state" role="status"></p>
+              <button type="button" class="generate" data-role="generate" data-text="generate" disabled></button>
+              <div class="settings pending" data-role="settings">
+                <fieldset data-role="steps" hidden>
+                  <legend data-text="stepsLabel"></legend>
+                </fieldset>
+                <fieldset aria-describedby="noise-hint">
+                  <legend data-text="noiseLabel"></legend>
+                  <label><input type="radio" name="noise" value="new" checked /><span data-text="noiseNew"></span></label>
+                  <label><input type="radio" name="noise" value="same" /><span data-text="noiseSame"></span></label>
+                </fieldset>
+                <p class="note" id="noise-hint" data-text="noiseHint"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="about" aria-labelledby="about-title">
+          <h2 class="label" id="about-title" data-text="aboutTitle"></h2>
+          <p class="note" data-text="dataSource"></p>
+          <p class="note" data-text="dataLicenses"></p>
+          <p class="note" data-text="dataMaps"></p>
+          <p class="note" data-text="dataPeople"></p>
+          <p class="note">
+            <span data-text="creditsIntro"></span>
+            <a href="credits/coco_landscape_manifest_land60.csv" data-text="creditsCoco"></a>,
+            <a href="credits/openimages_pc_manifest.csv" data-text="creditsOpenImages"></a>.
+          </p>
+          <p class="note">
+            <span data-text="weightsLicense"></span>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+          </p>
+          <p class="note" data-text="authorship"></p>
+        </section>
+      </section>
+
+      <section id="toy" aria-labelledby="toy-title">
+        <h2 id="toy-title" data-text="toyTitle"></h2>
+        <p data-text="toyIntro"></p>
+        <figure>
+          <canvas role="img" data-label="canvasLabel"></canvas>
+          <figcaption>
+            <span class="key key-points" data-text="legendPoints"></span>
+            <span class="key key-target" data-text="legendTarget"></span>
+            <span class="readout">
+              <span data-role="status" role="status"></span>
+              <span data-role="timing"></span>
+            </span>
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <fieldset>
+            <legend data-text="stepsLabel"></legend>
+            <label><input type="radio" name="steps" value="1" /><span>1</span></label>
+            <label><input type="radio" name="steps" value="2" /><span>2</span></label>
+            <label><input type="radio" name="steps" value="4" /><span>4</span></label>
+            <label><input type="radio" name="steps" value="8" /><span>8</span></label>
+            <label><input type="radio" name="steps" value="32" checked /><span>32</span></label>
+          </fieldset>
+          <button type="button" data-role="play" data-text="play" disabled></button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

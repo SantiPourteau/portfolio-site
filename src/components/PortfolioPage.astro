@@ -85,7 +85,7 @@ const ui = demosUi[lang];
         <h2 id="demos-title">{ui.sectionTitle}</h2>
         <p>{ui.sectionIntro}</p>
         <div class="demo-list">
-          {demos.map((demo) => (
+          {demos.filter((demo) => demo.listed !== false).map((demo) => (
             <article class="demo-card">
               <a class="demo-card-poster" href={demoPath(lang, demo.slug)} tabindex="-1" aria-hidden="true">
                 <Image src={demo.poster} alt="" widths={[480, 960]} sizes="(max-width: 48rem) 100vw, 30rem" />

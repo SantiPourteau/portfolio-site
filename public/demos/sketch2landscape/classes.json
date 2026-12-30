@@ -1,0 +1,66 @@
+[
+  {
+    "color": "#8ecaf0",
+    "index": 0,
+    "key": "sky",
+    "label_en": "Sky",
+    "label_es": "Cielo",
+    "paintable": true
+  },
+  {
+    "color": "#806c88",
+    "index": 1,
+    "key": "mountain",
+    "label_en": "Mountain",
+    "label_es": "Monta\u00f1a",
+    "paintable": true
+  },
+  {
+    "color": "#1d5fb8",
+    "index": 2,
+    "key": "water",
+    "label_en": "Water",
+    "label_es": "Agua",
+    "paintable": true
+  },
+  {
+    "color": "#185c32",
+    "index": 3,
+    "key": "trees",
+    "label_en": "Trees",
+    "label_es": "\u00c1rboles",
+    "paintable": true
+  },
+  {
+    "color": "#8cc84a",
+    "index": 4,
+    "key": "grass",
+    "label_en": "Grass",
+    "label_es": "Pasto",
+    "paintable": true
+  },
+  {
+    "color": "#f6f9ff",
+    "index": 5,
+    "key": "snow",
+    "label_en": "Snow",
+    "label_es": "Nieve",
+    "paintable": true
+  },
+  {
+    "color": "#deb268",
+    "index": 6,
+    "key": "sand",
+    "label_en": "Sand or soil",
+    "label_es": "Arena o tierra",
+    "paintable": true
+  },
+  {
+    "color": "#3a363c",
+    "index": 7,
+    "key": "other",
+    "label_en": "Other",
+    "label_es": "Otro",
+    "paintable": false
+  }
+]

@@ -17,3 +17,8 @@
 /es/demos/webcam-restyle/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
+
+# Sketch to landscape runs on one thread and needs no isolation. Like the folder above, it is
+# embedded by the site's demo pages and stays out of search results itself.
+/demos/sketch2landscape/*
+  X-Robots-Tag: noindex

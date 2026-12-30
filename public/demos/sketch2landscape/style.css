@@ -1,0 +1,447 @@
+:root {
+  color-scheme: light dark;
+  --background: #fbfbf9;
+  --surface: #ffffff;
+  --text: #1d2327;
+  --muted: #5d676e;
+  --border: #d9dcd8;
+  --accent: #1f6f8b;
+  --on-accent: #ffffff;
+  --target: #c9a27a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #14181a;
+    --surface: #1b2023;
+    --text: #e8ebec;
+    --muted: #9aa5ab;
+    --border: #343c40;
+    --accent: #6fc0dc;
+    --on-accent: #10202a;
+    --target: #a97f55;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+p {
+  max-width: 40rem;
+  margin: 0 0 1.25rem;
+}
+
+figure {
+  margin: 0 0 1rem;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 66 / 49;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.key::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+}
+
+.key-points::before {
+  background: var(--accent);
+}
+
+.key-target::before {
+  background: var(--target);
+}
+
+.readout {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+fieldset {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+fieldset label {
+  position: relative;
+}
+
+fieldset input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+fieldset span,
+button {
+  display: block;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+  text-align: center;
+}
+
+fieldset input:checked + span,
+button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+fieldset input:focus-visible + span,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  min-width: 8rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Main demo */
+
+#demo {
+  /* 4 screen pixels per pixel of a 64 px image, 2 of a 128 px one and 1 of a 256 px one: larger,
+     it only looks blurrier. */
+  --output-size: 256px;
+  margin-bottom: 3.5rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.note,
+.label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: normal;
+}
+
+.about {
+  margin-top: 2rem;
+}
+
+.about h2 {
+  font-weight: 600;
+}
+
+.about .note {
+  margin-bottom: 0.6rem;
+}
+
+.about a {
+  color: var(--accent);
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  /* Room for the thumbnails before their data arrives. */
+  min-height: 9.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.examples button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+#demo canvas {
+  aspect-ratio: 1;
+}
+
+.examples canvas {
+  border: 0;
+  border-radius: 3px;
+}
+
+.examples canvas,
+.map {
+  /* The cells of the map are what the model receives. */
+  image-rendering: pixelated;
+}
+
+.panels {
+  display: grid;
+  /* The output has a fixed size; the map takes the rest. */
+  grid-template-columns: minmax(0, 1fr) var(--output-size);
+  gap: 2rem 1.5rem;
+}
+
+.paint-area {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+/* Enlarged and sharpened before it is drawn (`enlargeSharpened`), and smoothed if the browser has
+   to scale it: as squares, the edges of the enlarged pixels would stand out more than the image.
+   The outline, unlike a border, takes nothing from its size. */
+.output {
+  width: var(--output-size);
+  max-width: 100%;
+  border: 0;
+  outline: 1px solid var(--border);
+}
+
+.map {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cursor {
+  position: absolute;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  outline: 1px solid #00000099;
+  pointer-events: none;
+}
+
+.brushes {
+  flex-wrap: wrap;
+}
+
+.brushes span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+}
+
+.swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #00000040;
+  border-radius: 3px;
+}
+
+.size {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.size input {
+  flex: 1;
+  min-width: 0;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.examples button,
+.secondary {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.secondary {
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .examples button:hover,
+  .secondary:hover:enabled {
+    border-color: var(--accent);
+  }
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 0.6rem 0 0.4rem;
+  border: 0;
+  border-radius: 2px;
+  appearance: none;
+  background: var(--border);
+}
+
+progress::-webkit-progress-bar {
+  border-radius: 2px;
+  background: var(--border);
+}
+
+progress::-webkit-progress-value {
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+progress::-moz-progress-bar {
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Fixed heights: the text changes while the image is generated and must not move the page. */
+.counters {
+  display: grid;
+  grid-auto-rows: 1.4rem;
+  height: 2.8rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.state {
+  min-height: 2.9rem;
+  margin: 0.3rem 0 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.generate {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.settings {
+  display: grid;
+  gap: 1rem;
+}
+
+.settings fieldset {
+  flex-wrap: wrap;
+}
+
+.settings .note {
+  margin: -0.5rem 0 0;
+}
+
+.pending {
+  visibility: hidden;
+}
+
+@media (max-width: 40rem) {
+  main {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .examples {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Below the map: the image beside its controls. */
+  .result {
+    display: grid;
+    grid-template-columns: var(--output-size) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .result h2 {
+    grid-column: 1 / -1;
+  }
+
+  .result progress {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  .result {
+    display: block;
+  }
+
+  .result figure {
+    width: var(--output-size);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
