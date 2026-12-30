@@ -1,15 +1,13 @@
 ---
 title: "La teoría detrás de los seis pilotos"
-description: "Qué problema matemático resuelve un auto que aprende a dar una vuelta, qué aprende cada uno de los seis métodos y con qué señal, y qué puede y qué no puede afirmarse de sus resultados."
+description: "Qué aprende cada uno de los seis métodos y con qué señal, qué se eligió en este proyecto, y qué puede y qué no puede afirmarse de sus resultados."
 ---
 
-**Qué vas a poder explicar después de leer esto.** Por qué manejar se puede plantear como un proceso de decisión de Markov. Por qué una recompensa razonable puede premiar algo absurdo. Qué distingue a una tabla de Q, una estrategia evolutiva, DQN y PPO. Qué controla el λ de GAE. Por qué se publica la corrida mediana en el último checkpoint. Y qué fallas quedaron sin causa establecida. Los resultados están en el relato; acá está el porqué.
+**Qué vas a poder explicar después de leer esto.** Por qué manejar se puede plantear como un proceso de decisión de Markov. Qué distingue a una tabla de Q, una estrategia evolutiva, DQN y PPO. Qué controla el λ de GAE. Por qué se publica la corrida mediana en el último checkpoint. Y qué fallas quedaron sin causa establecida. Los resultados están en el relato; acá está el porqué.
 
 Los recuadros "En este proyecto" contienen lo que se eligió y se midió. Fuera de ellos hay solo teoría general, con ejemplos de números inventados para hacer la cuenta a mano.
 
-## El problema como proceso de decisión
-
-### Estado, acción, recompensa
+## Estado, acción, recompensa
 
 Un auto mira, elige, se mueve y recibe un puntaje. Nadie le dice cuál era la acción correcta: solo cuánto valió lo que pasó.
 
@@ -30,190 +28,13 @@ El piloto maneja solo con esos once números. La recompensa se usa para entrenar
 
 **En este proyecto**
 
-El simulador guarda posición, rumbo y velocidad. El piloto recibe once números: nueve distancias a los bordes, la velocidad y una bandera de asfalto. Elige una de nueve acciones (tres de volante por tres de pedales) cada 50 ms. La transición es determinista: el azar del entrenamiento está en la inicialización, las largadas, la exploración y el muestreo. Los documentos no justifican esos ángulos, esa frecuencia ni ese conjunto de acciones.
+El simulador guarda posición, rumbo y velocidad. El piloto recibe once números: nueve distancias a los bordes, la velocidad y una bandera de asfalto. No ve su posición, su rumbo absoluto, el tiempo ni la línea de meta. Elige una de nueve acciones (tres de volante por tres de pedales) cada 50 ms. La transición es determinista: el azar del entrenamiento está en la inicialización, las largadas, la exploración y el muestreo. Los documentos no justifican esos ángulos, esa frecuencia ni ese conjunto de acciones.
 
 </aside>
 
-<!-- fuente: src/rl_racing/physics.py:3-32,46-53 / sim.py:246-256 / params.json:2-13 / hoja de hechos, secciones 1 y 8.10 -->
+<!-- fuente: src/rl_racing/physics.py:3-32,46-53 / sim.py:246-256 / params.json:2-13 / HANDOFF.md:962-966 / hoja de hechos, secciones 1, 8.7 y 8.10 -->
 
-### Retorno y descuento
-
-Conviene perder un poco ahora si evita perder mucho después. El descuento fija cuánto pesa ese después.
-
-Ejemplo: tres pasos con recompensas 0,5, 0,8 y −1,5 (el auto avanza bien y termina en el pasto). Con $\gamma = 0{,}99$, la suma es:
-
-$$0{,}5 + 0{,}99 \cdot 0{,}8 + 0{,}99^2 \cdot (-1{,}5) \approx -0{,}178$$
-
-Si $r_t$ es la recompensa que sigue a la decisión $t$, el **retorno** es:
-
-$$G_t = \sum_{k=0}^{\infty} \gamma^k\, r_{t+k}$$
-
-Una recompensa constante $r$ acumula $r/(1-\gamma)$. Por eso $1/(1-\gamma)$ se lee como un horizonte efectivo, en pasos.
-
-<aside class="project-note">
-
-**En este proyecto**
-
-Q-learning, DQN y PPO usan $\gamma = 0{,}99$: 100 decisiones, o 5 s de horizonte. La estrategia evolutiva suma sin descontar. En el ajuste se probaron 0,995 en PPO y 0,95 en Q-learning, con una semilla; ninguno pasó de etapa.
-
-</aside>
-
-<!-- fuente: methods/qlearning.py:30 / methods/dqn.py:43 / methods/ppo.py:54 / methods/cem.py:294-315 / docs/results/tuning.md:47,69 / 5 s: derivado -->
-
-### Observar no es conocer el estado
-
-Dos rectas iguales producen los mismos rayos, aunque una termine en una horquilla y la otra no. Para quien solo ve los rayos son la misma situación.
-
-Cuando la observación $o$ no determina el estado, el problema es un MDP **parcialmente observable**. En general, la política óptima necesita la historia o un resumen de ella (Kaelbling et al., 1998). Una que solo mira $o_t$ pierde esa garantía. En lo que sigue se escribe $s$ aunque la entrada sea una observación.
-
-<aside class="project-note">
-
-**En este proyecto**
-
-El piloto no ve su posición, su rumbo absoluto, el tiempo ni la línea de meta. Visto así, el problema es parcialmente observable. Es una lectura teórica de esta página: el proyecto no trató el tema.
-
-</aside>
-
-<!-- fuente: sim.py:246-256 / HANDOFF.md:962-966 / hoja de hechos, secciones 1 y 8.7 -->
-
-### Cortar no es terminar
-
-Se acaba el tiempo mientras el auto va a fondo. El episodio se cortó, pero la recta sigue. Si el algoritmo anota "después no hay nada", aprende que esa recta vale poco.
-
-Ejemplo: en el último paso, $r = 0{,}6$, y la situación siguiente vale 40. Tratado como corte, el objetivo es $0{,}6 + 0{,}99 \cdot 40 = 40{,}2$. Tratado como final, es 0,6.
-
-Completar el retorno con un valor estimado se llama **bootstrap**. En un estado **terminal** no corresponde, porque el futuro vale cero. En un **truncamiento** sí, cuando el límite de tiempo es una comodidad del entrenamiento y no parte de la tarea. Si el límite fuera parte de la tarea, el tiempo restante debería entrar en la observación (Pardo et al., 2018).
-
-<aside class="project-note">
-
-**En este proyecto**
-
-No hay estados terminales: ni salir del asfalto ni cruzar la meta terminan el episodio. Los tres métodos que estiman valores hacen siempre bootstrap, desde la observación previa al reinicio. Los episodios duran 60 s, salvo en PPO, que entrena con 10 s. Ese valor se eligió bajo una recompensa anterior, con la que 60 s no funcionaba; después se probó 30 y quedó 10.
-
-</aside>
-
-<!-- fuente: env.py:17,80 / methods/qlearning.py:115-120 / methods/dqn.py:10-15 / methods/ppo.py:9-13,60-62 / HANDOFF.md:959-966,1576-1577 -->
-
-## Política y valor
-
-Una **política** $\pi(a \mid s)$ dice con qué probabilidad se elige cada acción. Para mejorarla hay que comparar lo que vale una situación con lo que vale cada acción en ella.
-
-Ejemplo: antes de una curva, acelerar vale 12, soltar 11 y frenar 7. Si la política las elige con probabilidades 0,5, 0,3 y 0,2, la situación vale $0{,}5 \cdot 12 + 0{,}3 \cdot 11 + 0{,}2 \cdot 7 = 10{,}7$. Acelerar está 1,3 por encima de lo habitual; frenar, 3,7 por debajo.
-
-Esas tres cantidades son el **valor de estado**, el **valor de acción** y la **ventaja**:
-
-$$V^\pi(s) = \mathbb{E}_\pi[G_t \mid s_t = s], \qquad Q^\pi(s,a) = \mathbb{E}_\pi[G_t \mid s_t = s, a_t = a], \qquad A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s)$$
-
-El retorno es la primera recompensa más el retorno que sigue. De ahí sale la **ecuación de Bellman**, y su versión óptima (Sutton y Barto, 2018):
-
-$$V^\pi(s) = \mathbb{E}\big[r + \gamma V^\pi(s')\big], \qquad Q^*(s,a) = \mathbb{E}\big[r + \gamma \max_{a'} Q^*(s',a')\big]$$
-
-La segunda es la base de los métodos de valor: si se conoce $Q^*$, manejar bien es elegir la acción de mayor $Q^*$.
-
-<aside class="project-note">
-
-**En este proyecto**
-
-Q-learning y DQN aprenden $Q$ y eligen el máximo. PPO aprende $\pi$ y $V$ en dos redes separadas. La estrategia evolutiva aprende una política sin estimar valores.
-
-</aside>
-
-<!-- fuente: methods/qlearning.py:100-134 / methods/dqn.py:108-150 / methods/ppo.py:111-128 / methods/cem.py:109-134 -->
-
-## La recompensa y su diseño
-
-### Se optimiza lo que se escribe
-
-Si se paga cada metro hacia adelante y no se cobra el regreso, lo rentable es ir y volver. No hay trampa: es la solución del problema tal como se escribió.
-
-Se llama ***reward hacking*** a una solución que maximiza la función escrita y contradice la intención de quien la diseñó (Amodei et al., 2016). Un caso clásico, relatado por Ng et al. (1999), es una bicicleta simulada que cobraba por acercarse a la meta y no pagaba por alejarse: aprendió a andar en círculos.
-
-Ejemplo: un auto avanza 5 unidades por el asfalto y las desanda por el pasto en 4 pasos. Si solo cuenta el asfalto, el ciclo paga +5 y conviene repetirlo. Si el avance lleva signo, paga $5 - 5 = 0$. Con una penalidad de 2 por paso en el pasto, paga −8.
-
-Una defensa es pagar diferencias de un potencial $\Phi$, una función del estado. Sin descuento, los ciclos se cancelan solos. La forma general que conserva la política óptima al sumarse a una recompensa dada es (Ng et al., 1999):
-
-$$F(s, s') = \gamma\,\Phi(s') - \Phi(s)$$
-
-### Cinco versiones
-
-<aside class="project-note">
-
-**En este proyecto**
-
-La recompensa pasó por cinco versiones (evidencia en el relato). Cada falla ilustra un mecanismo:
-
-1. **Avance menos un costo por paso.** Si todos los episodios duran lo mismo, se resta la misma constante a todas las políticas y su orden no cambia. Es un argumento, no un experimento.
-2. **Avance en cualquier lado.** El avance es el de la proyección sobre la línea central. Un auto que se aleja por el pasto puede seguir moviendo esa proyección. Se paga la sombra, no el recorrido.
-3. **Avance solo en el asfalto.** Volver por el pasto es gratis: aparece el ciclo de la bicicleta.
-4. **Solo terreno nuevo.** Cierra los ciclos, pero el pago depende de una marca de lo ya recorrido. No se rompió: se rechazó.
-5. **Avance con signo menos una penalidad por paso que termina en el pasto.** Es la que se usó: $r = \Delta/1{,}6 - 2 \cdot [\text{pasto}]$. $\Delta$ es el avance en metros y 1,6 m es lo que se recorre en una decisión a velocidad terminal.
-
-</aside>
-
-<!-- fuente: HANDOFF.md:1148-1159 / README.md:202-203 / rewards.py:29-55 / v3 y la bicicleta: analogía de esta página -->
-
-<figure>
-
-![Pista vista desde arriba. El auto sale recto de una curva y sigue por el pasto. Desde cinco posiciones, una línea punteada llega al punto más cercano de la línea central, y esos puntos avanzan por la curva aunque el auto se aleja.](./theory-figures/projection.es.svg)
-
-<figcaption>
-
-La recompensa 2 paga el tramo que barre la proyección sobre la línea central, aunque el auto se aleje. Esquema, no a escala.
-
-</figcaption>
-</figure>
-
-### Qué puede percibir el auto
-
-Si una misma situación paga 1 la primera vez y 0 la segunda, y nada en la entrada distingue las dos, la mejor estimación única es 0,5: equivocada siempre. Una recompensa que depende de algo no observado agrega ruido que la política no puede explicar.
-
-<aside class="project-note">
-
-**En este proyecto**
-
-La versión 4 se descartó por un principio de Santiago: la recompensa solo depende de lo que el auto puede percibir. El piloto no distingue terreno nuevo de repetido. Por lo mismo se descartó terminar el episodio en la meta, que no ve.
-
-Hay un matiz. El avance con signo tampoco está entre las once entradas: el simulador lo calcula con la línea central. La diferencia es que depende de la transición actual y no de la historia del episodio.
-
-</aside>
-
-<!-- fuente: HANDOFF.md:959-966 / rewards.py:37-45 / sim.py:212-216,246-256 / el matiz es lectura de esta página, no está en los documentos -->
-
-### Cuánto cobrar por el pasto
-
-Si una conducta avanza $P$ y pasa $n$ pasos en el pasto, con penalidad $c$ su neto es $P - c\,n$. Empata contra una alternativa de neto $B$ cuando:
-
-$$c^* = \frac{P - B}{n}$$
-
-El umbral depende de la alternativa.
-
-<aside class="project-note">
-
-**En este proyecto**
-
-La conducta problemática era un rulo que corta la horquilla por el interior: 490 unidades de avance y 314 pasos en el pasto. Contra **quedarse quieto** ($B = 0$) empata en $490/314 \approx 1{,}56$. Contra **manejar lento y limpio** ($B = 173$) empata en $(490-173)/314 \approx 1{,}01$. Con penalidad 1, el rulo gana por poco: 176 contra 173. Con 2, pierde contra ambos: −138.
-
-El cálculo repuntúa corridas guardadas, ninguna optimizada para la versión 5. Además, una penalidad grande puede volver tímido al agente: la búsqueda evolutiva sin ajustar terminó estacionada en sus dos semillas. Ese mecanismo se leyó en los registros; no se probó con una ablación.
-
-</aside>
-
-<!-- fuente: HANDOFF.md:1161-1179,1217-1222,1243-1247 / 1,01: derivado de la misma tabla -->
-
-### Una galería con predicciones refutadas
-
-Una recompensa mal especificada no siempre se explota. Hace falta que la conducta indeseada rinda más que la deseada **en ese entorno**, y que el algoritmo la encuentre.
-
-<aside class="project-note">
-
-**En este proyecto**
-
-Se entrenó PPO con cuatro recompensas defectuosas y una predicción escrita antes de cada una, con tres semillas por recompensa. Se confirmó una: si solo se castiga el pasto, el auto se queda quieto. Pagar velocidad, cruces de puerta o avance sin penalidad terminó en vueltas normales. Esas tres predicciones quedaron **refutadas** al final del entrenamiento.
-
-La explicación documentada es que el pasto frena y volver a la misma puerta tarda más que seguir hasta la próxima. En esta pista, entonces, la vuelta sería lo que más paga. Es una lectura, no una demostración del óptimo. Tampoco muestra que PPO resista el *reward hacking*. Al 10 % del entrenamiento esos autos sí andaban por el pasto (ver el relato y sus salvedades).
-
-</aside>
-
-<!-- fuente: HANDOFF.md:601-619,648-654,1416-1443 / rewards.py:58-96 -->
+El diseño de la recompensa y sus cinco versiones están en [el relato](/es/demos/rl-racing/#account).
 
 ## Seis métodos, una escalera
 
@@ -234,21 +55,21 @@ Qué aprende cada método y con qué señal. El orden es conceptual, no de resul
 
 Una política al azar mide cuánto se consigue sin saber nada. Una regla escrita a mano, cuánto se consigue sin datos.
 
-Ejemplo de regla: para poder detenerse en $d$ metros con desaceleración $b$, la velocidad máxima es $v = \sqrt{2\,b\,d}$. Con $d = 10$ m y $b = 12{,}8$ m/s², da 16 m/s.
+Por ejemplo, para poder detenerse en $d$ metros con desaceleración $b$, la velocidad máxima es $v = \sqrt{2\,b\,d}$.
 
 <aside class="project-note">
 
 **En este proyecto**
 
-El aleatorio sortea una de las nueve acciones con igual probabilidad. La heurística dobla hacia el lado con más lugar y usa esa regla de frenado, con el 80 % del freno del auto y 3 m de margen. Sus constantes se eligieron con 16 evaluaciones a mano sobre la misma pista. Ninguno de los dos aprende.
+El aleatorio sortea una de las nueve acciones con igual probabilidad. La heurística dobla hacia el lado con más lugar y usa esa regla de frenado, con el 80 % del freno del auto y 3 m de margen. Sus constantes se eligieron con 16 evaluaciones a mano sobre la misma pista.
 
 </aside>
 
-<!-- fuente: methods/random.py:21-33 / methods/heuristic.py:1-15,59-77 / 0,8 x 16 m/s² = 12,8: derivado de params.json -->
+<!-- fuente: methods/random.py:21-33 / methods/heuristic.py:1-15,59-77 -->
 
 ### Q-learning tabular: una planilla de valores
 
-Una planilla tiene una fila por situación y una columna por acción. Después de cada paso se corrige una celda hacia lo que acaba de pasar.
+Una planilla tiene una fila por situación y una columna por acción. Cada celda estima $Q(s,a)$, el retorno esperado al elegir $a$ en $s$; $Q^*$ es ese valor si después se elige siempre lo mejor. Después de cada paso se corrige una celda hacia lo que acaba de pasar.
 
 Ejemplo: la celda vale 10, se recibe $r = 0{,}6$ y la mejor celda de la fila siguiente vale 10. El objetivo es $0{,}6 + 0{,}99 \cdot 10 = 10{,}5$. Con tasa $\alpha = 0{,}1$, la celda pasa a $10 + 0{,}1 \cdot 0{,}5 = 10{,}05$.
 
@@ -304,10 +125,22 @@ Cada miembro maneja un episodio de 60 s desde un único punto de largada, y su p
 
 Una planilla no sabe que 7,9 m y 8,1 m se parecen. Una red puede generalizar: recibe la observación y devuelve un valor por acción. A cambio, corregir una situación modifica otras.
 
-Aproximar con una red, hacer bootstrap y aprender *off-policy* puede volver inestable el aprendizaje. Sutton y Barto (2018, sección 11.3) llaman a esa combinación la "tríada mortal". Contra la inestabilidad, DQN agrega dos piezas (Mnih et al., 2015):
+Aproximar con una red, hacer **bootstrap** (completar el retorno con un valor estimado) y aprender *off-policy* puede volver inestable el aprendizaje. Sutton y Barto (2018, sección 11.3) llaman a esa combinación la "tríada mortal". Contra la inestabilidad, DQN agrega dos piezas (Mnih et al., 2015):
 
 - **Memoria de repetición** (*replay*). Las transiciones se guardan y se entrena con muestras al azar. Rompe la correlación entre pasos consecutivos y reutiliza datos.
 - **Red objetivo.** El objetivo se calcula con una copia $\bar\theta$ que se actualiza cada tanto, para no perseguir un blanco móvil.
+
+Al calcular el objetivo, un corte por tiempo no es un final. En un estado **terminal** no corresponde hacer bootstrap, porque el futuro vale cero. En un **truncamiento** sí, cuando el límite de tiempo es una comodidad del entrenamiento y no parte de la tarea (Pardo et al., 2018).
+
+<aside class="project-note">
+
+**En este proyecto**
+
+No hay estados terminales: ni salir del asfalto ni cruzar la meta terminan el episodio. Los tres métodos que estiman valores hacen siempre bootstrap, desde la observación previa al reinicio. Los episodios duran 60 s, salvo en PPO, que entrena con 10 s.
+
+</aside>
+
+<!-- fuente: env.py:17,80 / methods/qlearning.py:115-120 / methods/dqn.py:10-15 / methods/ppo.py:9-13,60-62 / HANDOFF.md:959-966,1576-1577 -->
 
 La pérdida de **Huber** es cuadrática para errores chicos y lineal para grandes. Con umbral 1, un error de 5 cuesta 4,5 y no 12,5: un objetivo extremo no domina el lote.
 
@@ -321,15 +154,17 @@ $$y = r + \gamma\, Q_{\bar\theta}\big(s',\, \arg\max_{a'} Q_\theta(s',a')\big)$$
 
 La red tiene dos capas de 128 unidades. La memoria guarda 200.000 transiciones, los lotes son de 256 y la copia objetivo se renueva cada 10.000 pasos. El ajuste adoptó, por puntaje y no por diagnóstico, Double DQN, tasa de aprendizaje decreciente, copias más espaciadas y recorte de gradiente.
 
+Q-learning, DQN y PPO usan $\gamma = 0{,}99$: 100 decisiones, o 5 s de horizonte efectivo. La estrategia evolutiva suma sin descontar.
+
 **No se midió sobreestimación ni se hizo ablación.** La única comparación pareja de Double DQN es de una semilla a 500.000 pasos: 1.151 m sin y 1.142 m con. Nada muestra que ayude acá. El contraste con Stable-Baselines3 (Raffin et al., 2021) se hizo con esa opción apagada, así que no cubre la variante publicada.
 
 </aside>
 
-<!-- fuente: methods/dqn.py:33-54,108-138,223-245 / HANDOFF.md:704-718,1109-1118,1543-1548 -->
+<!-- fuente: methods/dqn.py:33-54,108-138,223-245 / methods/qlearning.py:30 / methods/ppo.py:54 / methods/cem.py:294-315 / 5 s: derivado / HANDOFF.md:704-718,1109-1118,1543-1548 -->
 
 ### Gradiente de política: de REINFORCE a PPO
 
-Se ajusta la política directamente: más probabilidad a lo que salió mejor de lo esperado, menos a lo que salió peor.
+Se ajusta directamente la política $\pi(a \mid s)$, la probabilidad de elegir cada acción: más probabilidad a lo que salió mejor de lo esperado, menos a lo que salió peor.
 
 Ejemplo: "acelerar" tiene probabilidad 0,6 y el retorno fue 3. Con una política *softmax*, la derivada de $\log \pi$ respecto del puntaje interno (*logit*) de esa acción es $1 - 0{,}6 = 0{,}4$. Con paso 0,1, el puntaje sube $0{,}1 \cdot 3 \cdot 0{,}4 = 0{,}12$. Pero si lo habitual en esa situación era 4, acelerar salió **peor**. Restar esa referencia cambia el signo: $0{,}1 \cdot (3-4) \cdot 0{,}4 = -0{,}04$.
 
@@ -337,7 +172,7 @@ El **teorema del gradiente de política** dice que no hace falta derivar el ento
 
 $$\nabla_\theta J(\theta) \propto \mathbb{E}_{\pi_\theta}\big[\nabla_\theta \log \pi_\theta(a \mid s)\; Q^{\pi_\theta}(s,a)\big]$$
 
-**REINFORCE** usa el retorno observado en lugar de $Q$ y admite restar una **línea de base** que no dependa de la acción, sin introducir sesgo (Williams, 1992). Con $V(s)$ como línea de base, lo que multiplica es una estimación de la ventaja. Cuando una segunda red aprende $V$ y se la usa para hacer bootstrap, el esquema se llama **actor-crítico**.
+**REINFORCE** usa el retorno observado en lugar de $Q$ y admite restar una **línea de base** que no dependa de la acción, sin introducir sesgo (Williams, 1992). Con $V(s)$, el retorno esperado desde $s$, como línea de base, lo que multiplica es una estimación de la **ventaja** $A = Q - V$. Cuando una segunda red aprende $V$ y se la usa para hacer bootstrap, el esquema se llama **actor-crítico**.
 
 Queda un problema: tras un paso grande, los datos dejan de representar a la política. **PPO** reutiliza cada tanda varias veces, pero quita el incentivo a alejarse. Compara probabilidades nueva y vieja, $\rho = \pi_\theta(a \mid s)/\pi_{\text{vieja}}(a \mid s)$, y recorta (Schulman et al., 2017):
 
@@ -366,11 +201,11 @@ Actor y crítico son redes separadas de dos capas de 64 unidades. Cada actualiza
 
 <!-- fuente: methods/ppo.py:35-64,111-128,151-185 / HANDOFF.md:971-980 / docs/results/tuning.md:36-53 -->
 
-## Ventaja y GAE
+### Ventaja y GAE
 
 La ventaja se estima. Se puede confiar en el crítico tras un paso, o esperar muchas recompensas. Lo primero hereda los errores del crítico (**sesgo**). Lo segundo acumula el azar de todo lo que pasó después (**varianza**).
 
-Ejemplo: las recompensas 0,5, 0,8 y −1,5 de antes, y un crítico que estima 2, 1,8, 1 y 1,2 para las cuatro situaciones. El error TD de cada paso es $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$, y con $\gamma = 0{,}99$ da:
+Ejemplo: tres pasos con recompensas 0,5, 0,8 y −1,5 (el auto avanza bien y termina en el pasto), y un crítico que estima 2, 1,8, 1 y 1,2 para las cuatro situaciones. El error TD de cada paso es $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$, y con $\gamma = 0{,}99$ da:
 
 - $\delta_0 = 0{,}5 + 0{,}99 \cdot 1{,}8 - 2 = 0{,}282$
 - $\delta_1 = 0{,}8 + 0{,}99 \cdot 1 - 1{,}8 = -0{,}010$
@@ -394,19 +229,19 @@ PPO usa $\gamma = 0{,}99$ y $\lambda = 0{,}95$. **El $\lambda$ de GAE nunca se v
 
 <!-- fuente: methods/ppo.py:54-55,67-94,165-166,268 / docs/results/tuning.md:36-53 / hoja de hechos, sección 8.2 -->
 
-## Exploración
+### Exploración
 
 Un piloto que siempre repite lo mejor que conoce no descubre una frenada mejor. Hay que inyectar azar, y dónde se inyecta distingue a los métodos.
 
 - **En la acción, a ciegas.** Con $\varepsilon$-*greedy* se elige al azar con probabilidad $\varepsilon$ y lo mejor conocido el resto de las veces.
-- **En la acción, según la política.** Una política estocástica explora al muestrear. Un **bonus de entropía** premia no concentrarse demasiado pronto (Mnih et al., 2016). La entropía es $H(\pi) = -\sum_a \pi(a \mid s) \log \pi(a \mid s)$. Con nueve acciones equiprobables vale $\ln 9 \approx 2{,}20$; con una sola segura, 0.
+- **En la acción, según la política.** Una política estocástica explora al muestrear. Un **bonus de entropía** premia no concentrarse demasiado pronto (Mnih et al., 2016).
 - **En los parámetros.** Se perturba el piloto entero y se lo deja manejar sin azar. La variación es coherente todo el episodio, pero da un solo número por prueba.
 
 <aside class="project-note">
 
 **En este proyecto**
 
-Q-learning y DQN bajan $\varepsilon$ en línea recta de 1 a 0,05 durante los primeros 400.000 pasos; a los 200.000 vale 0,525. PPO muestrea de su política, con un bonus de peso 0,01. La ES perturba los pesos con $\sigma = 0{,}2$, tras una primera generación con 1. Q-learning, DQN y PPO largan además desde puntos al azar de la pista. La ES entrena siempre desde el mismo.
+Q-learning y DQN bajan $\varepsilon$ en línea recta de 1 a 0,05 durante los primeros 400.000 pasos. PPO muestrea de su política, con un bonus de peso 0,01. La ES perturba los pesos con $\sigma = 0{,}2$, tras una primera generación con 1. Q-learning, DQN y PPO largan además desde puntos al azar de la pista. La ES entrena siempre desde el mismo.
 
 </aside>
 
@@ -414,13 +249,13 @@ Q-learning y DQN bajan $\varepsilon$ en línea recta de 1 a 0,05 durante los pri
 
 ## Semillas y protocolo
 
-### Por qué repetir
-
 La semilla fija el azar del entrenamiento. Cambiarla deja intacto el método y puede cambiar el resultado. Henderson et al. (2018) dividieron diez corridas idénticas salvo por la semilla en dos grupos de cinco, y obtuvieron curvas estadísticamente distintas. Con pocas corridas conviene mostrar la incertidumbre (Agarwal et al., 2021).
 
-Cuando se elige la mejor corrida, checkpoint o configuración con la misma medida que después se informa, el resultado sale optimista (Cawley y Talbot, 2010). Es seleccionar sobre el test. Remedios: elegir con otros datos, o no elegir.
+Cuando se elige la mejor corrida, checkpoint o configuración con la misma medida que después se informa, el resultado sale optimista (Cawley y Talbot, 2010). Es seleccionar sobre el test.
 
 La mediana tiene otra ventaja si algunas corridas dan un tiempo y otras no terminan. Alcanza con ordenarlas, sin promediar segundos con metros.
+
+Si un método completa la vuelta $k$ veces en $n$ corridas independientes, el intervalo de Clopper y Pearson (1934) reúne las probabilidades que no quedan descartadas por lo observado. Con $n$ chico es ancho.
 
 <aside class="project-note">
 
@@ -430,23 +265,11 @@ Se publica la corrida **mediana** de cinco, en el **último** checkpoint. La eva
 
 Las semillas de ajuste nunca son las oficiales. Hubo dos rondas porque la ES se volvió a ajustar **después** de ver sus semillas oficiales, que ya no servían para probarla. La segunda usó semillas nuevas para los seis métodos.
 
-</aside>
-
-<!-- fuente: HANDOFF.md:749-751,860-876,948-951,1039-1042 / README.md:192 / evaluate.py:1-6,57-89 -->
-
-### Qué dicen cinco semillas y qué dicen treinta
-
-Si un método completa la vuelta $k$ veces en $n$ corridas independientes, $k$ sigue una binomial con probabilidad desconocida $p$. El intervalo de Clopper y Pearson (1934) reúne los valores de $p$ que no quedan descartados por lo observado. Con $n$ chico es ancho.
-
-<aside class="project-note">
-
-**En este proyecto**
-
 Cinco semillas dan un **rango** observado, no un intervalo de confianza. En treinta semillas adicionales, solo para la ES y fuera de la tabla, 14 completaron la vuelta: 47 %, con intervalo de 95 % de 28 % a 66 %. Si la tasa real fuera $14/30$, sacar 4 o más de 5 ocurriría cerca del 15 % de las veces, y exactamente 2 de 5, el 33 %. El 4 de 5 del ajuste y el 2 de 5 oficial no se contradicen. Por tasa de vuelta, cinco semillas tampoco separan a la ES de PPO ($p = 0{,}17$).
 
 </aside>
 
-<!-- fuente: HANDOFF.md:435-445,499-501 / docs/results/cem_supplementary.md / 15 % y 33 %: derivados con la binomial -->
+<!-- fuente: HANDOFF.md:435-445,499-501,749-751,860-876,948-951,1039-1042 / README.md:192 / evaluate.py:1-6,57-89 / docs/results/cem_supplementary.md / 15 % y 33 %: derivados con la binomial -->
 
 ## Lo que falló, visto desde la teoría
 
@@ -476,7 +299,7 @@ Preguntas que quedan sin respuesta medida:
 - **Generalización.** Hay una sola pista y una sola largada de evaluación.
 - **Eficiencia de muestras.** Hay curvas por checkpoint, no un análisis.
 - **Cuán lejos está el óptimo.** No hay cota de la mejor vuelta posible.
-- **Recompensas 1 a 3.** Sobrevive su descripción, no su código ni corridas identificables.
+- **Recompensas 1 a 3** (ver [el relato](/es/demos/rl-racing/#account)). Sobrevive su descripción, no su código ni corridas identificables.
 - **Equivalencia con la biblioteca de referencia.** El criterio era laxo: detectaría una implementación que no aprende.
 - **Igualdad de esfuerzo.** La ES tuvo 34 configuraciones; los otros tres métodos que aprenden, 14 cada uno.
 - **Lo que no se probó.** Observaciones apiladas, redes recurrentes, acciones continuas, SAC.
@@ -488,16 +311,13 @@ Preguntas que quedan sin respuesta medida:
 ## Referencias
 
 - Agarwal, R., Schwarzer, M., Castro, P. S., Courville, A. y Bellemare, M. G. (2021). *Deep Reinforcement Learning at the Edge of the Statistical Precipice*. NeurIPS 2021. [arXiv:2108.13264](https://arxiv.org/abs/2108.13264)
-- Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J. y Mané, D. (2016). *Concrete Problems in AI Safety*. [arXiv:1606.06565](https://arxiv.org/abs/1606.06565)
 - Beyer, H.-G. y Schwefel, H.-P. (2002). *Evolution strategies: A comprehensive introduction*. Natural Computing, 1(1), 3-52. [doi:10.1023/A:1015059928466](https://doi.org/10.1023/A:1015059928466)
 - Cawley, G. C. y Talbot, N. L. C. (2010). *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*. Journal of Machine Learning Research, 11, 2079-2107. [jmlr.org](https://www.jmlr.org/papers/v11/cawley10a.html)
 - Clopper, C. J. y Pearson, E. S. (1934). *The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial*. Biometrika, 26(4), 404-413. [doi:10.1093/biomet/26.4.404](https://doi.org/10.1093/biomet/26.4.404)
 - de Boer, P.-T., Kroese, D. P., Mannor, S. y Rubinstein, R. Y. (2005). *A Tutorial on the Cross-Entropy Method*. Annals of Operations Research, 134(1), 19-67. [doi:10.1007/s10479-005-5724-z](https://doi.org/10.1007/s10479-005-5724-z)
 - Henderson, P., Islam, R., Bachman, P., Pineau, J., Precup, D. y Meger, D. (2018). *Deep Reinforcement Learning that Matters*. AAAI 2018. [arXiv:1709.06560](https://arxiv.org/abs/1709.06560)
-- Kaelbling, L. P., Littman, M. L. y Cassandra, A. R. (1998). *Planning and acting in partially observable stochastic domains*. Artificial Intelligence, 101(1-2), 99-134. [doi:10.1016/S0004-3702(98)00023-X](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 - Mnih, V. et al. (2015). *Human-level control through deep reinforcement learning*. Nature, 518, 529-533. [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236)
 - Mnih, V. et al. (2016). *Asynchronous Methods for Deep Reinforcement Learning*. ICML 2016. [arXiv:1602.01783](https://arxiv.org/abs/1602.01783)
-- Ng, A. Y., Harada, D. y Russell, S. (1999). *Policy invariance under reward transformations: Theory and application to reward shaping*. ICML 1999, 278-287. [PDF](https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf)
 - Pardo, F., Tavakoli, A., Levdik, V. y Kormushev, P. (2018). *Time Limits in Reinforcement Learning*. ICML 2018, PMLR 80, 4042-4051. [arXiv:1712.00378](https://arxiv.org/abs/1712.00378)
 - Raffin, A., Hill, A., Gleave, A., Kanervisto, A., Ernestus, M. y Dormann, N. (2021). *Stable-Baselines3: Reliable Reinforcement Learning Implementations*. Journal of Machine Learning Research, 22(268), 1-8. [jmlr.org](https://jmlr.org/papers/v22/20-1364.html)
 - Schulman, J., Moritz, P., Levine, S., Jordan, M. y Abbeel, P. (2016). *High-Dimensional Continuous Control Using Generalized Advantage Estimation*. ICLR 2016. [arXiv:1506.02438](https://arxiv.org/abs/1506.02438)
