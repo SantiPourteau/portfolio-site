@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 590" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="16" fill="#171816">
+  <title id="t">Seis métodos en una escalera</title>
+  <desc id="d">Qué aprende cada método y con qué señal, del aleatorio al PPO. Q-learning, DQN y PPO estiman valores.</desc>
+  <rect x="8" y="8" width="18" height="18" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="34" y="23">estima valores</text>
+  <rect x="240" y="8" width="18" height="18" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="266" y="23">no estima valores</text>
+  <rect x="98" y="40" width="374" height="98" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="112" y="65" fill="#f3f1eb" font-weight="700" font-size="18">6. PPO</text>
+  <text x="112" y="87" fill="#f3f1eb">aprende: política de 5.513 pesos</text>
+  <text x="176" y="107" fill="#f3f1eb">y crítico de 4.993</text>
+  <text x="112" y="127" fill="#f3f1eb">señal: ventajas de datos recientes</text>
+  <rect x="80" y="143" width="392" height="78" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="94" y="168" fill="#f3f1eb" font-weight="700" font-size="18">5. DQN</text>
+  <text x="94" y="190" fill="#f3f1eb">aprende: red Q de 19.209 pesos</text>
+  <text x="94" y="210" fill="#f3f1eb">señal: error TD de lotes del buffer</text>
+  <rect x="62" y="226" width="410" height="78" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="76" y="251" font-weight="700" font-size="18">4. ES (1+31)</text>
+  <text x="76" y="273">aprende: 345 pesos de una política</text>
+  <text x="76" y="293">señal: un número por episodio</text>
+  <rect x="44" y="309" width="428" height="78" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="58" y="334" fill="#f3f1eb" font-weight="700" font-size="18">3. Q-learning</text>
+  <text x="58" y="356" fill="#f3f1eb">aprende: tabla de 1.250 × 9</text>
+  <text x="58" y="376" fill="#f3f1eb">señal: error TD de un paso</text>
+  <rect x="26" y="392" width="446" height="78" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="40" y="417" font-weight="700" font-size="18">2. Heurística</text>
+  <text x="40" y="439">aprende: nada, reglas a mano</text>
+  <text x="40" y="459">señal: ninguna</text>
+  <rect x="8" y="475" width="464" height="78" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="22" y="500" font-weight="700" font-size="18">1. Aleatorio</text>
+  <text x="22" y="522">aprende: nada</text>
+  <text x="22" y="542">señal: ninguna</text>
+  <text x="240" y="578" text-anchor="middle" fill="#5f625b">El orden es conceptual, no de resultados.</text>
+</svg>
