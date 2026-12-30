@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 716" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="16" fill="#171816">
+  <title id="t">Median and mean of three shifted strokes</title>
+  <desc id="d">Three drawings with a peak of brightness 1 at different pixels. The median stays at 0.5 and the mean reaches 0.67.</desc>
+  <text x="62" y="24" font-weight="700">Drawing A</text>
+  <text x="472" y="24" text-anchor="end" fill="#5f625b">as pixels</text>
+  <path d="M62 52V108H272" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="54" y="58" text-anchor="end" fill="#5f625b">1</text>
+  <text x="54" y="112" text-anchor="end" fill="#5f625b">0</text>
+  <rect x="298" y="52" width="178" height="56" fill="#171816"/>
+  <text transform="translate(26 80) rotate(-90)" text-anchor="middle" fill="#5f625b">brightness</text>
+  <rect x="66" y="80" width="37" height="28" fill="#5f625b"/>
+  <text x="84.5" y="75" text-anchor="middle">0.5</text>
+  <rect x="302" y="56" width="34" height="48" fill="#858480"/>
+  <text x="84.5" y="127" text-anchor="middle" fill="#5f625b">2</text>
+  <text x="319" y="127" text-anchor="middle" fill="#5f625b">2</text>
+  <rect x="107" y="52" width="37" height="56" fill="#5f625b"/>
+  <text x="125.5" y="47" text-anchor="middle">1</text>
+  <rect x="336" y="56" width="34" height="48" fill="#f3f1eb"/>
+  <text x="125.5" y="127" text-anchor="middle" fill="#5f625b">3</text>
+  <text x="353" y="127" text-anchor="middle" fill="#5f625b">3</text>
+  <rect x="148" y="80" width="37" height="28" fill="#5f625b"/>
+  <text x="166.5" y="75" text-anchor="middle">0.5</text>
+  <rect x="370" y="56" width="34" height="48" fill="#858480"/>
+  <text x="166.5" y="127" text-anchor="middle" fill="#5f625b">4</text>
+  <text x="387" y="127" text-anchor="middle" fill="#5f625b">4</text>
+  <rect x="404" y="56" width="34" height="48" fill="#171816"/>
+  <text x="207.5" y="127" text-anchor="middle" fill="#5f625b">5</text>
+  <text x="421" y="127" text-anchor="middle" fill="#5f625b">5</text>
+  <rect x="438" y="56" width="34" height="48" fill="#171816"/>
+  <text x="248.5" y="127" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="455" y="127" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="62" y="154" font-weight="700">Drawing B</text>
+  <path d="M62 182V238H272" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="54" y="188" text-anchor="end" fill="#5f625b">1</text>
+  <text x="54" y="242" text-anchor="end" fill="#5f625b">0</text>
+  <rect x="298" y="182" width="178" height="56" fill="#171816"/>
+  <text transform="translate(26 210) rotate(-90)" text-anchor="middle" fill="#5f625b">brightness</text>
+  <rect x="302" y="186" width="34" height="48" fill="#171816"/>
+  <text x="84.5" y="257" text-anchor="middle" fill="#5f625b">2</text>
+  <text x="319" y="257" text-anchor="middle" fill="#5f625b">2</text>
+  <rect x="107" y="210" width="37" height="28" fill="#5f625b"/>
+  <text x="125.5" y="205" text-anchor="middle">0.5</text>
+  <rect x="336" y="186" width="34" height="48" fill="#858480"/>
+  <text x="125.5" y="257" text-anchor="middle" fill="#5f625b">3</text>
+  <text x="353" y="257" text-anchor="middle" fill="#5f625b">3</text>
+  <rect x="148" y="182" width="37" height="56" fill="#5f625b"/>
+  <text x="166.5" y="177" text-anchor="middle">1</text>
+  <rect x="370" y="186" width="34" height="48" fill="#f3f1eb"/>
+  <text x="166.5" y="257" text-anchor="middle" fill="#5f625b">4</text>
+  <text x="387" y="257" text-anchor="middle" fill="#5f625b">4</text>
+  <rect x="189" y="210" width="37" height="28" fill="#5f625b"/>
+  <text x="207.5" y="205" text-anchor="middle">0.5</text>
+  <rect x="404" y="186" width="34" height="48" fill="#858480"/>
+  <text x="207.5" y="257" text-anchor="middle" fill="#5f625b">5</text>
+  <text x="421" y="257" text-anchor="middle" fill="#5f625b">5</text>
+  <rect x="438" y="186" width="34" height="48" fill="#171816"/>
+  <text x="248.5" y="257" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="455" y="257" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="62" y="284" font-weight="700">Drawing C</text>
+  <path d="M62 312V368H272" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="54" y="318" text-anchor="end" fill="#5f625b">1</text>
+  <text x="54" y="372" text-anchor="end" fill="#5f625b">0</text>
+  <rect x="298" y="312" width="178" height="56" fill="#171816"/>
+  <text transform="translate(26 340) rotate(-90)" text-anchor="middle" fill="#5f625b">brightness</text>
+  <rect x="302" y="316" width="34" height="48" fill="#171816"/>
+  <text x="84.5" y="387" text-anchor="middle" fill="#5f625b">2</text>
+  <text x="319" y="387" text-anchor="middle" fill="#5f625b">2</text>
+  <rect x="336" y="316" width="34" height="48" fill="#171816"/>
+  <text x="125.5" y="387" text-anchor="middle" fill="#5f625b">3</text>
+  <text x="353" y="387" text-anchor="middle" fill="#5f625b">3</text>
+  <rect x="148" y="340" width="37" height="28" fill="#5f625b"/>
+  <text x="166.5" y="335" text-anchor="middle">0.5</text>
+  <rect x="370" y="316" width="34" height="48" fill="#858480"/>
+  <text x="166.5" y="387" text-anchor="middle" fill="#5f625b">4</text>
+  <text x="387" y="387" text-anchor="middle" fill="#5f625b">4</text>
+  <rect x="189" y="312" width="37" height="56" fill="#5f625b"/>
+  <text x="207.5" y="307" text-anchor="middle">1</text>
+  <rect x="404" y="316" width="34" height="48" fill="#f3f1eb"/>
+  <text x="207.5" y="387" text-anchor="middle" fill="#5f625b">5</text>
+  <text x="421" y="387" text-anchor="middle" fill="#5f625b">5</text>
+  <rect x="230" y="340" width="37" height="28" fill="#5f625b"/>
+  <text x="248.5" y="335" text-anchor="middle">0.5</text>
+  <rect x="438" y="316" width="34" height="48" fill="#858480"/>
+  <text x="248.5" y="387" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="455" y="387" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="168" y="407" text-anchor="middle" fill="#5f625b">pixel</text>
+  <text x="387" y="407" text-anchor="middle" fill="#5f625b">pixel</text>
+  <path d="M8 422H472" fill="none" stroke="#cbc8bf" stroke-width="1.5"/>
+  <text x="62" y="452" fill="#245c47" font-weight="700">Median (L1)</text>
+  <text x="472" y="452" text-anchor="end" fill="#5f625b">as pixels</text>
+  <path d="M62 480V536H272" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="54" y="486" text-anchor="end" fill="#5f625b">1</text>
+  <text x="54" y="540" text-anchor="end" fill="#5f625b">0</text>
+  <rect x="298" y="480" width="178" height="56" fill="#171816"/>
+  <text transform="translate(26 508) rotate(-90)" text-anchor="middle" fill="#5f625b">brightness</text>
+  <rect x="302" y="484" width="34" height="48" fill="#171816"/>
+  <text x="84.5" y="555" text-anchor="middle" fill="#5f625b">2</text>
+  <text x="319" y="555" text-anchor="middle" fill="#5f625b">2</text>
+  <rect x="107" y="508" width="37" height="28" fill="#245c47"/>
+  <text x="125.5" y="503" text-anchor="middle">0.5</text>
+  <rect x="336" y="484" width="34" height="48" fill="#858480"/>
+  <text x="125.5" y="555" text-anchor="middle" fill="#5f625b">3</text>
+  <text x="353" y="555" text-anchor="middle" fill="#5f625b">3</text>
+  <rect x="148" y="508" width="37" height="28" fill="#245c47"/>
+  <text x="166.5" y="503" text-anchor="middle">0.5</text>
+  <rect x="370" y="484" width="34" height="48" fill="#858480"/>
+  <text x="166.5" y="555" text-anchor="middle" fill="#5f625b">4</text>
+  <text x="387" y="555" text-anchor="middle" fill="#5f625b">4</text>
+  <rect x="189" y="508" width="37" height="28" fill="#245c47"/>
+  <text x="207.5" y="503" text-anchor="middle">0.5</text>
+  <rect x="404" y="484" width="34" height="48" fill="#858480"/>
+  <text x="207.5" y="555" text-anchor="middle" fill="#5f625b">5</text>
+  <text x="421" y="555" text-anchor="middle" fill="#5f625b">5</text>
+  <rect x="438" y="484" width="34" height="48" fill="#171816"/>
+  <text x="248.5" y="555" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="455" y="555" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="62" y="582" fill="#245c47" font-weight="700">Mean (L2)</text>
+  <path d="M62 610V666H272" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="54" y="616" text-anchor="end" fill="#5f625b">1</text>
+  <text x="54" y="670" text-anchor="end" fill="#5f625b">0</text>
+  <rect x="298" y="610" width="178" height="56" fill="#171816"/>
+  <text transform="translate(26 638) rotate(-90)" text-anchor="middle" fill="#5f625b">brightness</text>
+  <rect x="66" y="656.7" width="37" height="9.3" fill="#245c47"/>
+  <text x="84.5" y="651.7" text-anchor="middle">0.17</text>
+  <rect x="302" y="614" width="34" height="48" fill="#3c3c3a"/>
+  <text x="84.5" y="685" text-anchor="middle" fill="#5f625b">2</text>
+  <text x="319" y="685" text-anchor="middle" fill="#5f625b">2</text>
+  <rect x="107" y="638" width="37" height="28" fill="#245c47"/>
+  <text x="125.5" y="633" text-anchor="middle">0.5</text>
+  <rect x="336" y="614" width="34" height="48" fill="#858480"/>
+  <text x="125.5" y="685" text-anchor="middle" fill="#5f625b">3</text>
+  <text x="353" y="685" text-anchor="middle" fill="#5f625b">3</text>
+  <rect x="148" y="628.7" width="37" height="37.3" fill="#245c47"/>
+  <text x="166.5" y="623.7" text-anchor="middle">0.67</text>
+  <rect x="370" y="614" width="34" height="48" fill="#aaa9a4"/>
+  <text x="166.5" y="685" text-anchor="middle" fill="#5f625b">4</text>
+  <text x="387" y="685" text-anchor="middle" fill="#5f625b">4</text>
+  <rect x="189" y="638" width="37" height="28" fill="#245c47"/>
+  <text x="207.5" y="633" text-anchor="middle">0.5</text>
+  <rect x="404" y="614" width="34" height="48" fill="#858480"/>
+  <text x="207.5" y="685" text-anchor="middle" fill="#5f625b">5</text>
+  <text x="421" y="685" text-anchor="middle" fill="#5f625b">5</text>
+  <rect x="230" y="656.7" width="37" height="9.3" fill="#245c47"/>
+  <text x="248.5" y="651.7" text-anchor="middle">0.17</text>
+  <rect x="438" y="614" width="34" height="48" fill="#3c3c3a"/>
+  <text x="248.5" y="685" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="455" y="685" text-anchor="middle" fill="#5f625b">6</text>
+  <text x="168" y="705" text-anchor="middle" fill="#5f625b">pixel</text>
+  <text x="387" y="705" text-anchor="middle" fill="#5f625b">pixel</text>
+</svg>
