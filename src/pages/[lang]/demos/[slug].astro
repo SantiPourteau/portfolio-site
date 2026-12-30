@@ -62,7 +62,7 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
       <Image src={demo.poster} alt={copy.posterAlt} widths={[640, 1280]} sizes="(max-width: 76rem) 100vw, 74rem" loading="eager" />
       <div class="demo-stage-prompt">
         <a class="primary-action" href={assetUrl} data-demo-load>
-          {ui.load} ({formatDownload(lang, demo.downloadMb)})
+          {ui.load} ({ui.about} {formatDownload(lang, demo.downloadMb)})
         </a>
         <p>{copy.requirement}</p>
       </div>

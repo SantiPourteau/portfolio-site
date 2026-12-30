@@ -1,6 +1,7 @@
 // The whole-track player shared by the training and gallery views: several recordings played
 // together, with play/pause, restart and speed controls.
 import { button, h, surface } from "./dom.js";
+import { fmtNum, t } from "./i18n.js";
 import { durationOf, sampleAt } from "./playback.js";
 import { drawCars, drawTrack, drawTrail, fitCamera } from "./render.js";
 const SPEEDS = [1, 2, 4];
@@ -22,7 +23,7 @@ export class Stage {
     constructor(art, hz) {
         this.art = art;
         this.hz = hz;
-        this.playButton = button("Pause", () => {
+        this.playButton = button(t().pause, () => {
             if (!this.playing && this.time >= this.duration)
                 this.time = 0;
             this.setPlaying(!this.playing);
@@ -33,7 +34,7 @@ export class Stage {
         }));
         const showSpeed = () => speeds.forEach((b, i) => b.setAttribute("aria-pressed", String(SPEEDS[i] === this.speed)));
         showSpeed();
-        this.root = h("section", { className: "stage" }, h("div", { className: "screen" }, this.canvas), h("div", { className: "controls" }, this.playButton, button("Restart", () => this.restart()), ...speeds, this.clock));
+        this.root = h("section", { className: "stage" }, h("div", { className: "screen" }, this.canvas), h("div", { className: "controls" }, this.playButton, button(t().restart, () => this.restart()), ...speeds, this.clock));
     }
     /** Replace the cars and start again from t = 0. The last actor is drawn on top. */
     setActors(actors) {
@@ -50,7 +51,7 @@ export class Stage {
             if (this.time >= this.duration)
                 this.setPlaying(false);
         }
-        this.clock.textContent = `${this.time.toFixed(1)} / ${this.duration.toFixed(0)} s`;
+        this.clock.textContent = `${fmtNum(this.time, 1)} / ${fmtNum(this.duration)} s`;
         const { ctx, W, H } = surface(this.canvas);
         const cam = fitCamera(this.art.bounds, 0, 0, W, H, 36);
         drawTrack(ctx, this.art, cam, W, H);
@@ -68,6 +69,6 @@ export class Stage {
     }
     setPlaying(on) {
         this.playing = on;
-        this.playButton.textContent = on ? "Pause" : "Play";
+        this.playButton.textContent = on ? t().pause : t().play;
     }
 }

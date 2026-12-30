@@ -34,7 +34,7 @@ export const demos: Demo[] = [
         category: "Reinforcement learning: six methods on one track",
         summary:
           "Drive one lap against six ghost cars, one per method, from a random policy to PPO. Each ghost replays its method's median run of five seeds, not its best one.",
-        requirement: "Driving needs a keyboard.",
+        requirement: "Driving needs a keyboard. On a phone the ghosts race on their own.",
         posterAlt: "Top-down view of the race track with six cars on the start line and the list of ghosts.",
       },
       es: {
@@ -42,7 +42,7 @@ export const demos: Demo[] = [
         category: "Aprendizaje por refuerzo: seis métodos en una pista",
         summary:
           "Una vuelta contra seis autos fantasma, uno por método, desde una política aleatoria hasta PPO. Cada fantasma repite la corrida mediana de cinco semillas de su método, no la mejor.",
-        requirement: "Para manejar hace falta un teclado.",
+        requirement: "Para manejar hace falta un teclado. En un teléfono los fantasmas corren solos.",
         posterAlt: "Vista desde arriba de la pista con seis autos en la línea de largada y la lista de fantasmas.",
       },
     },
@@ -55,6 +55,8 @@ type DemosUi = {
   sectionIntro: string;
   cardLink: string;
   load: string;
+  /** Sizes are rounded, so the button says so. */
+  about: string;
   openStandalone: string;
   back: string;
   writeupPending: string;
@@ -68,6 +70,7 @@ export const demosUi: Record<Locale, DemosUi> = {
       "Play first, read second. Each demo runs entirely in your browser, with no calls to anyone else's model, and its page tells how it was built, what failed, and how it was evaluated.",
     cardLink: "Play and read how it was built",
     load: "Load the demo",
+    about: "about",
     openStandalone: "Open the demo on its own page",
     back: "All demos",
     writeupPending: "The account of how this demo was built is being written.",
@@ -79,6 +82,7 @@ export const demosUi: Record<Locale, DemosUi> = {
       "Primero jugar, después leer. Cada demo corre entera en el navegador, sin llamar al modelo de nadie más, y su página cuenta cómo se hizo, qué falló y cómo se evaluó.",
     cardLink: "Jugar y leer cómo se hizo",
     load: "Cargar la demo",
+    about: "unos",
     openStandalone: "Abrir la demo en su propia página",
     back: "Todas las demos",
     writeupPending: "El relato de cómo se hizo esta demo está en preparación.",

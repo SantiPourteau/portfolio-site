@@ -1,5 +1,6 @@
 // Learning curves of one method: credited metres against training steps, one line per seed.
 import { fmtSteps } from "./format.js";
+import { t } from "./i18n.js";
 const PAD = { left: 46, right: 12, top: 12, bottom: 34 };
 const FONT = "11px system-ui, sans-serif";
 const MUTED = "#a3abb3";
@@ -48,13 +49,13 @@ export function drawChart({ ctx, W, H }, d, hover) {
         ctx.fillText(fmtSteps(s), px(s), H - PAD.bottom + 5);
     }
     ctx.textAlign = "center";
-    ctx.fillText("training steps", (PAD.left + W - PAD.right) / 2, H - 13);
+    ctx.fillText(t().axisSteps, (PAD.left + W - PAD.right) / 2, H - 13);
     ctx.setLineDash([5, 4]);
     line(PAD.left, py(d.lapMetres), W - PAD.right, py(d.lapMetres), "#8b939b");
     ctx.setLineDash([]);
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    ctx.fillText("one lap", PAD.left + 4, py(d.lapMetres) - 2);
+    ctx.fillText(t().oneLap, PAD.left + 4, py(d.lapMetres) - 2);
     if (hover !== null)
         line(px(d.runs[0].steps[hover]), PAD.top, px(d.runs[0].steps[hover]), H - PAD.bottom, "#8b939b");
     // The median run's seed last, on top of the others.

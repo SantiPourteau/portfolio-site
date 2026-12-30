@@ -1,7 +1,8 @@
 // Training view: the checkpoints of one method race each other, next to its learning curves.
 import { checkpointAt, drawChart } from "./chart.js";
 import { h, surface, swatch, table } from "./dom.js";
-import { fmtInt, fmtResult, fmtSteps } from "./format.js";
+import { fmtInt, fmtMetres, fmtResult, fmtSteps } from "./format.js";
+import { fill, t } from "./i18n.js";
 import { Stage } from "./stage.js";
 import { categorical, methodHow, methodName, methodWatch, rampColor } from "./theme.js";
 export function createTrainingView({ params, track, bundle }, art) {
@@ -12,7 +13,7 @@ export function createTrainingView({ params, track, bundle }, art) {
     select.append(...leaderboard.map(({ method }) => new Option(methodName(method), method)));
     const how = h("p", { className: "about" });
     const watchText = h("span");
-    const watch = h("p", { className: "about" }, h("strong", {}, "What to look for: "), watchText);
+    const watch = h("p", { className: "about" }, h("strong", {}, t().lookFor), watchText);
     const legend = h("div");
     const canvas = h("canvas");
     const readout = h("p", { className: "note readout" });
@@ -20,12 +21,12 @@ export function createTrainingView({ params, track, bundle }, art) {
     let hover = null;
     function showReadout() {
         if (hover === null) {
-            readout.textContent = `Thick line: seed ${chart.medianSeed}, the median run and the one on the map. Dots: a lap was completed. Point at the chart for numbers.`;
+            readout.textContent = fill(t().readoutIdle, { seed: chart.medianSeed });
             return;
         }
         const i = hover;
-        const seeds = chart.runs.map((r) => `seed ${r.seed}: ${fmtResult({ lapTime: r.lapTimes[i], metres: r.metres[i] })}`);
-        readout.textContent = `${fmtInt(chart.runs[0].steps[i])} steps - ${seeds.join(", ")}`;
+        const seeds = chart.runs.map((r) => fill(t().readoutSeed, { seed: r.seed, result: fmtResult({ lapTime: r.lapTimes[i], metres: r.metres[i] }) }));
+        readout.textContent = fill(t().readoutAt, { n: fmtInt(chart.runs[0].steps[i]), seeds: seeds.join(", ") });
     }
     function choose(method) {
         const checkpoints = ghosts.get(method);
@@ -33,11 +34,11 @@ export function createTrainingView({ params, track, bundle }, art) {
         const n = checkpoints.length;
         stage.setActors(checkpoints.map((c, i) => ({ trajectory: c, color: rampColor(i, n), label: fmtSteps(c.steps) })));
         const rows = checkpoints.map((c, i) => [
-            [swatch(rampColor(i, n)), fmtInt(c.steps)], [c.result.lapTime === null ? "-" : fmtResult(c.result)], [`${c.result.metres.toFixed(0)} m`],
+            [swatch(rampColor(i, n)), fmtInt(c.steps)], [c.result.lapTime === null ? "-" : fmtResult(c.result)], [fmtMetres(c.result.metres)],
         ]);
-        const t = table([{ text: "Training steps" }, { text: "Lap time", right: true }, { text: "Distance", right: true }], rows);
-        t.className = "legend";
-        legend.replaceChildren(t);
+        const steps = table([{ text: t().colTrainingSteps }, { text: t().colLapTime, right: true }, { text: t().colDistance, right: true }], rows);
+        steps.className = "legend";
+        legend.replaceChildren(steps);
         chart = {
             runs: curves.get(method), medianSeed: entry.medianSeed, lapMetres: track.length, maxMetres,
             color: categorical(manifest.methods.indexOf(method)),
@@ -62,7 +63,7 @@ export function createTrainingView({ params, track, bundle }, art) {
         hover = null;
         showReadout();
     });
-    const root = h("div", { className: "view" }, stage.root, h("aside", { className: "side wide" }, h("label", { className: "pick" }, "Method", select), how, watch, h("p", { className: "note" }, "One car per checkpoint of the same agent, started together."), legend, h("h2", {}, "Learning curves"), h("p", { className: "note" }, `Metres driven in the ${params.time_limit_s} s evaluation (new ground on the asphalt), one line per seed.`), h("div", { className: "chart" }, canvas), readout));
+    const root = h("div", { className: "view" }, stage.root, h("aside", { className: "side wide" }, h("label", { className: "pick" }, t().method, select), how, watch, h("p", { className: "note" }, t().oneCarPerCheckpoint), legend, h("h2", {}, t().curves), h("p", { className: "note" }, fill(t().curvesNote, { limit: params.time_limit_s })), h("div", { className: "chart" }, canvas), readout));
     return {
         root,
         stage,

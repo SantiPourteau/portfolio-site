@@ -1,5 +1,6 @@
 // Canvas drawing shared by the views: cameras, track, cars, labels and minimap.
 // World y points up, canvas y points down: the flip lives in `toScreen` and `applyWorld` only.
+import { fill, t } from "./i18n.js";
 const CAR_LEN = 4;
 const CAR_WID = 2;
 const OUTLINE = "#111";
@@ -124,7 +125,7 @@ export function groupTags(tags) {
         else
             groups.push([t]);
     }
-    return groups.flatMap((g) => (g.length > CROWD_MAX ? [{ ...g[0], text: `${g.length} cars`, color: "#fff" }] : g));
+    return groups.flatMap((g) => (g.length > CROWD_MAX ? [{ ...g[0], text: fill(t().crowd, { n: g.length }), color: "#fff" }] : g));
 }
 /** Labels above their cars, moved up (or down, at the top edge) until they overlap no other. */
 function drawTags(ctx, tags, W, offset) {
@@ -183,9 +184,10 @@ export function drawTrail(ctx, cam, points, color) {
     ctx.stroke();
     ctx.restore();
 }
-/** The whole track in the bottom-left corner, one dot per car; the last car is drawn larger. */
-export function drawMinimap(ctx, art, cars, H) {
-    const [w, h, margin] = [230, 125, 12];
+/** The whole track in the bottom-left corner, one dot per car; the last car is drawn larger. Smaller on a narrow canvas. */
+export function drawMinimap(ctx, art, cars, W, H) {
+    const w = Math.min(230, 0.45 * W);
+    const [h, margin] = [(w * 125) / 230, 12];
     const [x, y] = [margin, H - h - margin];
     const cam = fitCamera(art.bounds, x, y, w, h, 12);
     ctx.save();

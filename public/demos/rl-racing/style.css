@@ -74,3 +74,26 @@ tr.you td { font-weight: 700; }
 .chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .readout { min-height: 36px; }
 .about { font-size: 13px; margin: 0 0 8px; }
+
+/* Narrow frames (phones): one column that scrolls, with the tabs kept in reach at the top. */
+@media (max-width: 720px) {
+  body { height: auto; min-height: 100vh; }
+  header { position: sticky; top: 0; z-index: 2; flex-wrap: wrap; gap: 0 12px; padding: 0 8px; background: var(--bg); }
+  h1 { padding: 8px 6px 0; width: 100%; }
+  nav { max-width: 100%; overflow-x: auto; }
+  nav button { padding: 8px 10px; white-space: nowrap; }
+  main { flex: none; }
+  .view { display: block; height: auto; }
+  .screen { flex: none; height: min(70vh, 120vw); min-height: 300px; }
+  .side, .side.wide { width: auto; border-left: 0; border-top: 1px solid var(--line); }
+  /* A table wider than the column scrolls on its own, not the page. */
+  .side table { display: block; max-width: 100%; overflow-x: auto; font-size: 12px; }
+  .side th { white-space: normal; vertical-align: bottom; }
+  .side th, .side td { padding-right: 8px; }
+  .controls { flex-wrap: wrap; }
+  .ghost .row { flex-wrap: wrap; column-gap: 12px; }
+  .box { padding: 12px 14px; }
+  .box table { font-size: 12px; }
+  .box th { white-space: normal; }
+  .count { font-size: 84px; }
+}

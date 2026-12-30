@@ -1,9 +1,11 @@
 // Entry point: loads the bundle, builds the three views and runs the one shown.
 // URL parameters: ?bundle=/path (default export/site under the asset root) and, for tests,
-// ?limit=<seconds> to end races early. The asset root is data-asset-root on <html>, default "/".
+// ?limit=<seconds> to end races early. ?lang=es gives Spanish (anything else English) and
+// ?mode=watch the spectator race that devices without a keyboard get. The asset root is data-asset-root on <html>, default "/".
 import { assetRoot, bundleUrl, loadPageData, trackUrl } from "./data.js";
 import { button, h } from "./dom.js";
 import { fmtCode, fmtInt } from "./format.js";
+import { fill, langFrom, setLang, t } from "./i18n.js";
 import { createGalleryView } from "./galleryView.js";
 import { createRaceView } from "./raceView.js";
 import { makeTrackArt } from "./render.js";
@@ -20,25 +22,25 @@ const assetRootAttr = () => document.documentElement.dataset.assetRoot;
 function showError(text, base) {
     const attr = assetRootAttr();
     const serving = attr === undefined
-        ? "The static server must run from the repository root:\n" +
-            "  python3 -m http.server 8765\n" +
-            "then open http://localhost:8765/web/race/"
-        : `The page reads its files from the folder "${attr}" (data-asset-root on <html>),\n` +
-            "which must be served over HTTP with all of its files.";
-    const hint = `Bundle tried: ${base ?? "none"}\n` +
-        "Another one can be given in the address: ?bundle=/path/to/bundle\n\n" +
-        serving;
+        ? t().errorServeRepo
+        : fill(t().errorServeFolder, { root: attr });
+    const hint = `${fill(t().errorBundle, { base: base ?? t().errorNoBundle })}\n\n${serving}`;
     $("tabs").replaceChildren();
-    $("main").replaceChildren(h("div", { className: "error" }, h("h2", {}, "The page could not load"), h("pre", {}, `${text}\n\n${hint}`)));
+    $("main").replaceChildren(h("div", { className: "error" }, h("h2", {}, t().errorTitle), h("pre", {}, `${text}\n\n${hint}`)));
 }
 function footerText(m) {
     return [
-        "Each ghost is the median run of its method, not the best",
-        `budget ${fmtInt(m.budget)} steps per run`, `seeds ${m.seeds.join(", ")}`, `code ${fmtCode(m.code_versions)}`,
+        t().footerMedian,
+        fill(t().footerBudget, { n: fmtInt(m.budget) }), fill(t().footerSeeds, { seeds: m.seeds.join(", ") }), fill(t().footerCode, { code: fmtCode(m.code_versions) }),
     ].join(" | ");
 }
 async function main() {
     const page = new URL(location.href);
+    const lang = langFrom(page.search);
+    setLang(lang);
+    document.documentElement.lang = lang;
+    document.title = t().title;
+    $("main").replaceChildren(h("p", { className: "note" }, t().loading));
     let base = null;
     let root;
     let data;
@@ -54,9 +56,11 @@ async function main() {
     const full = data.params.time_limit_s;
     const asked = Number(page.searchParams.get("limit"));
     const art = makeTrackArt(data.track);
-    const race = createRaceView(data, art, asked > 0 ? Math.min(asked, full) : full);
+    // Nothing to drive with on a touch device: there the ghosts race on their own.
+    const watch = page.searchParams.get("mode") === "watch" || matchMedia("(pointer: coarse)").matches;
+    const race = createRaceView(data, art, asked > 0 ? Math.min(asked, full) : full, watch);
     const training = createTrainingView(data, art);
-    const views = [["Race", race], ["Training", training], ["Gallery", createGalleryView(data, art)]];
+    const views = [[t().tabRace, race], [t().tabTraining, training], [t().tabGallery, createGalleryView(data, art)]];
     let current = race;
     const tabs = views.map(([name, view]) => {
         const b = button(name, () => show(view));

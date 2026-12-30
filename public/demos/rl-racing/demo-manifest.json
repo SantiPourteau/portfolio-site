@@ -111,8 +111,8 @@
     },
     {
       "path": "js/race/chart.js",
-      "sha256": "1b6dbca58ce39a61a534043bbccb4da4f0684fbb56c7f9756d239c9d05bd92bc",
-      "size": 3638
+      "sha256": "a69fdb7a313565bc22f8ff500780c0b6fc73f91838cba83feb8da84ff4374833",
+      "size": 3667
     },
     {
       "path": "js/race/data.js",
@@ -126,18 +126,23 @@
     },
     {
       "path": "js/race/format.js",
-      "sha256": "751e7630669b67c010cb57c7a38b87deb029c527dce6b5074df8307d7f7634aa",
-      "size": 1306
+      "sha256": "fa80461d2e82e3e9207f3c4731d4f08c0961485f8c68e56e0047b6edd75872c2",
+      "size": 1407
     },
     {
       "path": "js/race/galleryView.js",
-      "sha256": "28e6f4aafce36eb715497e81f5d2aef565fba9694ba4d5e014945d12928b67f4",
-      "size": 4608
+      "sha256": "c82907db8059e8a2a3e0ecf6a9cdef109adbb1d0698f1ddf2a42392cb4725f99",
+      "size": 4553
+    },
+    {
+      "path": "js/race/i18n.js",
+      "sha256": "e461452b477d7ec1cf21146d75cadb5d763dd6ad2ee2fefbbc9cdc7eae579175",
+      "size": 24653
     },
     {
       "path": "js/race/main.js",
-      "sha256": "b719dc012fc8829e3a966bb681ee752ba2622658a89279a1a8cc92206ea6748c",
-      "size": 3970
+      "sha256": "fd8205b6ef45c6bc71e0ad8b7b00fed92f477db21068cb917d59e30da14a120e",
+      "size": 4251
     },
     {
       "path": "js/race/playback.js",
@@ -151,8 +156,8 @@
     },
     {
       "path": "js/race/raceView.js",
-      "sha256": "182deb0a2a45ff3e94ebb4062dbc17a86cade5e8052f4d34c5209dfa8eb522ea",
-      "size": 12098
+      "sha256": "df92996a7d716e6058c86671655c05832e4091c081e4bc197e376a5300ce1e34",
+      "size": 16553
     },
     {
       "path": "js/race/ranking.js",
@@ -161,23 +166,23 @@
     },
     {
       "path": "js/race/render.js",
-      "sha256": "54eacf0bfa98f29def232374f98350c43f14bc0fb498babd06b0fc4cf28c5fcb",
-      "size": 8461
+      "sha256": "d8cb1115e933856ce14047bfce535fa7a09188cd1562e48af4b78e1b08eeeebd",
+      "size": 8586
     },
     {
       "path": "js/race/stage.js",
-      "sha256": "db8ed86efde12cfc6765790570da8385ac545d050b8d488a3b077f08b1cf8801",
-      "size": 2936
+      "sha256": "8140c2817f04eb29d75d2d2b580ddc9934aa31fe2d7edd7ebc2773df22c6172e",
+      "size": 2980
     },
     {
       "path": "js/race/theme.js",
-      "sha256": "9457950c51c58b6212f07fc83e7d065910096a4f664351ff87fc1d96018a652b",
-      "size": 8772
+      "sha256": "e5bd45df4953574b4529e25f538ec690acad80efd86b258a1c41b51b805b2739",
+      "size": 1463
     },
     {
       "path": "js/race/trainingView.js",
-      "sha256": "bcbfb3690a7af7abbeba49ab03ba0be905bd88847320e6a3279f1174c55f2480",
-      "size": 4124
+      "sha256": "7676ef8b3107275433b7a083edee3f8bc8dbc40be572967cd56107e10afafc89",
+      "size": 4044
     },
     {
       "path": "js/src/sim.js",
@@ -191,8 +196,8 @@
     },
     {
       "path": "style.css",
-      "sha256": "be7af212430967c22ea364c91da227e724d12af75f314b13022bac4e2d15a8ce",
-      "size": 4484
+      "sha256": "ae14bea01679d9b7e3fe44acc5c8270bcdcb5ee08f118c85aa72958ac88d85ee",
+      "size": 5621
     },
     {
       "path": "tracks/track01.compiled.json",
@@ -202,8 +207,8 @@
   ],
   "generator": "scripts/package_demo.py",
   "source": {
-    "commit": "d4980d1bd7ec383414c1102b2d0afa68cf287e9e",
+    "commit": "5f54b745b160ff16bd755b3257ac86eb351733cf",
     "dirty": false
   },
-  "total_size": 3159262
+  "total_size": 3182643
 }
