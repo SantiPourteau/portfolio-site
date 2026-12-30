@@ -2,7 +2,7 @@
 
 Six ways of producing a driver, compared on one track under one set of rules: a random policy, a hand-written heuristic, tabular Q-learning, a (1+λ) evolution strategy, DQN and PPO. The visitor drives the same car with the same controls, so the leaderboard has a human reference in it.
 
-The ghosts are recordings. Nothing is inferred in the browser and no model served by anyone else is involved: each run was trained offline and its lap was saved, decision by decision, then replayed here by a TypeScript copy of the simulator that a parity test holds to the Python one.
+The ghosts are recordings. Nothing is inferred in the browser and no model served by anyone else is involved: each run was trained offline and the car's positions were saved 20 times a second; the page plays them back, interpolating between one and the next. The visitor's car is moved by a TypeScript copy of the simulator, which a parity test compares with the Python one within a tolerance.
 
 ## The environment
 
@@ -53,7 +53,7 @@ Final checkpoint after 2,000,000 steps, five seeds per method.
 - Five seeds give ranges, not confidence intervals. The evaluation is one deterministic lap from one standing start, so it does not measure how a policy copes with other situations.
 - There were two official rounds. The evolution strategy was tuned again after its first official seeds had been seen, so those seeds could no longer test it, and the second round used new seeds for every method. For the four methods that work, the second round repeats the first: PPO 28.12 s against 27.92 s, DQN 31.12 s against 30.69 s, Q-learning 43.91 s against 49.46 s.
 - The tuning protocol was amended twice while it ran, each time with results in view and each time written down before the runs it affected. The published results are on seeds that tuning never saw. Nothing here claims that the adopted settings are the best ones.
-- DQN and PPO were checked against a reference library on the same environment. The check is loose: it would catch an implementation that does not learn, and it does not show equivalence.
+- DQN and PPO were checked against a reference library on the same environment. The check is loose: it would catch an implementation that does not learn, and it does not show equivalence. It was run at 500,000 steps, not the 2,000,000 of the results, and for DQN with Double switched off, because the library does not have it: it does not cover the published Double DQN.
 
 ## Who wrote what
 

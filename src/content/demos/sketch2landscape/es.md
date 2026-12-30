@@ -6,7 +6,7 @@ El visitante pinta un mapa tosco con siete pinceles y un modelo chico genera, en
 
 El modelo del que deriva el publicado se entrenó con 42.991 fotos: 37.746 de Open Images (CC BY 2.0) y 5.245 de COCO 2017 (3.487 CC BY 2.0, 1.700 CC BY-SA 2.0 y 58 sin restricciones de copyright conocidas). Así lo declaran los conjuntos; la licencia de cada foto no se verificó en Flickr. En el conjunto base de COCO, cerca de dos tercios de las fotos tienen alguna persona, chica; en el resto no se midió. Entran en una clase «otro», que no tiene pincel.
 
-Los mapas de COCO salen de sus anotaciones; los de Open Images los hizo sin conexión un modelo de terceros. Las anotaciones de ambos conjuntos son CC BY 4.0 (COCO Consortium y Google). Los manifiestos listan origen y licencia de las fotos de entrenamiento, de prueba y excluidas (columna `split`): [VERIFICAR: enlace público a los manifiestos].
+Los mapas de COCO salen de sus anotaciones; los de Open Images los hizo sin conexión un modelo de terceros, DETR (`facebook/detr-resnet-50-panoptic`, Apache-2.0). Las anotaciones de ambos conjuntos son CC BY 4.0 (COCO Consortium y Google). Los manifiestos de [COCO](/demos/sketch2landscape/credits/coco_landscape_manifest_land60.csv) y de [Open Images](/demos/sketch2landscape/credits/openimages_pc_manifest.csv) listan origen y licencia de las fotos de entrenamiento y de prueba (columna `split`); el de COCO incluye además 191 excluidas, con esa columna vacía.
 
 ## El modelo
 
@@ -44,4 +44,4 @@ Según jueces de IA, las cascadas salen como bandas celestes, los ríos como cin
 
 ## Quién lo hizo
 
-Todo el código lo escribieron agentes de IA de programación de forma autónoma, con el objetivo y los límites que fijé. No audité el código ni los resultados: los números los midieron agentes y ninguna persona los reprodujo. Elegí entre versiones tempranas; el modelo publicado lo eligió un agente sin que yo lo viera [VERIFICAR: actualizar después de la prueba a mano de Santiago]. Nada preentrenado por terceros forma parte de lo publicado; esos modelos se usaron sin conexión, para etiquetar y medir.
+Todo el código lo escribieron agentes de IA de programación de forma autónoma, con el objetivo y los límites que fijé. No audité el código ni los resultados: los números los midieron agentes y ninguna persona los reprodujo. Elegí entre versiones tempranas; el modelo publicado lo eligió un agente sin que yo lo viera [VERIFICAR: actualizar después de la prueba a mano de Santiago]. Nada preentrenado por terceros forma parte de lo publicado; esos modelos se usaron sin conexión: DETR para etiquetar y como segundo juez en algunas mediciones, y la red Inception del paquete `pytorch-fid` (Apache-2.0) para calcular el KID.

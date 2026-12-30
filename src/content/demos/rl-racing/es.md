@@ -2,7 +2,7 @@
 
 Seis maneras de producir un piloto, comparadas en una misma pista y con las mismas reglas: una política aleatoria, una heurística escrita a mano, Q-learning tabular, una estrategia evolutiva (1+λ), DQN y PPO. Quien visita la página maneja el mismo auto con los mismos controles, así que la tabla de posiciones tiene una referencia humana.
 
-Los fantasmas son grabaciones. En el navegador no se infiere nada y no interviene ningún modelo servido por terceros: cada corrida se entrenó fuera de línea y su vuelta se guardó decisión por decisión. Acá la repite una copia en TypeScript del simulador, que un test de paridad mantiene igual a la de Python.
+Los fantasmas son grabaciones. En el navegador no se infiere nada y no interviene ningún modelo servido por terceros: cada corrida se entrenó fuera de línea y las posiciones del auto se guardaron 20 veces por segundo; la página las reproduce interpolando entre una y otra. El auto de quien visita la página lo mueve una copia en TypeScript del simulador, que un test de paridad compara con la de Python dentro de una tolerancia.
 
 ## El entorno
 
@@ -53,7 +53,7 @@ La penalidad quedó en 2 después de volver a puntuar corridas guardadas: con 1,
 - Cinco semillas dan rangos, no intervalos de confianza. La evaluación es una sola vuelta determinística desde una largada detenida, así que no mide cómo se las arregla una política en otras situaciones.
 - Hubo dos rondas oficiales. La estrategia evolutiva se volvió a ajustar después de ver sus primeras semillas oficiales, así que esas semillas ya no servían para probarla, y la segunda ronda usó semillas nuevas para todos los métodos. Para los cuatro métodos que funcionan, la segunda ronda repite la primera: PPO 28,12 s contra 27,92 s, DQN 31,12 s contra 30,69 s, Q-learning 43,91 s contra 49,46 s.
 - El protocolo de ajuste se enmendó dos veces mientras corría, las dos con resultados a la vista y las dos por escrito antes de las corridas a las que afectaba. Los resultados publicados son sobre semillas que el ajuste nunca vio. Nada de esto afirma que las configuraciones adoptadas sean las mejores.
-- DQN y PPO se contrastaron con una biblioteca de referencia en el mismo entorno. El contraste es laxo: detectaría una implementación que no aprende, y no demuestra equivalencia.
+- DQN y PPO se contrastaron con una biblioteca de referencia en el mismo entorno. El contraste es laxo: detectaría una implementación que no aprende, y no demuestra equivalencia. Se hizo a 500.000 pasos, no a los 2.000.000 de los resultados, y el de DQN con Double apagado, porque la biblioteca no lo tiene: no cubre al Double DQN publicado.
 
 ## Quién escribió qué
 

@@ -6,11 +6,11 @@ I find the current model weak. This page is as much about why as about the demo.
 
 ## Privacy
 
-The model runs entirely in the browser and the image never leaves the device. The page's content policy blocks connections to any other origin.
+The model runs entirely in the browser and the image never leaves the device. The page's content policy blocks ordinary network requests to other origins (fetch, WebSocket, images), but not WebRTC, new windows or navigation.
 
 ## Data
 
-Only synthetic people: 3,054 generated portraits for training, 92 for validation and 192 held out for evaluation. No photos of real people were used. For each of the six styles the teacher drew every portrait, 3,338 drawings per style.
+Only synthetic people: 3,054 generated portraits for training, 92 for validation and 192 held out for evaluation. No photos of real people were used. For each of the six styles the teacher was given all 3,338 portraits; a few were left without a drawing in blueprint and pop art (see “Known failures”).
 
 ## Teacher and student
 
@@ -41,14 +41,14 @@ There are two different ceilings, and each style hits one or both.
 
 - **The student falls short of the teacher.** Neon changes the photo the most, but its lines are duller and blurrier than the teacher's. Blueprint has softer lines too, and reads as neon in another colour. Marble comes out as white stone with relief but reads as plaster, and the eyes and glasses stay those of the photo.
 - **The teacher itself is the limit.** Charcoal is almost equal to its teacher, and under the hatching it is still a black and white photo. Cartoon is a smoothed photo with a dark outline. The marble teacher is uneven: it sometimes changes the face.
-- **Pop art** is the closest to its teacher and the second most accomplished.
+- **Pop art**, to the eye, is close to its teacher and the second most accomplished.
 
 The style-by-style reading above is the judgement of the AI session that trained the model, not a measurement.
 
 Known failures:
 
 - The diffusion model's content filter returns black images by mistake. In the final data it left 13 people without a blueprint drawing and 4 without a pop art one.
-- Charcoal is the only style whose frame-to-frame error under motion is higher than the photo's own (0.0261 against 0.0122), so its grain can flicker.
+- Charcoal (0.0261) and marble (0.0142) have a frame-to-frame error under motion higher than the photo's own (0.0122). The grain of charcoal, which is the furthest off, may flicker; this was not checked on video.
 - On darker skin, charcoal loads the face with black, as its teacher does. This was seen in the previous model.
 
 ## What was not measured

@@ -6,11 +6,11 @@ El modelo actual me parece flojo. Esta página trata tanto del porqué como de l
 
 ## Privacidad
 
-El modelo corre entero en el navegador y la imagen no sale del dispositivo. La política de contenido de la página bloquea las conexiones a cualquier otro origen.
+El modelo corre entero en el navegador y la imagen no sale del dispositivo. La política de contenido de la página bloquea los pedidos de red comunes a otros orígenes (fetch, WebSocket, imágenes), pero no WebRTC, las ventanas nuevas ni la navegación.
 
 ## Datos
 
-Solo personas sintéticas: 3.054 retratos generados para entrenar, 92 para validar y 192 apartados para evaluar. No se usaron fotos de personas reales. Para cada uno de los seis estilos el maestro dibujó todos los retratos, 3.338 dibujos por estilo.
+Solo personas sintéticas: 3.054 retratos generados para entrenar, 92 para validar y 192 apartados para evaluar. No se usaron fotos de personas reales. Para cada uno de los seis estilos se le pasaron al maestro los 3.338 retratos; unos pocos quedaron sin dibujo en plano y en pop art (ver «Fallas conocidas»).
 
 ## Maestro y alumno
 
@@ -41,14 +41,14 @@ Hay dos techos distintos, y cada estilo choca con uno o con los dos.
 
 - **El alumno no llega al maestro.** Neón es el que más cambia la foto, pero sus líneas son más apagadas y borrosas que las del maestro. Plano también tiene líneas más blandas, y se lee como un neón en otro color. Mármol sale como piedra blanca con relieve pero se lee como yeso, y los ojos y los anteojos siguen siendo los de la foto.
 - **El límite es el maestro.** Carbonilla es casi igual a su maestro, y debajo del rayado sigue siendo una foto en blanco y negro. Cartoon es una foto alisada con contorno oscuro. El maestro de mármol es desparejo: a veces cambia la cara.
-- **Pop art** es el más cercano a su maestro y el segundo más logrado.
+- **Pop art**, a la vista, queda cerca de su maestro y es el segundo más logrado.
 
 Esa lectura estilo por estilo es el juicio de la sesión de IA que entrenó el modelo, no una medición.
 
 Fallas conocidas:
 
 - El filtro de contenido del modelo de difusión devuelve imágenes en negro por error. En los datos finales dejó a 13 personas sin dibujo de plano y a 4 sin dibujo de pop art.
-- Carbonilla es el único estilo cuyo error entre cuadros con movimiento es mayor que el de la propia foto (0,0261 contra 0,0122), así que su grano puede parpadear.
+- Carbonilla (0,0261) y mármol (0,0142) tienen un error entre cuadros con movimiento mayor que el de la propia foto (0,0122). El grano de carbonilla, que es la que más se aleja, puede parpadear; no se comprobó en video.
 - En pieles más oscuras, carbonilla carga la cara de negro, igual que su maestro. Esto se vio en el modelo anterior.
 
 ## Qué no se midió

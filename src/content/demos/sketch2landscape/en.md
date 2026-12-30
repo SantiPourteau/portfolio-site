@@ -6,7 +6,7 @@ The visitor paints a rough map with seven brushes, and a small model generates, 
 
 The published model derives from one trained on 42,991 photos: 37,746 from Open Images (CC BY 2.0) and 5,245 from COCO 2017 (3,487 CC BY 2.0, 1,700 CC BY-SA 2.0 and 58 with no known copyright restrictions). The datasets declare this; each photo's license was not verified on Flickr. In the base COCO set, about two thirds of the photos have at least one person, small; in the rest this was not measured. They fall into an “other” class, which has no brush.
 
-The COCO maps come from its annotations; the Open Images maps were made offline by a third-party model. The annotations of both datasets are CC BY 4.0 (COCO Consortium and Google). The manifests list the origin and license of the training, test and excluded photos (`split` column): [VERIFICAR: public link to the manifests].
+The COCO maps come from its annotations; the Open Images maps were made offline by a third-party model, DETR (`facebook/detr-resnet-50-panoptic`, Apache-2.0). The annotations of both datasets are CC BY 4.0 (COCO Consortium and Google). The [COCO](/demos/sketch2landscape/credits/coco_landscape_manifest_land60.csv) and [Open Images](/demos/sketch2landscape/credits/openimages_pc_manifest.csv) manifests list the origin and license of the training and test photos (`split` column); the COCO one also includes 191 excluded photos, with that column empty.
 
 ## The model
 
@@ -44,4 +44,4 @@ According to AI judges, waterfalls come out as light blue bands, rivers as ribbo
 
 ## Who made it
 
-All the code was written by AI coding agents autonomously, with the goal and the limits I set. I did not audit the code or the results: the numbers were measured by agents and no person reproduced them. I chose between early versions; the published model was chosen by an agent without my seeing it [VERIFICAR: update after Santiago's hands-on test]. Nothing pretrained by third parties is part of what is published; such models were used offline, to label and measure.
+All the code was written by AI coding agents autonomously, with the goal and the limits I set. I did not audit the code or the results: the numbers were measured by agents and no person reproduced them. I chose between early versions; the published model was chosen by an agent without my seeing it [VERIFICAR: update after Santiago's hands-on test]. Nothing pretrained by third parties is part of what is published; such models were used offline: DETR to label and as a second judge in some measurements, and the Inception network from the `pytorch-fid` package (Apache-2.0) to compute KID.

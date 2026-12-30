@@ -197,7 +197,10 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
   problem, data, baseline, what failed, evaluation with numbers, and who wrote
   what, in both languages with the same facts.
 - Authorship is stated as it is. Where the code was written by AI coding agents
-  and Santiago has not reviewed it, the page says so. No AI product is named.
+  and Santiago has not reviewed it, the page says so. The AI coding assistants
+  that wrote the code are not named; methods, architectures, third-party models
+  used offline and datasets are named as usual, with their license where it
+  applies.
 - Every number must trace to the demo's own record. No "real time" and no
   performance claim that was not measured.
 
