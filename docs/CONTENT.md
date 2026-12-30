@@ -195,15 +195,18 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
   hand.
 - The "how it was built" account is `src/content/demos/<name>/<locale>.md`:
   problem, data, baseline, what failed, evaluation with numbers, and who wrote
-  what. English is drafted first and Spanish follows once Santiago approves the
-  claims; until then the Spanish page says the account is being written.
+  what, in both languages with the same facts.
 - Authorship is stated as it is. Where the code was written by AI coding agents
   and Santiago has not reviewed it, the page says so. No AI product is named.
 - Every number must trace to the demo's own record. No "real time" and no
   performance claim that was not measured.
 
-Status: RL racing is in place with an English draft awaiting Santiago's review.
-Webcam restyle and sketch to landscape are not integrated yet.
+- A demo that needs response headers gets one block in `public/_headers`, scoped
+  to its own paths. Webcam restyle needs cross-origin isolation on its folder and
+  on the two pages that embed it.
+
+Status: RL racing and webcam restyle are in place in both languages, awaiting
+Santiago's review of the copy. Sketch to landscape is not integrated yet.
 
 ## Education
 

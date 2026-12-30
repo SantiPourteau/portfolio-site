@@ -58,6 +58,7 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
       data-src={assetUrl}
       data-title={copy.title}
       data-allow={demo.frameAllow}
+      data-fit={demo.frameFitsContent ? "content" : undefined}
     >
       <Image src={demo.poster} alt={copy.posterAlt} widths={[640, 1280]} sizes="(max-width: 76rem) 100vw, 74rem" loading="eager" />
       <div class="demo-stage-prompt">
@@ -82,7 +83,7 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
 <script>
   for (const stage of document.querySelectorAll<HTMLElement>("[data-demo-stage]")) {
     stage.querySelector("[data-demo-load]")?.addEventListener("click", (event) => {
-      const { src, title, allow } = stage.dataset;
+      const { src, title, allow, fit } = stage.dataset;
       if (!src) return; // Leave the plain link to work.
       event.preventDefault();
       const frame = document.createElement("iframe");
@@ -91,6 +92,16 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
       if (allow) frame.allow = allow;
       // Keyboard-driven demos need the focus inside the frame.
       frame.addEventListener("load", () => frame.focus());
+      if (fit === "content") {
+        // Same origin, so the page can read the demo's height and spare it a second scrollbar.
+        frame.addEventListener("load", () => {
+          const root = frame.contentDocument?.documentElement;
+          if (!root) return;
+          const resize = () => (stage.style.height = `${root.scrollHeight}px`);
+          new ResizeObserver(resize).observe(root);
+          resize();
+        });
+      }
       stage.replaceChildren(frame);
     });
   }

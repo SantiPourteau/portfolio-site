@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Webcam restyle</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <!-- The texts below are the English ones. src/main.js replaces every element that has a
+       data-i18n or data-i18n-aria attribute with the entry of that name in src/i18n.js, in the
+       language of `?lang=`. -->
+  <body data-state="loading">
+    <main>
+      <h1 data-i18n="title">Webcam restyle</h1>
+      <p id="privacy" class="privacy">
+        <strong data-i18n="privacyLead">Your image never leaves this device.</strong>
+        <span data-i18n="privacyRest">Every frame is processed inside your browser; nothing is uploaded or stored.</span>
+      </p>
+
+      <p id="status" class="status" role="status" data-i18n="status.loading">Loading the model…</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="info" class="info" hidden></p>
+      <noscript><p class="error">This page needs JavaScript. / Esta página necesita JavaScript.</p></noscript>
+
+      <div class="layout">
+        <div class="panel">
+          <section aria-labelledby="step-source">
+            <h2 id="step-source" data-i18n="stepSource">1. Choose a source</h2>
+            <div class="buttons">
+              <button id="camera" class="primary" type="button" disabled data-i18n="useWebcam">Use webcam</button>
+              <button id="sample" type="button" disabled data-i18n="sampleClip">Try a sample clip</button>
+              <span class="file">
+                <input id="file" type="file" accept="video/*" disabled>
+                <label for="file" data-i18n="videoFile">Or a video file</label>
+              </span>
+              <button id="stop" type="button" disabled data-i18n="stop">Stop</button>
+            </div>
+            <p class="note" data-i18n="sampleNote">The people in the sample clip are synthetic: they were generated for this project and are not photos of anyone.</p>
+          </section>
+
+          <section aria-labelledby="step-style">
+            <h2 id="step-style" data-i18n="stepStyle">2. Choose a style</h2>
+            <div id="styles" class="chips" role="radiogroup" data-i18n-aria="stylesGroup" aria-label="Style"></div>
+            <button id="more-styles" class="link" type="button" aria-controls="styles" aria-expanded="false" hidden></button>
+            <p id="model-note" class="note" hidden></p>
+          </section>
+
+          <details>
+            <summary data-i18n="moreOptions">More options</summary>
+            <p class="field">
+              <label for="models" data-i18n="modelLabel">Model</label>
+              <select id="models"></select>
+            </p>
+            <p class="note" data-i18n="modelReloadNote">Changing the model reloads the page, and the source has to be chosen again.</p>
+          </details>
+        </div>
+
+        <section class="stage" aria-labelledby="step-compare">
+          <h2 id="step-compare" data-i18n="stepCompare">3. Compare source and result</h2>
+          <div class="views">
+            <figure>
+              <video id="source" muted playsinline loop data-i18n-aria="sourceAria" aria-label="Source video"></video>
+              <figcaption data-i18n="source">Source</figcaption>
+            </figure>
+            <figure>
+              <canvas id="output" width="256" height="256" role="img" data-i18n-aria="outputAria" aria-label="Restyled video"></canvas>
+              <figcaption data-i18n="restyled">Restyled</figcaption>
+            </figure>
+          </div>
+
+          <div class="facts">
+            <div>
+              <h3 data-i18n="runningTitle">What is running</h3>
+              <dl id="running">
+                <div><dt data-i18n="runningModel">Model</dt><dd id="running-model">–</dd></div>
+                <div><dt data-i18n="runningSize">Size</dt><dd><span id="model-parameters"></span><span id="model-size">–</span></dd></div>
+                <div><dt data-i18n="runningStyle">Style</dt><dd id="running-style">–</dd></div>
+                <div><dt data-i18n="runningOn">Runs on</dt><dd id="ep">–</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3 data-i18n="measuredTitle">Measured on this device</h3>
+              <dl>
+                <div><dt data-i18n="fps">Frames per second</dt><dd id="fps">–</dd></div>
+                <div><dt data-i18n="latency">Inference latency (average)</dt><dd id="latency">–</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <a id="notice" href="models/v2/NOTICE.txt" target="_blank" rel="noopener" data-i18n="noticeLink">Model licence and use restrictions</a>
+      </footer>
+    </main>
+  </body>
+</html>

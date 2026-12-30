@@ -1,0 +1,78 @@
+/* Dark only: the page sits in a frame of the site and does not follow the system's scheme. */
+:root {
+  color-scheme: dark;
+  --bg: #101317;
+  --panel: #1a1f26;
+  --raised: #262d37;
+  --line: #3a4350;
+  --text: #e9ecf0;
+  --muted: #aab3bf;
+  --accent: #7cc4ff;
+  --on-accent: #0b1620;
+  --error: #ffa3a3;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { max-width: 74rem; margin: 0 auto; padding: 1rem; }
+h1 { margin: 0 0 .5rem; font-size: 1.25rem; }
+h2 { margin: 0 0 .5rem; font-size: 1rem; }
+h3 { margin: 0 0 .25rem; font-size: .8125rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 0; }
+a { color: var(--accent); }
+
+.privacy, .error, .info { padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); overflow-wrap: anywhere; }
+.privacy { border-left: .3rem solid var(--accent); }
+.privacy strong { display: block; font-size: 1.125rem; }
+.status { margin: .6rem 0; color: var(--muted); }
+.error, .info { margin: .6rem 0; }
+.error { border-color: var(--error); color: var(--error); }
+.note { margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+
+.layout { display: grid; gap: 1.25rem; margin-top: .75rem; }
+.panel { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+.stage { min-width: 0; }
+@media (min-width: 52rem) {
+  .layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+}
+
+/* Controls */
+button, select, .file label { font: inherit; max-width: 100%; min-height: 2.5rem; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--raised); color: var(--text); cursor: pointer; }
+.file label { display: inline-flex; align-items: center; }
+button.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+button:disabled, .file input:disabled + label { opacity: .5; cursor: default; }
+button.link { min-height: 0; margin-top: .6rem; padding: 0; border: 0; background: none; color: var(--accent); text-align: left; text-decoration: underline; }
+.buttons, .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.field { display: flex; flex-direction: column; gap: .25rem; margin-top: .5rem; }
+.field label { font-size: .875rem; }
+summary { cursor: pointer; }
+
+/* Inputs that are shown through their label: kept in the page so that the keyboard reaches them. */
+.file, .chip { position: relative; }
+.file input, .chip input { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Styles: radio buttons drawn as chips */
+.chip span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .4rem 1rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--raised); cursor: pointer; }
+.chip input:checked + span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+:focus-visible, .file input:focus-visible + label, .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip input:checked:focus-visible + span { outline-color: var(--text); }
+
+/* Views */
+.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+figure { margin: 0; }
+video, canvas { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
+.mirrored video, .mirrored canvas { transform: scaleX(-1); }
+figcaption { margin-top: .25rem; font-size: .875rem; color: var(--muted); }
+@media (max-width: 34rem) { .views { grid-template-columns: 1fr; } }
+
+/* What is running, and what was measured */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+dl { margin: 0; }
+dl div { display: flex; flex-wrap: wrap; gap: 0 .5rem; }
+dt { color: var(--muted); }
+dt::after { content: ":"; }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+footer { margin-top: 1.25rem; font-size: .875rem; }
