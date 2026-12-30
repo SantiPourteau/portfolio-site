@@ -251,6 +251,135 @@ h3 {
   background: var(--surface);
 }
 
+.demo-list {
+  display: grid;
+  gap: 1px;
+  margin-top: 2.5rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.demo-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--surface);
+}
+
+.demo-card p {
+  color: var(--muted);
+}
+
+.demo-card img,
+.demo-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.demo-requirement {
+  font-size: 0.9rem;
+}
+
+.demo-page {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.demo-page h1 {
+  max-width: none;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.demo-back {
+  margin: 0 0 2.5rem;
+  font-size: 0.86rem;
+}
+
+.demo-back a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* The demo keeps its own dark look inside the page, like an embedded player. */
+.demo-stage {
+  position: relative;
+  height: min(46rem, 85vh);
+  overflow: hidden;
+  background: #14161a;
+}
+
+.demo-stage img {
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.demo-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.demo-stage-prompt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: #f3f1eb;
+  text-align: center;
+}
+
+.demo-stage-prompt p {
+  margin: 0;
+}
+
+.demo-stage-prompt .primary-action:hover {
+  background: var(--accent-contrast);
+}
+
+.demo-standalone {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.demo-writeup {
+  max-width: 70ch;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  color: var(--muted);
+}
+
+.demo-writeup h2 {
+  margin-top: 3rem;
+  color: var(--text);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.demo-writeup table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-writeup th,
+.demo-writeup td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.demo-writeup th {
+  color: var(--text);
+}
+
 .education-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -349,6 +478,15 @@ footer p {
 
   .project-list {
     grid-template-columns: 1fr;
+  }
+
+  .demo-card {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-writeup table {
+    display: block;
+    overflow-x: auto;
   }
 
   .item-heading,

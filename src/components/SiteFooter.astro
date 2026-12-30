@@ -1,0 +1,14 @@
+---
+import { siteContent, type Locale } from "../content/site";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<footer>
+  <p>© {new Date().getFullYear()} Santiago Pourteau</p>
+  <p>{siteContent[lang].footer}</p>
+</footer>

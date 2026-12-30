@@ -181,6 +181,30 @@ by professional work or Bumbledesa.
 The thesis remains in progress and is intentionally excluded from the MVP's
 selected-work section until Santiago chooses to revisit it.
 
+## Playable demos
+
+Added after the MVP (Portfolio HQ, D-017). A home-page section after "Selected
+work", with a navigation item and one card per demo. Each demo has a page per
+locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
+
+- Card and page facts live in `src/content/demos.ts`: shared facts once per
+  demo, prose per locale.
+- The playable part is the generated folder `public/demos/<name>/`, embedded in
+  a frame that loads only when the visitor asks, with the download size stated.
+  The folder is packaged from the demo's own repository and is never edited by
+  hand.
+- The "how it was built" account is `src/content/demos/<name>/<locale>.md`:
+  problem, data, baseline, what failed, evaluation with numbers, and who wrote
+  what. English is drafted first and Spanish follows once Santiago approves the
+  claims; until then the Spanish page says the account is being written.
+- Authorship is stated as it is. Where the code was written by AI coding agents
+  and Santiago has not reviewed it, the page says so. No AI product is named.
+- Every number must trace to the demo's own record. No "real time" and no
+  performance claim that was not measured.
+
+Status: RL racing is in place with an English draft awaiting Santiago's review.
+Webcam restyle and sketch to landscape are not integrated yet.
+
 ## Education
 
 ### Universidad de San Andrés

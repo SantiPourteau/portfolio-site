@@ -1,0 +1,97 @@
+---
+import type { GetStaticPaths, MarkdownInstance } from "astro";
+import { Image } from "astro:assets";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import {
+  demoAssetUrl,
+  demos,
+  demosUi,
+  formatDownload,
+  type Demo,
+} from "../../../content/demos";
+import { locales, siteContent, type Locale } from "../../../content/site";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (() =>
+  locales.flatMap((lang) =>
+    demos.map((demo) => ({ params: { lang, slug: demo.slug }, props: { lang, demo } })),
+  )) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Locale;
+  demo: Demo;
+}
+
+const { lang, demo } = Astro.props;
+const copy = demo.copy[lang];
+const ui = demosUi[lang];
+const assetUrl = demoAssetUrl(lang, demo.slug);
+
+// One Markdown file per demo and locale: src/content/demos/<slug>/<lang>.md.
+const writeups = import.meta.glob<MarkdownInstance<Record<string, never>>>(
+  "../../../content/demos/*/*.md",
+  { eager: true },
+);
+const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Content;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${copy.title} | Santiago Pourteau`}
+  description={copy.summary}
+  skipLabel={siteContent[lang].accessibility.skipToContent}
+  pagePath={`demos/${demo.slug}/`}
+>
+  <SiteHeader lang={lang} pagePath={`demos/${demo.slug}/`} />
+
+  <main id="main-content" class="demo-page">
+    <p class="demo-back"><a href={`/${lang}/#demos`}><span aria-hidden="true">←</span> {ui.back}</a></p>
+    <p class="eyebrow">{copy.category}</p>
+    <h1>{copy.title}</h1>
+    <p class="hero-copy">{copy.summary}</p>
+
+    <!-- Nothing of the demo downloads until the visitor asks. Without JavaScript the link opens the demo itself. -->
+    <div
+      class="demo-stage"
+      data-demo-stage
+      data-src={assetUrl}
+      data-title={copy.title}
+      data-allow={demo.frameAllow}
+    >
+      <Image src={demo.poster} alt={copy.posterAlt} widths={[640, 1280]} sizes="(max-width: 76rem) 100vw, 74rem" loading="eager" />
+      <div class="demo-stage-prompt">
+        <a class="primary-action" href={assetUrl} data-demo-load>
+          {ui.load} ({formatDownload(lang, demo.downloadMb)})
+        </a>
+        <p>{copy.requirement}</p>
+      </div>
+    </div>
+    <p class="demo-standalone">
+      <a href={assetUrl}>{ui.openStandalone} <span aria-hidden="true">↗</span></a>
+    </p>
+
+    <article class="demo-writeup">
+      {Writeup ? <Writeup /> : <p>{ui.writeupPending}</p>}
+    </article>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>
+
+<script>
+  for (const stage of document.querySelectorAll<HTMLElement>("[data-demo-stage]")) {
+    stage.querySelector("[data-demo-load]")?.addEventListener("click", (event) => {
+      const { src, title, allow } = stage.dataset;
+      if (!src) return; // Leave the plain link to work.
+      event.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = src;
+      frame.title = title ?? "";
+      if (allow) frame.allow = allow;
+      // Keyboard-driven demos need the focus inside the frame.
+      frame.addEventListener("load", () => frame.focus());
+      stage.replaceChildren(frame);
+    });
+  }
+</script>

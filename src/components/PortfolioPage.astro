@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+import { demoPath, demos, demosUi } from "../content/demos";
 import { siteContent, type Locale } from "../content/site";
 
 interface Props {
@@ -8,6 +12,7 @@ interface Props {
 
 const { lang } = Astro.props as { lang: Locale };
 const content = siteContent[lang];
+const ui = demosUi[lang];
 ---
 
 <BaseLayout
@@ -16,33 +21,7 @@ const content = siteContent[lang];
   description={content.meta.description}
   skipLabel={content.accessibility.skipToContent}
 >
-  <header class="site-header">
-    <a class="wordmark" href={`/${lang}/`} aria-label={content.accessibility.home}>
-      SP
-    </a>
-
-    <nav aria-label={content.accessibility.primaryNavigation}>
-      <ul>
-        {content.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </nav>
-
-    <nav class="language-switcher" aria-label={content.accessibility.languageSwitcher}>
-      <a
-        href="/en/"
-        lang="en"
-        hreflang="en"
-        aria-current={lang === "en" ? "page" : undefined}
-      >EN</a>
-      <span aria-hidden="true">/</span>
-      <a
-        href="/es/"
-        lang="es"
-        hreflang="es"
-        aria-current={lang === "es" ? "page" : undefined}
-      >ES</a>
-    </nav>
-  </header>
+  <SiteHeader lang={lang} />
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
@@ -100,8 +79,32 @@ const content = siteContent[lang];
       </div>
     </section>
 
-    <section id="education" class="content-section" aria-labelledby="education-title">
+    <section id="demos" class="content-section" aria-labelledby="demos-title">
       <p class="section-index">04</p>
+      <div>
+        <h2 id="demos-title">{ui.sectionTitle}</h2>
+        <p>{ui.sectionIntro}</p>
+        <div class="demo-list">
+          {demos.map((demo) => (
+            <article class="demo-card">
+              <a class="demo-card-poster" href={demoPath(lang, demo.slug)} tabindex="-1" aria-hidden="true">
+                <Image src={demo.poster} alt="" widths={[480, 960]} sizes="(max-width: 48rem) 100vw, 30rem" />
+              </a>
+              <div>
+                <p class="eyebrow">{demo.copy[lang].category}</p>
+                <h3>{demo.copy[lang].title}</h3>
+                <p>{demo.copy[lang].summary}</p>
+                <p class="demo-requirement">{demo.copy[lang].requirement}</p>
+                <a href={demoPath(lang, demo.slug)}>{ui.cardLink} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="content-section" aria-labelledby="education-title">
+      <p class="section-index">05</p>
       <div>
         <h2 id="education-title">{content.education.title}</h2>
         <article>
@@ -128,7 +131,7 @@ const content = siteContent[lang];
     </section>
 
     <section id="writing" class="content-section" aria-labelledby="writing-title">
-      <p class="section-index">05</p>
+      <p class="section-index">06</p>
       <div>
         <h2 id="writing-title">{content.writing.title}</h2>
         <p>{content.writing.introduction}</p>
@@ -154,8 +157,5 @@ const content = siteContent[lang];
     </section>
   </main>
 
-  <footer>
-    <p>© {new Date().getFullYear()} Santiago Pourteau</p>
-    <p>{content.footer}</p>
-  </footer>
+  <SiteFooter lang={lang} />
 </BaseLayout>
