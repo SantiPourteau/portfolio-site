@@ -1,0 +1,9 @@
+# Headers the webcam restyle demo needs: cross-origin isolation for the WebAssembly
+# threads, and the policy that blocks connections to other origins. They copy the
+# ones in the demo's server.mjs. Remove noindex once the site links to the demo.
+/demos/webcam-restyle/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
