@@ -15,5 +15,6 @@
   ],
   "assets": {
     "directory": "./dist"
-  }
+  },
+  "previews": {}
 }
