@@ -30,18 +30,14 @@ Lo que más cambió la imagen, según jueces de IA, fue darle a la red el color 
 
 ## Evaluación
 
-El respeto del mapa lo mide un segmentador propio. Su techo de referencia, 0,799, es lo que acierta sobre fotos reales con sus mapas limpios; una imagen generada puede superarlo porque se lee más fácil.
+El respeto del mapa lo mide un segmentador propio: una red que mira la imagen generada y dice qué clase ve en cada zona; el acierto es la fracción que coincide con el mapa pintado. El KID se calcula con la red Inception del paquete `pytorch-fid` (Apache-2.0), y DETR se usó además como segundo juez en algunas mediciones. Ninguno de esos modelos de terceros forma parte de lo publicado. Su techo de referencia, 0,799, es lo que acierta sobre fotos reales con sus mapas limpios; una imagen generada puede superarlo porque se lee más fácil.
 
 - En 500 mapas de prueba de COCO, degradados y con una sola semilla: acierto 0,899 (techo 0,799; las fotos reales, contra esos mapas, dan 0,697) y KID ×1000 78,5 ± 3,3.
 - En 24 bocetos escritos por un agente: 0,729 y 0,768 con dos ruidos. Para bocetos no hay un techo medido: no existen fotos que les correspondan. El modelo anterior daba 0,768 y 0,772: el publicado respeta peor esos mapas.
 - Dos jueces de IA, a ciegas y con una paleta anterior, lo vieron más nítido y claramente mejor que el modelo previo.
 
-El control de memorización cumplió las condiciones fijadas de antemano, pero no prueba que el modelo no memorice: la prueba contra el modelo anterior tuvo cerca de la mitad de la sensibilidad de controles previos, y quedó una duda abierta en mapas con nieve.
+También se buscó si el modelo copia fotos de entrenamiento en vez de componer. Ese control cumplió las condiciones fijadas de antemano, pero no prueba que el modelo no memorice: la prueba contra el modelo anterior tuvo cerca de la mitad de la sensibilidad de controles previos, y quedó una duda abierta en mapas con nieve.
 
 ## Límites conocidos
 
 Según jueces de IA, las cascadas salen como bandas celestes, los ríos como cintas, los objetos chicos pegados, algunos troncos deformados y parte de la nieve como arena; los mapas que no son paisajes dan collages. No es fotorrealista. No hay evaluación registrada con mapas dibujados por personas.
-
-## Quién lo hizo
-
-Todo el código lo escribieron agentes de IA de programación de forma autónoma, con el objetivo y los límites que fijé. No audité el código ni los resultados: los números los midieron agentes y ninguna persona los reprodujo. Elegí entre versiones tempranas; el modelo publicado lo eligió un agente sin que yo lo viera [VERIFICAR: actualizar después de la prueba a mano de Santiago]. Nada preentrenado por terceros forma parte de lo publicado; esos modelos se usaron sin conexión: DETR para etiquetar y como segundo juez en algunas mediciones, y la red Inception del paquete `pytorch-fid` (Apache-2.0) para calcular el KID.

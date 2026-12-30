@@ -217,13 +217,12 @@ behind the demo from intuition to formalism; the account keeps the numbers.
 - The file is `src/content/demos/<name>/theory.<en|es>.md`, with `title` and
   `description` in its frontmatter (the build fails without them). The body
   starts at `##`; those headings make the table of contents.
-- General theory goes in the running text, with a reference that was checked
-  against its source. What the project chose, discarded or measured goes in a
-  box: `<aside class="project-note">`, a blank line, `**In this project**`, a
-  blank line, the text, a blank line, `</aside>`.
-- Each project fact is followed by an HTML comment naming its source
-  (`<!-- fuente: file:line -->`). Comments are removed at build time
-  (`src/markdown/comments.mjs`), so they trace claims without being published.
+- The page is general theory of what the demo uses, for a reader who already
+  knows the basics of the field. It does not cite the code, file names, the
+  project's documents or implementation values, and it does not speak of
+  Santiago in the third person. Decisions and results live in the account.
+- A section may say in one sentence, without numbers, which of the options the
+  demo uses. Every reference was checked against its source.
 - Formulas are TeX, `$x$` inline and `$$x$$` on their own paragraph, rendered
   to MathML at build time (`src/markdown/math.mjs`, with `temml` as a
   development dependency): no script, style sheet or font reaches the browser.

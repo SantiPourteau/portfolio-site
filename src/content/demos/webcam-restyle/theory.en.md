@@ -1,11 +1,9 @@
 ---
 title: "The theory behind the student that redraws the webcam"
-description: "How a small network learns to copy a teacher's drawings, why its loss function erases whatever the teacher does not repeat, and what can and cannot be claimed about its results."
+description: "How a small network learns to copy a teacher's drawings, why its loss function erases whatever the teacher does not repeat, and what a browser needs in order to run it."
 ---
 
-**What you will be able to explain after reading this.** What separates content from style. What is gained, and what ceiling is accepted, by distilling a teacher into a small network. What strength controls in a diffusion model that starts from an image. Why L1 returns the median of the possible drawings. What a Gram matrix sees and what it does not. Why a frame-by-frame network can flicker. And what a browser needs in order to run it. The results are in the write-up; this page covers the why.
-
-The "In this project" boxes contain what was chosen and what was measured. Outside them there is only general theory, with made-up numbers in the examples so that the arithmetic can be done by hand.
+**What you will be able to explain after reading this.** What separates content from style. What is gained, and what ceiling is accepted, by distilling a teacher into a small network. What strength controls in a diffusion model that starts from an image. Why L1 returns the median of the possible drawings. What a Gram matrix sees and what it does not. Why a frame-by-frame network can flicker. And what a browser needs in order to run it. The examples use made-up numbers so that the arithmetic can be done by hand. The project's decisions and results are in [the write-up](/en/demos/webcam-restyle/#account).
 
 ## Style transfer
 
@@ -27,15 +25,7 @@ $$x^* = \arg\min_x\; \alpha\, L_{\text{content}}(x, p) + \beta\, L_{\text{style}
 
 It is slow because every new image requires solving the problem again, with many passes through the network. The alternative is to train a network that gives the result in a single pass. Johnson et al. (2016) report a difference of three orders of magnitude.
 
-<aside class="project-note">
-
-**In this project**
-
-The student is a single-pass network, but it was not trained with the Gatys objective. There is no reference painting: there is a target drawing for each photo. The Gram matrix appears only as an auxiliary term, in two of the six styles.
-
-</aside>
-
-<!-- fuente: src/webcam_restyle/train.py:518-560 / texture.py:1-7 / web/models/v2/manifest.json -->
+The demo uses a single-pass network, trained with a target drawing for each photo.
 
 ## Distillation: a teacher and a student
 
@@ -44,6 +34,8 @@ An expensive model solves the task well and a cheap one learns to imitate its an
 With images there is a simpler variant, **supervised regression on pairs**. The teacher $T$ draws each photo $x_i$ in style $e$, the drawings are saved, and the student $S_\phi$ minimizes the distance:
 
 $$\min_\phi\; \sum_{i,\,e} \ell\big(S_\phi(x_i, e),\; T_e(x_i)\big)$$
+
+The demo uses this variant.
 
 What is gained is freedom: the teacher can be slow, need another machine or not be a network at all. What is accepted is a ceiling. With a distance $d$ that satisfies the triangle inequality and an ideal drawing $I$:
 
@@ -57,22 +49,10 @@ Example: if the teacher is 0.30 away from the ideal and the student 0.05 away fr
 
 <figcaption>
 
-The student knows the teacher only through the saved pairs. Neither the teacher nor the VGG-16 network travels to the page.
+The demo's configuration. The student knows the teacher only through the saved pairs. Neither the teacher nor the VGG-16 network travels to the page.
 
 </figcaption>
 </figure>
-
-<aside class="project-note">
-
-**In this project**
-
-Those two distances are the "two ceilings" of the write-up. In neon, the one that weighs is the distance between student and teacher. In charcoal and cartoon the student copies closely, and the teacher is the limit. Marble hits both.
-
-The ideal is a visual judgment. What was measured is the distance to the teacher, on 92 validation portraits (table in the write-up).
-
-</aside>
-
-<!-- fuente: DEC-069 / DEC-078 / HANDOFF.md:116-130 / la desigualdad triangular como lectura de los dos techos es de esta página -->
 
 ## The teacher
 
@@ -93,27 +73,15 @@ Four pieces complete the teacher:
 - **Classifier-free guidance.** The network predicts with the text and without it, and the difference is exaggerated (Ho and Salimans, 2022): $\hat\varepsilon = \varepsilon_{\text{uncond}} + s\,(\varepsilon_{\text{cond}} - \varepsilon_{\text{uncond}})$. With 0.10 without text, 0.16 with text and $s = 7$, it gives $0.10 + 7 \cdot 0.06 = 0.52$. More guidance gives closer adherence to the text and less variety.
 - **ControlNet.** A trainable copy of part of the network receives a control image, for example an edge map, and adds its signal to the original network, which stays frozen (Zhang et al., 2023). Canny edges (1986) mark where the intensity changes abruptly.
 
+The demo uses these pieces for neon, marble, pop art and blueprint.
+
 ### Starting from an image: strength
 
 To redraw a photo, noise is added up to an intermediate point and removed from there. This is the idea of SDEdit (Meng et al., 2022), known as *img2img*. The **strength** chooses that point: with 0 the input image is left as it is; with 1, almost nothing of it remains.
 
 With 20 steps and strength 0.6, the last 12 are run. Large patches of color survive the noise better. That is why it matters which image the process starts from.
 
-<aside class="project-note">
-
-**In this project**
-
-Neon, marble, pop art and blueprint use Stable Diffusion 1.5 at 512 px, with ControlNet Canny, guidance 7 and DPM-Solver++. The strengths are 0.63, 0.75, 0.45 and 0.50; 10, 10, 6 and 7 steps are run.
-
-**Diffusion does not start from the photo.** First, a fixed rule recolors it: violet night with magenta and cyan edges in neon, a single light stone in marble, four flat inks in pop art, light lines on blue in blueprint. Afterwards, another calculation pulls the smooth colors of the drawing toward those of that starting point. In neon, the starting point already looks like neon without any help from diffusion.
-
-In validation, the neon rule alone is 0.0773 away from the final drawing (L1) and the untouched photo, 0.3322. It was done on purpose: what a fixed rule puts in is what the student keeps.
-
-LCM-LoRA, a module that allows sampling in very few steps (Luo et al., 2023), **was used to generate the input portraits**, in 6 steps. It was discarded for drawing these styles: to the eye, they came out smooth, as if airbrushed.
-
-</aside>
-
-<!-- fuente: diffusion.py:92-137,169-206 / recipes.py:103,178-192,256-276,435-447,474-479,517-538 / DEC-045 / DEC-047 / DEC-065 / DEC-069 (tabla "regla sola") / pasos: derivados de fuerza por pasos, hacia abajo -->
+In the demo, diffusion does not start from the photo but from a version recolored by a fixed rule.
 
 ### Fixed rules: a teacher without a network
 
@@ -122,19 +90,7 @@ A classic filter can also be a teacher. Two typical operations:
 - **Local contrast.** Each pixel gets its difference from the blurred surroundings added to it. An eye with value 60 in an area with value 80 becomes $60 + (60 - 80) = 40$: it stands out even if the whole face is dark.
 - **Smoothing without erasing edges, and cutting into levels.** The bilateral filter averages only neighbors that are close in position and in color (Tomasi and Manduchi, 1998). Then the lightness is rounded: with centered levels of 20, 53 and 45 become 50. The gradient turns flat.
 
-<aside class="project-note">
-
-**In this project**
-
-**Charcoal** converts the photo to gray, applies local contrast, takes smooth, light areas to paper, tightens the contours and adds grain and strokes in one direction. The randomness of the grain comes from a code computed from the pixels of the photo: the same photo always gives the same drawing.
-
-**Cartoon** uses a bilateral filter, lightness levels in steps of 17, more saturated color and a dark outline where the smoothed photo is darker than its surroundings.
-
-Both started out with diffusion. In charcoal it gave a smooth gray portrait. In cartoon it barely changed what the rule had already done.
-
-</aside>
-
-<!-- fuente: recipes.py:233-255,299-349,501,526 / DEC-072 / DEC-074 -->
+In the demo, charcoal uses local contrast, and cartoon, a bilateral filter and lightness levels.
 
 ## Inside the student
 
@@ -144,9 +100,13 @@ Recognizing an eyebrow takes context; drawing it in its place takes detail. An *
 
 At the bottom sit **residual blocks**, which compute a correction, $y = x + f(x)$. They are easier to optimize (He et al., 2016).
 
+The last layer matters too. A sigmoid keeps the output between 0 and 1, but near the extremes its derivative, $s(1-s)$, is almost 0: with $s = 0.999$ it is 0.001, and almost no gradient arrives to correct it. The demo adds the skip connections and leaves the output linear.
+
 ### Receptive field
 
 It is the portion of the input that can influence one output pixel. A $3 \times 3$ convolution with **dilation** $d$ skips pixels and adds $2d$ to the field with the same weights (Yu and Koltun, 2016). Three with $d = 1$ see $1 + 2 + 2 + 2 = 7$ pixels. With $d = 1, 2, 4$ they see $1 + 2 + 4 + 8 = 15$. And at 1/8 of the resolution, each step is worth 8 input pixels.
+
+If the whole field sees a smooth gray, the output is smooth too: the same calculation on the same values gives the same result. In the demo, the receptive field is larger than the side of the frame.
 
 ### One style per knob: FiLM
 
@@ -154,13 +114,13 @@ A single network can draw several styles if something tells it which one. **FiLM
 
 $$\operatorname{FiLM}(h_c \mid e) = \gamma_{e,c}\, h_c + \beta_{e,c}$$
 
-Example: the activation of a channel is 0.4. A style with scale 1.5 and bias −0.2 leaves it at 0.4. Another with scale 0.5 and bias −0.3 takes it to −0.1, and the ReLU that follows switches it off. The convolutions are shared.
+Example: the activation of a channel is 0.4. A style with scale 1.5 and bias −0.2 leaves it at 0.4. Another with scale 0.5 and bias −0.3 takes it to −0.1, and the ReLU that follows switches it off. The convolutions are shared. The demo chooses the style this way.
 
-### The normalization that is not there
+### Instance normalization
 
 Instance normalization subtracts the mean and divides by the standard deviation of each channel, computed over the whole image. It helped in single-pass style transfer (Ulyanov et al., 2016). It has a cost: every pixel comes to depend on all the others.
 
-Example: an area is worth 10, with mean 5 and standard deviation 2.5; normalized, 2. A lamp enters the frame and the mean goes to 7 and the standard deviation to 3: the same area gives 1. It did not change, but its drawing did.
+Example: an area is worth 10, with mean 5 and standard deviation 2.5; normalized, 2. A lamp enters the frame and the mean goes to 7 and the standard deviation to 3: the same area gives 1. It did not change, but its drawing did. The demo does not use it.
 
 <figure>
 
@@ -168,30 +128,16 @@ Example: an area is worth 10, with mean 5 and standard deviation 2.5; normalized
 
 <figcaption>
 
-The convolution weights are the same for all six styles: the style enters only through the FiLM scale and bias (in each residual block, in the first of its two convolutions). The 1 × 1 convolutions and the output convolution are not drawn.
+The demo's configuration. The convolution weights are the same for all six styles: the style enters only through the FiLM scale and bias (in each residual block, in the first of its two convolutions). The 1 × 1 convolutions and the output convolution are not drawn.
 
 </figcaption>
 </figure>
-
-<aside class="project-note">
-
-**In this project**
-
-The student works at 256 by 256, with 16, 32, 64 and 128 channels and six residual blocks at 1/8. The receptive field is 353 pixels, more than the side of the frame. It has 1,941,683 parameters, about 92% of them in those six blocks. The skip connections are added.
-
-It has no normalization, because of what it costs in the browser and because it ties every pixel to the global content, which can add flicker. This is a design argument: **no version with normalization was trained for comparison**. There is no ablation of FiLM, dilations, skip connections or size either.
-
-The output is linear and is clipped to [0, 1] only at inference.
-
-</aside>
-
-<!-- fuente: model.py:13-47,105-155 / DEC-008 / DEC-009 / DEC-046 / manifest.json / 92 %: derivado, 1.780.224 de 1.941.683 / hoja de hechos, sección 10 -->
 
 ## What it is asked for: loss functions
 
 ### L1 at several scales
 
-L1 is the average of the absolute differences per pixel. It is strict about position: if the target is $(0, 1, 1, 1)$ and the output $(1, 0, 1, 1)$, a stroke shifted by one pixel costs $2/4 = 0.5$. At half resolution, averaging in pairs, both give $(0.5, 1)$ and the cost is 0. The fine scale asks for detail; the coarse one, for masses.
+L1 is the average of the absolute differences per pixel. It is strict about position: if the target is $(0, 1, 1, 1)$ and the output $(1, 0, 1, 1)$, a stroke shifted by one pixel costs $2/4 = 0.5$. At half resolution, averaging in pairs, both give $(0.5, 1)$ and the cost is 0. The fine scale asks for detail; the coarse one, for masses. The demo uses this loss as its main term.
 
 ### Why L1 returns the median
 
@@ -216,7 +162,7 @@ Now a stroke with a halo, with profile $(0.5, 1, 0.5)$, which three drawings pla
 | Drawing C | 0 | 0 | 0.5 | 1 | 0.5 |
 | Median | 0 | 0.5 | 0.5 | 0.5 | 0 |
 
-No drawing has that line: the peak dropped from 1 to 0.5. Soft and dull. If the stroke is thin and moves more, the median is the background: it disappears.
+No drawing has that line: the peak dropped from 1 to 0.5. Soft and dull. If the stroke is thin and moves more, the median is the background: it disappears. What changes from one valid drawing to another is lost; what repeats remains.
 
 <figure>
 
@@ -229,58 +175,21 @@ Each valid drawing has a bright stroke; the best single answer, with L1 or with 
 </figcaption>
 </figure>
 
-<aside class="project-note">
-
-**In this project**
-
-The main loss is L1 at full resolution, 1/2 and 1/4. With diffusion teachers and no discriminator, an earlier student turned out, by eye and on six people, almost equal to the median of five drawings with different seeds. What changes with the seed (strokes, washes, paper) is lost; material, light, color and shapes remain. A rule came out of that: **a style is chosen by its median, not by a single drawing**.
-
-The drawings use the same noise, except for retries, so each photo has a single target. The ambiguity can persist: similar photos can receive strokes in different places.
-
-The median is the candidate explanation for the soft lines of neon and blueprint, not an isolated cause. The variation between seeds was not measured in the final neon, and there is no comparison with L2.
-
-</aside>
-
-<!-- fuente: losses.py:15-37 / DEC-019 / DEC-058 / DEC-078 / hoja de hechos, secciones 4.4 y 10 / que la ambigüedad persista con ruido fijo es lectura de esta página -->
-
 ### Asking for texture without asking for the place
 
-Grain cannot be matched pixel by pixel, but it is possible to ask for grain of that kind to be there. A **texture loss** compares the Gram matrices of the output and the target, using the activations of a network that is already trained and frozen.
+Grain cannot be matched pixel by pixel, but it is possible to ask for grain of that kind to be there. A **texture loss** compares the Gram matrices of the output and the target, using the activations of a network that is already trained and frozen, usually VGG-16 (Simonyan and Zisserman, 2015).
 
 It has a weak point: $G$ is an average. To reach $0.5$ with four positions, two with product 1 will do, or a single one with product 2. An intense blotch in a corner can make up for the texture missing everywhere else.
 
-<aside class="project-note">
+The demo uses this loss only in charcoal and marble.
 
-**In this project**
-
-The term is used **only in charcoal and marble**, with weight 1. The network is VGG-16 (Simonyan and Zisserman, 2015), pretrained on ImageNet. It takes part only as a loss during training; it does not travel with the page.
-
-In marble, without this term, the student gave a pale gray photo. With it, the result is white stone with relief: sharpness rose from 0.68 to 0.87 and L1 worsened from 0.0793 to 0.0830. That is to be expected: there is carving, but not in the teacher's exact place.
-
-In short tests a dark blotch appeared in one corner. The documented reading, not proven, is the one about the average. Measuring the texture in a randomly moving window, 62.5% of each side, coincided with its disappearance.
-
-</aside>
-
-<!-- fuente: texture.py:22-93 / DEC-069 / DEC-073 / DEC-077 / DEC-078 / manifest.json -->
-
-### What was tried and did not stay
+### Other losses: discriminator and patches
 
 A **discriminator** is a network that learns to tell the teacher's drawings from the student's, while the student learns to fool it (Goodfellow et al., 2014). Combined with L1, it punishes blur because blur looks fake (Isola et al., 2017). But nothing guarantees that the invented detail is the right one.
 
 The **sliced Wasserstein distance** projects the patches of each image onto random directions, sorts the numbers and compares the lists (Heitz et al., 2021). With $(0.2, 0.8, 0.5)$ and $(0.5, 0.3, 0.8)$, position by position the mean difference is 0.37. Sorted, $(0.2, 0.5, 0.8)$ and $(0.3, 0.5, 0.8)$, it is 0.03. It forgets the place too.
 
-<aside class="project-note">
-
-**In this project**
-
-- **Discriminator.** It failed with the small student and with the current one: grain, color blotches, dots. With more weight it got worse, and with 0.5 it collapsed to a single color. Without it, the output was clean and L1 was lower.
-- **Patches.** On pixels rather than on a network, with the small student: broken strokes and almost twice the flicker.
-
-The published model uses neither. These are a few runs with one seed: they do not show that those methods cannot work.
-
-</aside>
-
-<!-- fuente: DEC-033 / DEC-034 / DEC-035 / DEC-055 / DEC-058 / manifest.json (adversarial_weight, feature_weight y swd_weight en 0) -->
+The demo uses neither of them.
 
 ## Synthetic data and its bias
 
@@ -290,19 +199,7 @@ Synthetic data make it possible to design the dataset, but they inherit the limi
 
 Also, choosing a model with the same data used to report on it gives an optimistic result (Cawley and Talbot, 2010). Two models with a true error of 0.050 measure 0.048 and 0.053 by chance. The first is chosen and 0.048 is published.
 
-<aside class="project-note">
-
-**In this project**
-
-Synthetic people were used to avoid using photos of identifiable people. The design balances what was **requested** in the text: six skin tones, glasses, facial hair. Nobody verified that each image shows it. Women are one in four, and facial hair is confounded with being a man. The portraits come from the same base model that draws four of the styles. Real cameras, lighting and faces are left out: **the gap was not measured**. During training the inputs were degraded (noise, blur, compression) to bring them closer to a webcam.
-
-The published numbers are from validation, the split used to choose the model. The evaluation split, 192 people, was not used with this student.
-
-The diffusion model's content filter returns black images by mistake. In the final data it left 13 people without a blueprint drawing and 4 without a pop art one; who they are was not measured. With an earlier marble recipe, 7.2% were missing. In an early sample of that recipe, 46 of 317 men and 3 of 110 women had some black attempt.
-
-</aside>
-
-<!-- fuente: DEC-018 / DEC-022 / DEC-067 / DEC-068 / DEC-078 / reports/v2/val/report.md:26-47 / augment.py / HANDOFF.md:85-90 -->
+The demo was trained on portraits of synthetic people.
 
 ## Consistency between frames
 
@@ -316,19 +213,7 @@ Example: $O_{t-1} = (1, 0, 1, 1)$ and the scene shifts one pixel to the right. T
 
 A blur lowers this error without improving anything: it should be read alongside sharpness.
 
-<aside class="project-note">
-
-**In this project**
-
-It was measured on 12 people, with simulated pans and zooms over still photos and some noise. The photo itself gives 0.0122, because of interpolation and noise. **Charcoal (0.0261) and marble (0.0142) are above it**; the other four, below.
-
-They are the two styles with a texture loss, which does not fix the place. In charcoal, in addition, the teacher's grain changes entirely if one pixel of the photo changes. How much each thing contributes was not isolated.
-
-The small student does have a term that asks for coherence between an image and its moved version. In the current one it is switched off and untested. **Video with gestures was not measured, nor was a real camera.**
-
-</aside>
-
-<!-- fuente: metrics.py:93-127 / reports/v2/val/report.md:98,165,232,299,366,433 y sección "Temporal consistency" / DEC-037 / DEC-039 / DEC-046 / DEC-072 / la relación con la textura es lectura de esta página -->
+Training can also ask for coherence between an image and its moved version; the demo does not use that term.
 
 ## From training to the browser
 
@@ -336,7 +221,7 @@ The small student does have a term that asks for coherence between an image and 
 
 **ONNX** stores a model as a graph: which operations are performed, in what order and with which weights. The **opset** is the version of the operation catalog, and it tells whoever runs the file what each one means (ONNX, official documentation).
 
-The weights can be stored in 32 bits (*float32*) or with less precision. Quantization shrinks the file and rounds: with 8 bits for the range from −1 to 1, the step is $2/255 \approx 0.008$.
+The weights can be stored in 32 bits (*float32*) or with less precision. Quantization shrinks the file and rounds: with 8 bits for the range from −1 to 1, the step is $2/255 \approx 0.008$. The demo uses *float32*.
 
 ### Who does the calculations
 
@@ -350,63 +235,12 @@ To split the work across threads, WebAssembly needs shared memory, `SharedArrayB
 
 <figcaption>
 
-Both paths run the same ONNX file, and the whole route happens inside the browser. On the CPU, using several threads requires the COOP and COEP headers.
+The demo's configuration. Both paths run the same ONNX file, and the whole route happens inside the browser. On the CPU, using several threads requires the COOP and COEP headers.
 
 </figcaption>
 </figure>
 
-<aside class="project-note">
-
-**In this project**
-
-The model was exported with opset 17 and a fixed shape. It is stored in float32: 1,941,683 parameters times 4 bytes are 7.77 of the file's 7.79 MB. Half precision (fp16) was evaluated with random weights and discarded: it changed the output by up to 0.000115, over a tolerance of 0.0001, and required an operator outside the allowed list. 8-bit quantization is not recorded as tried. Between PyTorch and the exported file, the maximum difference was $6.9 \cdot 10^{-7}$.
-
-The page uses WebGPU if there is a real GPU and WebAssembly otherwise. Without the headers, the CPU runs with one thread.
-
-**Speed: for this model there are only measurements outside the browser.** On the CPU of the training machine, 43.5 ms per frame with one thread and 23.3 ms with all of them (medians). They do not predict how long a page takes, and there are no data for phones. It loaded and ran with WebGPU on real GPUs, with no record of speed.
-
-</aside>
-
-<!-- fuente: export.py:23-48 / DEC-011 / DEC-046 / DEC-W03 / DEC-W04 / DEC-W07 / inference-worker.js:85-113 / server.mjs:3-7,29-47 / reports/v2/val/report.md:451-459 / HANDOFF.md:48-51 / DEC-084 / 7,77 MB: derivado -->
-
-## What failed, seen from the theory
-
-Theory offers candidates. Establishing a cause requires changing one thing and measuring.
-
-<aside class="project-note">
-
-**In this project**
-
-- **The sigmoid went dead.** The first training run, on a sketch that was almost all white, gave a blank sheet: the output saturated at 1. There the derivative, $s(1-s)$, is almost 0: with $s = 0.999$ it is 0.001. Without a gradient there is no way back. The linear output solved it.
-- **Marble is a dilemma.** With high strength, the teacher sculpts the face, but differently each time, and the student averages it out. With low strength, the student follows it, but it is no longer a statue. This is a reading of four runs, not a proof.
-- **Smooth areas get no hatching.** With a smooth gray input, the small student gives a constant output: the same calculation on the same values gives the same result. The current network inherits the limitation.
-- **The discriminator dirtied the drawings. Cause not established.** Whether the blotches came from the teacher or from the training was not investigated.
-- **Loading hung in an embedded browser** with the isolation headers on; without them, it did not. The multithreaded runtime did not start in the *worker*. **Cause not established**, and it is not known whether it happens in an ordinary browser.
-
-</aside>
-
-<!-- fuente: DEC-009 / model.py:59-65 / DEC-075 / DEC-038 / DEC-046 / DEC-033 / DEC-058 / DEC-084 -->
-
-## What this project cannot support
-
-<aside class="project-note">
-
-**In this project**
-
-Questions left without a measured answer:
-
-- **Real people.** Nothing was measured with a camera or with real photos.
-- **Which component helps.** There are no ablations of FiLM, normalization, dilations, skip connections, L1 scales or network size.
-- **How much changes with another seed.** There is a single training run of the published model.
-- **Differences by skin tone.** Not measured on this model.
-- **How much was compressed.** The size of the teacher does not appear in the documents.
-- **Speed in a browser**, and WebGPU against WebAssembly.
-- **Flicker with gestures.**
-- **Whether people like the style.** L1 and sharpness measure similarity to the teacher. Cartoon has the lowest L1 and is the weakest to the eye.
-
-</aside>
-
-<!-- fuente: hoja de hechos, sección 10 / HANDOFF.md:105-106,143-149 / DEC-078 -->
+The demo uses WebGPU if there is a real GPU and WebAssembly otherwise.
 
 ## References
 
@@ -423,7 +257,6 @@ Questions left without a measured answer:
 - Johnson, J., Alahi, A. and Fei-Fei, L. (2016). *Perceptual Losses for Real-Time Style Transfer and Super-Resolution*. ECCV 2016, 694-711. [arXiv:1603.08155](https://arxiv.org/abs/1603.08155)
 - Lai, W.-S., Huang, J.-B., Wang, O., Shechtman, E., Yumer, E. and Yang, M.-H. (2018). *Learning Blind Video Temporal Consistency*. ECCV 2018. [arXiv:1808.00449](https://arxiv.org/abs/1808.00449)
 - Lu, C., Zhou, Y., Bao, F., Chen, J., Li, C. and Zhu, J. (2022). *DPM-Solver++: Fast Solver for Guided Sampling of Diffusion Probabilistic Models*. Later published in Machine Intelligence Research, 22(4), 730-751 (2025). [arXiv:2211.01095](https://arxiv.org/abs/2211.01095)
-- Luo, S. et al. (2023). *LCM-LoRA: A Universal Stable-Diffusion Acceleration Module*. [arXiv:2311.05556](https://arxiv.org/abs/2311.05556)
 - MDN Web Docs. *SharedArrayBuffer* and *Window: crossOriginIsolated property*. [SharedArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer), [crossOriginIsolated](https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated)
 - Meng, C., He, Y., Song, Y., Song, J., Wu, J., Zhu, J.-Y. and Ermon, S. (2022). *SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations*. ICLR 2022. [arXiv:2108.01073](https://arxiv.org/abs/2108.01073)
 - ONNX. *ONNX Concepts*. [onnx.ai](https://onnx.ai/onnx/intro/concepts.html)

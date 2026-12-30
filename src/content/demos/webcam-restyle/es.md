@@ -6,7 +6,7 @@ El modelo actual me parece flojo. Esta página trata tanto del porqué como de l
 
 ## Privacidad
 
-El modelo corre entero en el navegador y la imagen no sale del dispositivo. La política de contenido de la página bloquea los pedidos de red comunes a otros orígenes (fetch, WebSocket, imágenes), pero no WebRTC, las ventanas nuevas ni la navegación.
+El modelo corre entero en el navegador y la imagen no sale del dispositivo.
 
 ## Datos
 
@@ -14,9 +14,10 @@ Solo personas sintéticas: 3.054 retratos generados para entrenar, 92 para valid
 
 ## Maestro y alumno
 
-- **El maestro.** En neón, mármol, pop art y plano es un modelo de difusión que corre fuera de línea. En carbonilla y cartoon es una regla fija de procesamiento de imagen.
+- **El maestro de neón, mármol, pop art y plano** es un modelo de difusión que corre fuera de línea. No parte de la foto: antes una regla fija la recolorea (noche violeta con bordes magenta y cian en neón, una sola piedra clara en mármol, cuatro tintas planas en pop art, líneas claras sobre azul en plano) y la difusión redibuja esa imagen.
+- **El maestro de carbonilla y cartoon** es una regla fija, sin red. Carbonilla pasa la foto a gris, refuerza el contraste local, lleva al papel las zonas lisas y claras, aprieta los contornos y agrega grano y trazos. Cartoon alisa la foto sin borrar los bordes, corta la claridad en niveles, satura el color y traza un contorno oscuro. Los dos empezaron con difusión: en carbonilla daba un retrato gris y liso, y en cartoon casi no cambiaba lo que ya hacía la regla.
 - **El alumno.** Una sola red dibuja los seis estilos: 1.941.683 parámetros, un archivo de 7,8 MB y una entrada de 256 por 256 píxeles. Se entrenó desde una inicialización aleatoria durante 150.000 pasos con lotes de 16, lo que llevó 2 h 56 min en una RTX 4070.
-- No hay discriminador. Se usa un término de textura solo en carbonilla y mármol.
+- **Qué se le pide al alumno.** Que su dibujo se parezca al del maestro píxel por píxel, a resolución completa, a la mitad y a un cuarto. En carbonilla y mármol se suma un término que pide la textura del maestro sin exigirla en el lugar exacto. Se probó además una segunda red que juzga si un dibujo parece del maestro: ensució los dibujos y no quedó.
 
 En la página también está un alumno más chico, de una etapa anterior, con cuatro estilos y un archivo de 0,6 MB.
 
@@ -43,7 +44,7 @@ Hay dos techos distintos, y cada estilo choca con uno o con los dos.
 - **El límite es el maestro.** Carbonilla es casi igual a su maestro, y debajo del rayado sigue siendo una foto en blanco y negro. Cartoon es una foto alisada con contorno oscuro. El maestro de mármol es desparejo: a veces cambia la cara.
 - **Pop art**, a la vista, queda cerca de su maestro y es el segundo más logrado.
 
-Esa lectura estilo por estilo es el juicio de la sesión de IA que entrenó el modelo, no una medición.
+Esa lectura estilo por estilo es un juicio visual, no una medición.
 
 Fallas conocidas:
 
@@ -57,7 +58,3 @@ Fallas conocidas:
 - La velocidad en un navegador. Fuera del navegador, en la CPU de la máquina de entrenamiento, la mediana es de 43,5 ms por cuadro con un hilo y de 23,3 ms con todos. Eso no es latencia de navegador, y acá no se afirma nada sobre teléfonos. La página muestra los cuadros por segundo que mide en el dispositivo de quien la usa.
 - Diferencias entre tonos de piel para este modelo.
 - Una sola semilla de entrenamiento.
-
-## Quién escribió qué
-
-Todo el código lo escribieron agentes de IA de programación y no lo revisé. Yo definí el objetivo y las restricciones, juzgué los resultados mirándolos y decidí con qué quedarse. Mejorar el modelo queda como trabajo futuro.

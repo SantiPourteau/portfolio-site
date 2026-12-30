@@ -30,18 +30,14 @@ What changed the image most, according to AI judges, was giving the network the 
 
 ## Evaluation
 
-Map adherence is measured by the project's own segmenter. Its reference ceiling, 0.799, is its accuracy on real photos with their clean maps; a generated image can exceed it because it is easier to read.
+Map adherence is measured by the project's own segmenter: a network that looks at the generated image and says which class it sees in each area; accuracy is the fraction that matches the painted map. KID is computed with the Inception network from the `pytorch-fid` package (Apache-2.0), and DETR was also used as a second judge in some measurements. None of those third-party models is part of what is published. Its reference ceiling, 0.799, is its accuracy on real photos with their clean maps; a generated image can exceed it because it is easier to read.
 
 - On 500 COCO test maps, degraded and with a single seed: accuracy 0.899 (ceiling 0.799; real photos, against those maps, give 0.697) and KID ×1000 78.5 ± 3.3.
 - On 24 sketches written by an agent: 0.729 and 0.768 with two noise seeds. There is no measured ceiling for sketches: no photos correspond to them. The previous model gave 0.768 and 0.772: the published one follows those maps less closely.
 - Two AI judges, in a blind comparison and with an earlier palette, saw it as sharper and clearly better than the previous model.
 
-The memorization check met the conditions set in advance, but it does not prove that the model does not memorize: the test against the previous model had about half the sensitivity of earlier checks, and an open question remains on maps with snow.
+The project also checked whether the model copies training photos instead of composing. That check met the conditions set in advance, but it does not prove that the model does not memorize: the test against the previous model had about half the sensitivity of earlier checks, and an open question remains on maps with snow.
 
 ## Known limits
 
 According to AI judges, waterfalls come out as light blue bands, rivers as ribbons, small objects look pasted on, some trunks are deformed and part of the snow turns into sand; maps that are not landscapes give collages. It is not photorealistic. There is no recorded evaluation with maps drawn by people.
-
-## Who made it
-
-All the code was written by AI coding agents autonomously, with the goal and the limits I set. I did not audit the code or the results: the numbers were measured by agents and no person reproduced them. I chose between early versions; the published model was chosen by an agent without my seeing it [VERIFICAR: update after Santiago's hands-on test]. Nothing pretrained by third parties is part of what is published; such models were used offline: DETR to label and as a second judge in some measurements, and the Inception network from the `pytorch-fid` package (Apache-2.0) to compute KID.
