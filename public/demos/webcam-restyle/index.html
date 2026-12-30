@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Webcam restyle</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body data-state="loading">
+    <main>
+      <h1>Webcam restyle</h1>
+      <p id="privacy" class="privacy">
+        <strong>Your image never leaves this device.</strong>
+        Every frame is processed inside your browser; nothing is uploaded or stored.
+      </p>
+
+      <p id="status" class="status" role="status">Loading…</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <noscript><p class="error">This page needs JavaScript.</p></noscript>
+
+      <div class="controls">
+        <button id="camera" type="button" disabled>Use webcam</button>
+        <span class="field">
+          <label for="file">Or a video file</label>
+          <input id="file" type="file" accept="video/*" disabled>
+        </span>
+        <span class="field">
+          <label for="models">Model</label>
+          <select id="models"></select>
+        </span>
+        <span class="field">
+          <label for="style">Style</label>
+          <select id="style" disabled></select>
+        </span>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+
+      <div class="views">
+        <figure>
+          <video id="source" muted playsinline loop aria-label="Source video"></video>
+          <figcaption>Source</figcaption>
+        </figure>
+        <figure>
+          <canvas id="output" width="256" height="256" role="img" aria-label="Restyled video"></canvas>
+          <figcaption>Restyled</figcaption>
+        </figure>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Frames per second</dt><dd id="fps">–</dd></div>
+        <div><dt>Inference latency (average)</dt><dd id="latency">–</dd></div>
+        <div><dt>Model size</dt><dd id="model-size">–</dd></div>
+        <div><dt>Running on</dt><dd id="ep">–</dd></div>
+      </dl>
+
+      <footer>
+        <a id="notice" href="models/h3/NOTICE.txt" target="_blank" rel="noopener">Model licence and use restrictions</a>
+      </footer>
+    </main>
+  </body>
+</html>

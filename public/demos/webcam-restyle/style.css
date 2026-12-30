@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --line: light-dark(#c9c9c9, #4a4a4a);
+  --panel: light-dark(#f3f3f3, #222);
+  --error: light-dark(#a11212, #ff9c9c);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+.privacy, .error { padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); }
+.error { border-color: var(--error); color: var(--error); overflow-wrap: anywhere; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin: 1rem 0; }
+.field { display: flex; flex-direction: column; min-width: 0; }
+.field label { font-size: .875rem; }
+button, select, input { font: inherit; max-width: 100%; }
+button, select { min-height: 2.5rem; padding: 0 .8rem; }
+.views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+figure { margin: 0; }
+video, canvas { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--panel); border-radius: .4rem; }
+.mirrored video, .mirrored canvas { transform: scaleX(-1); }
+figcaption { font-size: .875rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin: 1rem 0; }
+.stats dt { font-size: .875rem; }
+.stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+footer { font-size: .875rem; }
+@media (max-width: 34rem) { .views { grid-template-columns: 1fr; } }
