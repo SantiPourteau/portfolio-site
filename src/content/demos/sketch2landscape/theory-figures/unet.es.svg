@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 676" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="16" fill="#171816">
+  <title id="t">U-Net de velocidad con parches, atención y tiempo</title>
+  <desc id="d">La imagen ruidosa y la condición se concatenan, pasan a parches y recorren niveles de 64, 32, 16 y 8 px, y vuelven a subir. Hay atención en 16 y 8 px. El tiempo entra en todos los bloques.</desc>
+  <rect x="36" y="8" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="111" y="28.5" text-anchor="middle" font-weight="700">imagen ruidosa</text>
+  <text x="111" y="48.5" text-anchor="middle">3 canales</text>
+  <rect x="200" y="8" width="244" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="322" y="28.5" text-anchor="middle" font-weight="700">condición: 12 canales</text>
+  <text x="322" y="48.5" text-anchor="middle">8 mapa, 1 máscara, 3 color</text>
+  <rect x="36" y="80" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="111" y="100.5" text-anchor="middle" font-weight="700">concatenadas</text>
+  <text x="111" y="120.5" text-anchor="middle">128 × 128 × 15</text>
+  <rect x="36" y="152" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="111" y="172.5" text-anchor="middle" font-weight="700">parches 2 × 2</text>
+  <text x="111" y="192.5" text-anchor="middle">64 × 64 × 60</text>
+  <rect x="294" y="80" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="369" y="100.5" text-anchor="middle" font-weight="700">velocidad</text>
+  <text x="369" y="120.5" text-anchor="middle">128 × 128 × 3</text>
+  <rect x="294" y="152" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="369" y="172.5" text-anchor="middle" font-weight="700">deshacer</text>
+  <text x="369" y="192.5" text-anchor="middle">parches 2 × 2</text>
+  <rect x="36" y="224" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="111" y="244.5" text-anchor="middle" font-weight="700">64 px</text>
+  <text x="111" y="264.5" text-anchor="middle">48 canales</text>
+  <rect x="294" y="224" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="369" y="244.5" text-anchor="middle" font-weight="700">64 px</text>
+  <text x="369" y="264.5" text-anchor="middle">48 canales</text>
+  <path d="M186 249L283 249" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M283 255L294 249L283 243Z" fill="#171816"/>
+  <rect x="36" y="296" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="111" y="316.5" text-anchor="middle" font-weight="700">32 px</text>
+  <text x="111" y="336.5" text-anchor="middle">96 canales</text>
+  <rect x="294" y="296" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="369" y="316.5" text-anchor="middle" font-weight="700">32 px</text>
+  <text x="369" y="336.5" text-anchor="middle">96 canales</text>
+  <path d="M186 321L283 321" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M283 327L294 321L283 315Z" fill="#171816"/>
+  <rect x="36" y="368" width="150" height="50" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="111" y="388.5" text-anchor="middle" fill="#f3f1eb" font-weight="700">16 px, atención</text>
+  <text x="111" y="408.5" text-anchor="middle" fill="#f3f1eb">128 canales</text>
+  <rect x="294" y="368" width="150" height="50" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="369" y="388.5" text-anchor="middle" fill="#f3f1eb" font-weight="700">16 px, atención</text>
+  <text x="369" y="408.5" text-anchor="middle" fill="#f3f1eb">128 canales</text>
+  <path d="M186 393L283 393" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M283 399L294 393L283 387Z" fill="#171816"/>
+  <rect x="165" y="446" width="150" height="50" rx="4" fill="#245c47" stroke="#245c47"/>
+  <text x="240" y="466.5" text-anchor="middle" fill="#f3f1eb" font-weight="700">8 px, atención</text>
+  <text x="240" y="486.5" text-anchor="middle" fill="#f3f1eb">160 canales</text>
+  <text x="240" y="223" text-anchor="middle">conexión</text>
+  <text x="240" y="241" text-anchor="middle">lateral</text>
+  <path d="M111 58L111 69" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M105 69L111 80L117 69Z" fill="#171816"/>
+  <path d="M240 58L240 105L197 105" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M197 99L186 105L197 111Z" fill="#171816"/>
+  <path d="M111 130L111 141" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M105 141L111 152L117 141Z" fill="#171816"/>
+  <path d="M111 202L111 213" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M105 213L111 224L117 213Z" fill="#171816"/>
+  <path d="M111 274L111 285" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M105 285L111 296L117 285Z" fill="#171816"/>
+  <path d="M111 346L111 357" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M105 357L111 368L117 357Z" fill="#171816"/>
+  <path d="M369 152L369 141" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M375 141L369 130L363 141Z" fill="#171816"/>
+  <path d="M369 224L369 213" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M375 213L369 202L363 213Z" fill="#171816"/>
+  <path d="M369 296L369 285" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M375 285L369 274L363 285Z" fill="#171816"/>
+  <path d="M369 368L369 357" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M375 357L369 346L363 357Z" fill="#171816"/>
+  <path d="M111 418L111 471L154 471" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M154 477L165 471L154 465Z" fill="#171816"/>
+  <path d="M315 471L369 471L369 429" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M375 429L369 418L363 429Z" fill="#171816"/>
+  <rect x="165" y="526" width="150" height="50" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="240" y="546.5" text-anchor="middle" font-weight="700">tiempo t</text>
+  <text x="240" y="566.5" text-anchor="middle">senos y cosenos</text>
+  <path d="M240 526L240 507" fill="none" stroke="#5f625b" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M246 507L240 496L234 507Z" fill="#5f625b"/>
+  <path d="M165 551H14V249" fill="none" stroke="#5f625b" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M14 249L25 249" fill="none" stroke="#5f625b" stroke-width="2"/>
+  <path d="M25 255L36 249L25 243Z" fill="#5f625b"/>
+  <path d="M14 321L25 321" fill="none" stroke="#5f625b" stroke-width="2"/>
+  <path d="M25 327L36 321L25 315Z" fill="#5f625b"/>
+  <path d="M14 393L25 393" fill="none" stroke="#5f625b" stroke-width="2"/>
+  <path d="M25 399L36 393L25 387Z" fill="#5f625b"/>
+  <path d="M315 551H466V249" fill="none" stroke="#5f625b" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M466 249L455 249" fill="none" stroke="#5f625b" stroke-width="2"/>
+  <path d="M455 243L444 249L455 255Z" fill="#5f625b"/>
+  <path d="M466 321L455 321" fill="none" stroke="#5f625b" stroke-width="2"/>
+  <path d="M455 315L444 321L455 327Z" fill="#5f625b"/>
+  <path d="M466 393L455 393" fill="none" stroke="#5f625b" stroke-width="2"/>
+  <path d="M455 387L444 393L455 399Z" fill="#5f625b"/>
+  <text x="22" y="571" fill="#5f625b">escala y</text>
+  <text x="22" y="590" fill="#5f625b">desplazamiento</text>
+  <text x="458" y="571" text-anchor="end" fill="#5f625b">escala y</text>
+  <text x="458" y="590" text-anchor="end" fill="#5f625b">desplazamiento</text>
+  <text x="240" y="622" text-anchor="middle" font-weight="700">5.790.892 parámetros</text>
+  <text x="240" y="645" text-anchor="middle" fill="#5f625b">El mapa entra una sola vez, al principio.</text>
+  <text x="240" y="666" text-anchor="middle" fill="#5f625b">El tiempo entra en todos los bloques.</text>
+</svg>

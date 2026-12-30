@@ -33,7 +33,7 @@ Lo que más cambió la imagen, según jueces de IA, fue darle a la red el color 
 El respeto del mapa lo mide un segmentador propio. Su techo de referencia, 0,799, es lo que acierta sobre fotos reales con sus mapas limpios; una imagen generada puede superarlo porque se lee más fácil.
 
 - En 500 mapas de prueba de COCO, degradados y con una sola semilla: acierto 0,899 (techo 0,799; las fotos reales, contra esos mapas, dan 0,697) y KID ×1000 78,5 ± 3,3.
-- En 24 bocetos escritos por un agente: 0,729 y 0,768 con dos ruidos (techo 0,799). El modelo anterior daba 0,768 y 0,772: el publicado respeta peor esos mapas.
+- En 24 bocetos escritos por un agente: 0,729 y 0,768 con dos ruidos. Para bocetos no hay un techo medido: no existen fotos que les correspondan. El modelo anterior daba 0,768 y 0,772: el publicado respeta peor esos mapas.
 - Dos jueces de IA, a ciegas y con una paleta anterior, lo vieron más nítido y claramente mejor que el modelo previo.
 
 El control de memorización cumplió las condiciones fijadas de antemano, pero no prueba que el modelo no memorice: la prueba contra el modelo anterior tuvo cerca de la mitad de la sensibilidad de controles previos, y quedó una duda abierta en mapas con nieve.

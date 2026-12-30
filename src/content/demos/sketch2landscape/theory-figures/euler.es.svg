@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 410" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="16" fill="#171816">
+  <title id="t">Euler con 1, 4 y 16 pasos contra la solución exacta</title>
+  <desc id="d">Desde x = 2, la curva exacta baja a 1,41 en t = 0,5 y vuelve a 2. Euler termina en 0 con un paso, en 1,44 con cuatro y en 1,85 con dieciséis.</desc>
+  <path d="M44 14V329H334" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <path d="M44 329h-5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="34" y="334.5" text-anchor="end" fill="#5f625b">0</text>
+  <path d="M44 254h-5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="34" y="259.5" text-anchor="end" fill="#5f625b">0,5</text>
+  <path d="M44 179h-5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="34" y="184.5" text-anchor="end" fill="#5f625b">1</text>
+  <path d="M44 104h-5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="34" y="109.5" text-anchor="end" fill="#5f625b">1,5</text>
+  <path d="M44 29h-5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="34" y="34.5" text-anchor="end" fill="#5f625b">2</text>
+  <path d="M44 329v5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="44" y="352" text-anchor="middle" fill="#5f625b">0</text>
+  <path d="M116.5 329v5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="116.5" y="352" text-anchor="middle" fill="#5f625b">0,25</text>
+  <path d="M189 329v5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="189" y="352" text-anchor="middle" fill="#5f625b">0,5</text>
+  <path d="M261.5 329v5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="261.5" y="352" text-anchor="middle" fill="#5f625b">0,75</text>
+  <path d="M334 329v5" fill="none" stroke="#171816" stroke-width="1.2"/>
+  <text x="334" y="352" text-anchor="middle" fill="#5f625b">1</text>
+  <text x="189" y="373" text-anchor="middle" fill="#5f625b">tiempo t</text>
+  <text x="56" y="20" fill="#5f625b">x</text>
+  <path d="M44.00 29.00L334.00 329.00" fill="none" stroke="#5f625b" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <path d="M44.00 29.00L116.50 104.00L189.00 149.00L261.50 149.00L334.00 113.00" fill="none" stroke="#5f625b" stroke-width="2.2"/>
+  <circle cx="116.5" cy="104" r="3" fill="#5f625b" stroke="#5f625b" stroke-width="2"/>
+  <circle cx="189" cy="149" r="3" fill="#5f625b" stroke="#5f625b" stroke-width="2"/>
+  <circle cx="261.5" cy="149" r="3" fill="#5f625b" stroke="#5f625b" stroke-width="2"/>
+  <circle cx="334" cy="113" r="3" fill="#5f625b" stroke="#5f625b" stroke-width="2"/>
+  <path d="M44.00 29.00L62.12 47.75L80.25 65.17L98.38 81.00L116.50 94.93L134.62 106.64L152.75 115.78L170.88 122.05L189.00 125.23L207.12 125.23L225.25 122.10L243.38 116.01L261.50 107.26L279.62 96.17L297.75 83.09L315.88 68.34L334.00 52.19" fill="none" stroke="#245c47" stroke-width="2.2"/>
+  <circle cx="62.1" cy="47.8" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="80.2" cy="65.2" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="98.4" cy="81" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="116.5" cy="94.9" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="134.6" cy="106.6" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="152.8" cy="115.8" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="170.9" cy="122" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="189" cy="125.2" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="207.1" cy="125.2" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="225.2" cy="122.1" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="243.4" cy="116" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="261.5" cy="107.3" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="279.6" cy="96.2" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="297.8" cy="83.1" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="315.9" cy="68.3" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <circle cx="334" cy="52.2" r="1.8" fill="#245c47" stroke="#245c47" stroke-width="2"/>
+  <path d="M44.00 29.00L49.80 34.94L55.60 40.75L61.40 46.43L67.20 51.96L73.00 57.34L78.80 62.56L84.60 67.60L90.40 72.47L96.20 77.14L102.00 81.61L107.80 85.87L113.60 89.90L119.40 93.70L125.20 97.24L131.00 100.53L136.80 103.54L142.60 106.27L148.40 108.71L154.20 110.84L160.00 112.67L165.80 114.17L171.60 115.35L177.40 116.19L183.20 116.70L189.00 116.87L194.80 116.70L200.60 116.19L206.40 115.35L212.20 114.17L218.00 112.67L223.80 110.84L229.60 108.71L235.40 106.27L241.20 103.54L247.00 100.53L252.80 97.24L258.60 93.70L264.40 89.90L270.20 85.87L276.00 81.61L281.80 77.14L287.60 72.47L293.40 67.60L299.20 62.56L305.00 57.34L310.80 51.96L316.60 46.43L322.40 40.75L328.20 34.94L334.00 29.00" fill="none" stroke="#171816" stroke-width="3.5"/>
+  <circle cx="44" cy="29" r="5.5" fill="#171816" stroke="#171816" stroke-width="2"/>
+  <circle cx="334" cy="29" r="5.5" fill="#171816" stroke="#171816" stroke-width="2"/>
+  <circle cx="334" cy="329" r="4" fill="#5f625b" stroke="#5f625b" stroke-width="2"/>
+  <text x="346" y="32" font-weight="700">exacta: 2</text>
+  <text x="346" y="60.2" fill="#245c47" font-weight="700">16 pasos: 1,85</text>
+  <text x="346" y="118.5" fill="#5f625b" font-weight="700">4 pasos: 1,44</text>
+  <text x="346" y="315" fill="#5f625b" font-weight="700">1 paso: 0</text>
+  <text x="346" y="334.5" fill="#5f625b">(la media)</text>
+  <text x="240" y="398" text-anchor="middle">El tramo es recto y la curva dobla: de ahí viene el error.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 668" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="16" fill="#171816">
+  <title id="t">From two photo sources to clean and degraded maps</title>
+  <desc id="d">COCO gives 5,245 photos with panoptic annotations and Open Images 37,746 labelled by DETR. All are mapped to seven classes plus other, in 64 by 64 maps. 25% stay clean and 75% are degraded; in the example, a narrow river disappears and a pond remains.</desc>
+  <rect x="8" y="8" width="226" height="92" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="121" y="39.5" text-anchor="middle" font-weight="700">COCO 2017</text>
+  <text x="121" y="59.5" text-anchor="middle">5,245 photos</text>
+  <text x="121" y="79.5" text-anchor="middle">panoptic annotations</text>
+  <rect x="246" y="8" width="226" height="92" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="359" y="39.5" text-anchor="middle" font-weight="700">Open Images</text>
+  <text x="359" y="59.5" text-anchor="middle">37,746 photos</text>
+  <text x="359" y="79.5" text-anchor="middle">DETR, offline</text>
+  <path d="M121 100L121 115" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M115 115L121 126L127 115Z" fill="#171816"/>
+  <path d="M359 100L359 115" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M353 115L359 126L365 115Z" fill="#171816"/>
+  <rect x="8" y="126" width="464" height="92" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="240" y="157.5" text-anchor="middle" font-weight="700">42,991 photos: mapping to 7 classes plus “other”</text>
+  <text x="240" y="177.5" text-anchor="middle">sea, river, water-other: water</text>
+  <text x="240" y="197.5" text-anchor="middle">person: other</text>
+  <path d="M240 218L240 233" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M234 233L240 244L246 233Z" fill="#171816"/>
+  <rect x="140" y="244" width="200" height="34" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="240" y="266.5" text-anchor="middle" font-weight="700">64 × 64 map</text>
+  <path d="M140 261L105 261L105 293" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M99 293L105 304L111 293Z" fill="#171816"/>
+  <path d="M340 261L359 261L359 293" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M353 293L359 304L365 293Z" fill="#171816"/>
+  <rect x="8" y="304" width="194" height="92" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="105" y="345.5" text-anchor="middle" font-weight="700">25%</text>
+  <text x="105" y="365.5" text-anchor="middle">clean</text>
+  <rect x="246" y="304" width="226" height="92" rx="4" fill="#e8e4da" stroke="#cbc8bf"/>
+  <text x="359" y="335.5" text-anchor="middle" font-weight="700">75% degraded</text>
+  <text x="359" y="355.5" text-anchor="middle">fill “other”,</text>
+  <text x="359" y="375.5" text-anchor="middle">warp, round off</text>
+  <path d="M105 396L105 411" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M99 411L105 422L111 411Z" fill="#171816"/>
+  <path d="M359 396L359 411" fill="none" stroke="#171816" stroke-width="2"/>
+  <path d="M353 411L359 422L365 411Z" fill="#171816"/>
+  <rect x="17" y="422" width="176.0" height="176.0" fill="#e8e4da"/>
+  <path transform="translate(17 422) scale(2.75)" shape-rendering="crispEdges" d="M43 22h19v1h-19zM39 23h25v1h-25zM0 24h1v1h-1zM35 24h29v1h-29zM0 25h4v1h-4zM31 25h33v1h-33zM0 26h9v1h-9zM27 26h37v1h-37zM0 27h18v1h-18zM22 27h42v1h-42zM0 28h18v1h-18zM21 28h43v1h-43zM0 29h17v1h-17zM20 29h44v1h-44zM0 30h17v1h-17zM20 30h44v1h-44zM0 31h16v1h-16zM19 31h45v1h-45zM0 32h16v1h-16zM19 32h45v1h-45zM0 33h16v1h-16zM19 33h45v1h-45zM0 34h6v1h-6zM10 34h6v1h-6zM19 34h45v1h-45zM0 35h6v1h-6zM10 35h6v1h-6zM19 35h45v1h-45zM0 36h6v1h-6zM10 36h7v1h-7zM20 36h44v1h-44zM0 37h6v1h-6zM10 37h7v1h-7zM20 37h44v1h-44zM0 38h6v1h-6zM10 38h8v1h-8zM21 38h43v1h-43zM0 39h6v1h-6zM10 39h8v1h-8zM22 39h42v1h-42zM0 40h6v1h-6zM10 40h9v1h-9zM22 40h42v1h-42zM0 41h6v1h-6zM10 41h10v1h-10zM23 41h41v1h-41zM0 42h6v1h-6zM10 42h11v1h-11zM24 42h40v1h-40zM0 43h6v1h-6zM10 43h12v1h-12zM25 43h17v1h-17zM53 43h11v1h-11zM0 44h23v1h-23zM26 44h14v1h-14zM55 44h9v1h-9zM0 45h24v1h-24zM27 45h11v1h-11zM57 45h7v1h-7zM0 46h25v1h-25zM28 46h9v1h-9zM58 46h6v1h-6zM0 47h26v1h-26zM29 47h7v1h-7zM59 47h5v1h-5zM0 48h27v1h-27zM30 48h6v1h-6zM59 48h5v1h-5zM0 49h27v1h-27zM31 49h5v1h-5zM59 49h5v1h-5zM0 50h28v1h-28zM31 50h5v1h-5zM59 50h5v1h-5zM0 51h29v1h-29zM32 51h4v1h-4zM59 51h5v1h-5zM0 52h29v1h-29zM32 52h4v1h-4zM59 52h5v1h-5zM0 53h30v1h-30zM33 53h3v1h-3zM59 53h5v1h-5zM0 54h30v1h-30zM33 54h4v1h-4zM58 54h6v1h-6zM0 55h30v1h-30zM33 55h5v1h-5zM57 55h7v1h-7zM0 56h30v1h-30zM33 56h7v1h-7zM55 56h9v1h-9zM0 57h30v1h-30zM33 57h9v1h-9zM53 57h11v1h-11zM0 58h29v1h-29zM32 58h32v1h-32zM0 59h29v1h-29zM32 59h32v1h-32zM0 60h28v1h-28zM31 60h33v1h-33zM0 61h27v1h-27zM31 61h33v1h-33zM0 62h27v1h-27zM30 62h34v1h-34zM0 63h26v1h-26zM29 63h35v1h-35z" fill="#a9c2b5"/>
+  <path transform="translate(17 422) scale(2.75)" shape-rendering="crispEdges" d="M18 27h4v1h-4zM18 28h3v1h-3zM17 29h3v1h-3zM17 30h3v1h-3zM16 31h3v1h-3zM16 32h3v1h-3zM16 33h3v1h-3zM16 34h3v1h-3zM16 35h3v1h-3zM17 36h3v1h-3zM17 37h3v1h-3zM18 38h3v1h-3zM18 39h4v1h-4zM19 40h3v1h-3zM20 41h3v1h-3zM21 42h3v1h-3zM22 43h3v1h-3zM42 43h11v1h-11zM23 44h3v1h-3zM40 44h15v1h-15zM24 45h3v1h-3zM38 45h19v1h-19zM25 46h3v1h-3zM37 46h21v1h-21zM26 47h3v1h-3zM36 47h23v1h-23zM27 48h3v1h-3zM36 48h23v1h-23zM27 49h4v1h-4zM36 49h23v1h-23zM28 50h3v1h-3zM36 50h23v1h-23zM29 51h3v1h-3zM36 51h23v1h-23zM29 52h3v1h-3zM36 52h23v1h-23zM30 53h3v1h-3zM36 53h23v1h-23zM30 54h3v1h-3zM37 54h21v1h-21zM30 55h3v1h-3zM38 55h19v1h-19zM30 56h3v1h-3zM40 56h15v1h-15zM30 57h3v1h-3zM42 57h11v1h-11zM29 58h3v1h-3zM29 59h3v1h-3zM28 60h3v1h-3zM27 61h4v1h-4zM27 62h3v1h-3zM26 63h3v1h-3z" fill="#245c47"/>
+  <path transform="translate(17 422) scale(2.75)" shape-rendering="crispEdges" d="M6 34h4v1h-4zM6 35h4v1h-4zM6 36h4v1h-4zM6 37h4v1h-4zM6 38h4v1h-4zM6 39h4v1h-4zM6 40h4v1h-4zM6 41h4v1h-4zM6 42h4v1h-4zM6 43h4v1h-4z" fill="#171816"/>
+  <rect x="17" y="422" width="176.0" height="176.0" fill="none" stroke="#5f625b"/>
+  <rect x="271" y="422" width="176.0" height="176.0" fill="#e8e4da"/>
+  <path transform="translate(271 422) scale(2.75)" shape-rendering="crispEdges" d="M55 20h9v1h-9zM50 21h14v1h-14zM47 22h17v1h-17zM0 23h6v1h-6zM45 23h19v1h-19zM0 24h10v1h-10zM42 24h22v1h-22zM0 25h14v1h-14zM40 25h24v1h-24zM0 26h17v1h-17zM37 26h27v1h-27zM0 27h19v1h-19zM33 27h31v1h-31zM0 28h22v1h-22zM26 28h38v1h-38zM0 29h64v1h-64zM0 30h64v1h-64zM0 31h64v1h-64zM0 32h64v1h-64zM0 33h64v1h-64zM0 34h64v1h-64zM0 35h64v1h-64zM0 36h64v1h-64zM0 37h64v1h-64zM0 38h64v1h-64zM0 39h64v1h-64zM0 40h64v1h-64zM0 41h64v1h-64zM0 42h64v1h-64zM0 43h47v1h-47zM55 43h9v1h-9zM0 44h44v1h-44zM57 44h7v1h-7zM0 45h42v1h-42zM57 45h7v1h-7zM0 46h40v1h-40zM58 46h6v1h-6zM0 47h39v1h-39zM58 47h6v1h-6zM0 48h38v1h-38zM58 48h6v1h-6zM0 49h37v1h-37zM58 49h6v1h-6zM0 50h36v1h-36zM57 50h7v1h-7zM0 51h36v1h-36zM57 51h7v1h-7zM0 52h35v1h-35zM56 52h8v1h-8zM0 53h35v1h-35zM55 53h9v1h-9zM0 54h35v1h-35zM54 54h10v1h-10zM0 55h36v1h-36zM53 55h11v1h-11zM0 56h36v1h-36zM51 56h13v1h-13zM0 57h37v1h-37zM49 57h15v1h-15zM0 58h39v1h-39zM46 58h18v1h-18zM0 59h64v1h-64zM0 60h64v1h-64zM0 61h64v1h-64zM0 62h64v1h-64zM0 63h64v1h-64z" fill="#a9c2b5"/>
+  <path transform="translate(271 422) scale(2.75)" shape-rendering="crispEdges" d="M47 43h8v1h-8zM44 44h13v1h-13zM42 45h15v1h-15zM40 46h18v1h-18zM39 47h19v1h-19zM38 48h20v1h-20zM37 49h21v1h-21zM36 50h21v1h-21zM36 51h21v1h-21zM35 52h21v1h-21zM35 53h20v1h-20zM35 54h19v1h-19zM36 55h17v1h-17zM36 56h15v1h-15zM37 57h12v1h-12zM39 58h7v1h-7z" fill="#245c47"/>
+  <rect x="271" y="422" width="176.0" height="176.0" fill="none" stroke="#5f625b"/>
+  <text x="105" y="620" text-anchor="middle" font-weight="700">before: narrow river</text>
+  <text x="359" y="620" text-anchor="middle" font-weight="700">after: no river</text>
+  <rect x="40" y="640" width="16" height="16" fill="#e8e4da" stroke="#5f625b"/>
+  <text x="63" y="653.5">sky</text>
+  <rect x="150" y="640" width="16" height="16" fill="#a9c2b5" stroke="#5f625b"/>
+  <text x="173" y="653.5">grass</text>
+  <rect x="260" y="640" width="16" height="16" fill="#245c47" stroke="#5f625b"/>
+  <text x="283" y="653.5">water</text>
+  <rect x="370" y="640" width="16" height="16" fill="#171816" stroke="#5f625b"/>
+  <text x="393" y="653.5">other</text>
+</svg>

@@ -33,7 +33,7 @@ What changed the image most, according to AI judges, was giving the network the 
 Map adherence is measured by the project's own segmenter. Its reference ceiling, 0.799, is its accuracy on real photos with their clean maps; a generated image can exceed it because it is easier to read.
 
 - On 500 COCO test maps, degraded and with a single seed: accuracy 0.899 (ceiling 0.799; real photos, against those maps, give 0.697) and KID ×1000 78.5 ± 3.3.
-- On 24 sketches written by an agent: 0.729 and 0.768 with two noise seeds (ceiling 0.799). The previous model gave 0.768 and 0.772: the published one follows those maps less closely.
+- On 24 sketches written by an agent: 0.729 and 0.768 with two noise seeds. There is no measured ceiling for sketches: no photos correspond to them. The previous model gave 0.768 and 0.772: the published one follows those maps less closely.
 - Two AI judges, in a blind comparison and with an earlier palette, saw it as sharper and clearly better than the previous model.
 
 The memorization check met the conditions set in advance, but it does not prove that the model does not memorize: the test against the previous model had about half the sensitivity of earlier checks, and an open question remains on maps with snow.
