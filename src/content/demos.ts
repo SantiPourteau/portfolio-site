@@ -126,6 +126,11 @@ type DemosUi = {
   openStandalone: string;
   back: string;
   writeupPending: string;
+  account: string;
+  theory: string;
+  theoryLink: string;
+  backToDemo: string;
+  contents: string;
 };
 
 export const demosUi: Record<Locale, DemosUi> = {
@@ -140,6 +145,11 @@ export const demosUi: Record<Locale, DemosUi> = {
     openStandalone: "Open the demo on its own page",
     back: "All demos",
     writeupPending: "The account of how this demo was built is being written.",
+    account: "How it was built",
+    theory: "Theory",
+    theoryLink: "Read the theory behind this demo",
+    backToDemo: "Back to the demo",
+    contents: "Contents",
   },
   es: {
     navLabel: "Demos",
@@ -152,10 +162,21 @@ export const demosUi: Record<Locale, DemosUi> = {
     openStandalone: "Abrir la demo en su propia página",
     back: "Todas las demos",
     writeupPending: "El relato de cómo se hizo esta demo está en preparación.",
+    account: "Cómo se hizo",
+    theory: "Teoría",
+    theoryLink: "Leer la teoría detrás de esta demo",
+    backToDemo: "Volver a la demo",
+    contents: "Contenido",
   },
 };
 
 export const demoPath = (lang: Locale, slug: string): string => `/${lang}/demos/${slug}/`;
+
+/** Last segment of a theory page, in the language of the page. */
+export const theorySegment: Record<Locale, string> = { en: "theory", es: "teoria" };
+
+export const theoryPath = (lang: Locale, slug: string): string =>
+  `${demoPath(lang, slug)}${theorySegment[lang]}/`;
 
 /**
  * The generated folder, served as it was packaged. `lang` tells the demo which language to show.

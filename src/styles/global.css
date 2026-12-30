@@ -380,6 +380,92 @@ h3 {
   color: var(--text);
 }
 
+.demo-theory-link {
+  margin: 2.5rem 0 0;
+}
+
+.theory-contents ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.theory-contents a {
+  text-decoration: underline;
+}
+
+.demo-writeup figure {
+  margin: 2.5rem 0;
+  text-align: center;
+}
+
+.demo-writeup img {
+  max-width: 100%;
+  height: auto;
+}
+
+.demo-writeup figcaption {
+  font-size: 0.9rem;
+}
+
+/* What this project decided or measured, set apart from the general theory. */
+.project-note {
+  margin: 2.5rem 0;
+  padding: 0.5rem 1.5rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.project-note strong {
+  color: var(--text);
+}
+
+.project-note :is(ul, ol) {
+  padding-left: 1.2rem;
+}
+
+.project-note li + li {
+  margin-top: 0.5rem;
+}
+
+math {
+  color: var(--text);
+  font-family: "Cambria Math", "STIX Two Math", math;
+  font-size: 1.1em;
+}
+
+/* A long formula scrolls inside its own box instead of widening the page. */
+.math-block {
+  display: block;
+  margin-block: 1.5rem;
+  padding-block: 0.5rem;
+  overflow-x: auto;
+}
+
+.math-block math {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Accent placement (hat, bar, tilde), from Temml's style sheet: WebKit and Chromium each need their own. */
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .wbk-acc { transform: translate(0, 0.431em); }
+  .wbk-sml { transform: translate(0.07em, 0); }
+  .wbk-sml-acc { transform: translate(0.07em, 0.431em); }
+  .wbk-med { transform: translate(0.14em, 0); }
+  .wbk-med-acc { transform: translate(0.14em, 0.431em); }
+  .wbk-lrg { transform: translate(0.21em, 0); }
+  .wbk-lrg-acc { transform: translate(0.21em, 0.431em); }
+}
+
+@supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+  .chr-sml { transform: translate(0.07em, 0); }
+  .chr-med { transform: translate(0.14em, 0); }
+  .chr-lrg { transform: translate(0.21em, 0); }
+}
+
 .education-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -487,6 +573,10 @@ footer p {
   .demo-writeup table {
     display: block;
     overflow-x: auto;
+  }
+
+  .project-note {
+    padding-inline: 1rem;
   }
 
   .item-heading,

@@ -5,12 +5,15 @@ import SiteFooter from "../../../components/SiteFooter.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import {
   demoAssetUrl,
+  demoPath,
   demos,
   demosUi,
   formatDownload,
+  theoryPath,
   type Demo,
 } from "../../../content/demos";
 import { locales, siteContent, type Locale } from "../../../content/site";
+import { getTheory } from "../../../content/theory";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 
 export const getStaticPaths = (() =>
@@ -30,10 +33,12 @@ const assetUrl = demoAssetUrl(lang, demo.slug);
 
 // One Markdown file per demo and locale: src/content/demos/<slug>/<lang>.md.
 const writeups = import.meta.glob<MarkdownInstance<Record<string, never>>>(
-  "../../../content/demos/*/*.md",
+  "../../../content/demos/*/{en,es}.md",
   { eager: true },
 );
 const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Content;
+const theoryUrl = getTheory(lang, demo.slug) && theoryPath(lang, demo.slug);
+const paths = { en: demoPath("en", demo.slug), es: demoPath("es", demo.slug) };
 ---
 
 <BaseLayout
@@ -41,10 +46,10 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
   title={`${copy.title} | Santiago Pourteau`}
   description={copy.summary}
   skipLabel={siteContent[lang].accessibility.skipToContent}
-  pagePath={`demos/${demo.slug}/`}
+  paths={paths}
   noindex={demo.listed === false}
 >
-  <SiteHeader lang={lang} pagePath={`demos/${demo.slug}/`} />
+  <SiteHeader lang={lang} paths={paths} />
 
   <main id="main-content" class="demo-page">
     <p class="demo-back"><a href={`/${lang}/#demos`}><span aria-hidden="true">←</span> {ui.back}</a></p>
@@ -73,9 +78,13 @@ const Writeup = writeups[`../../../content/demos/${demo.slug}/${lang}.md`]?.Cont
       <a href={assetUrl}>{ui.openStandalone} <span aria-hidden="true">↗</span></a>
     </p>
 
-    <article class="demo-writeup">
+    {theoryUrl && <p class="demo-theory-link"><a href={theoryUrl}>{ui.theoryLink} <span aria-hidden="true">→</span></a></p>}
+
+    <article id="account" class="demo-writeup">
       {Writeup ? <Writeup /> : <p>{ui.writeupPending}</p>}
     </article>
+
+    {theoryUrl && <p class="demo-theory-link"><a href={theoryUrl}>{ui.theoryLink} <span aria-hidden="true">→</span></a></p>}
   </main>
 
   <SiteFooter lang={lang} />

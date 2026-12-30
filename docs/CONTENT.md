@@ -208,6 +208,32 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
   to its own paths. Webcam restyle needs cross-origin isolation on its folder and
   on the two pages that embed it.
 
+### Theory pages
+
+A demo can have a theory page per locale, at `/en/demos/<name>/theory/` and
+`/es/demos/<name>/teoria/`, linked from its demo page. It explains the ideas
+behind the demo from intuition to formalism; the account keeps the numbers.
+
+- The file is `src/content/demos/<name>/theory.<en|es>.md`, with `title` and
+  `description` in its frontmatter (the build fails without them). The body
+  starts at `##`; those headings make the table of contents.
+- General theory goes in the running text, with a reference that was checked
+  against its source. What the project chose, discarded or measured goes in a
+  box: `<aside class="project-note">`, a blank line, `**In this project**`, a
+  blank line, the text, a blank line, `</aside>`.
+- Each project fact is followed by an HTML comment naming its source
+  (`<!-- fuente: file:line -->`). Comments are removed at build time
+  (`src/markdown/comments.mjs`), so they trace claims without being published.
+- Formulas are TeX, `$x$` inline and `$$x$$` on their own paragraph, rendered
+  to MathML at build time (`src/markdown/math.mjs`, with `temml` as a
+  development dependency): no script, style sheet or font reaches the browser.
+  A formula that does not compile stops the build. A literal dollar sign is
+  `\$`. No formulas in headings.
+- Figures are hand-written SVG files next to the Markdown, one per locale when
+  they carry text, inside `<figure>` with a Markdown image and a
+  `<figcaption>`, each separated by blank lines.
+- Both languages carry the same facts, numbers, boxes, figures and references.
+
 Status: RL racing and webcam restyle are in place in both languages, awaiting
 Santiago's review of the copy. Sketch to landscape is listed on the home page
 at Santiago's request, with its hands-on test, the confirmation of its licences and

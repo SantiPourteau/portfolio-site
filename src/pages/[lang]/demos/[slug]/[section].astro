@@ -1,0 +1,69 @@
+---
+import type { GetStaticPaths } from "astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import { demoPath, demos, demosUi, theorySegment, type Demo } from "../../../../content/demos";
+import { locales, siteContent, type Locale } from "../../../../content/site";
+import { getTheory, theoryPaths } from "../../../../content/theory";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+
+// Only the theory pages that are written get a route.
+export const getStaticPaths = (() =>
+  locales.flatMap((lang) =>
+    demos
+      .filter((demo) => getTheory(lang, demo.slug))
+      .map((demo) => ({
+        params: { lang, slug: demo.slug, section: theorySegment[lang] },
+        props: { lang, demo },
+      })),
+  )) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Locale;
+  demo: Demo;
+}
+
+const { lang, demo } = Astro.props;
+const ui = demosUi[lang];
+const demoTitle = demo.copy[lang].title;
+const { Content, frontmatter, getHeadings } = getTheory(lang, demo.slug)!;
+const sections = getHeadings().filter(({ depth }) => depth === 2);
+const paths = theoryPaths(demo.slug);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${frontmatter.title} | Santiago Pourteau`}
+  description={frontmatter.description}
+  skipLabel={siteContent[lang].accessibility.skipToContent}
+  paths={paths}
+  noindex={demo.listed === false}
+>
+  <SiteHeader lang={lang} paths={paths} />
+
+  <main id="main-content" class="demo-page">
+    <p class="demo-back">
+      <a href={demoPath(lang, demo.slug)}><span aria-hidden="true">←</span> {ui.backToDemo}: {demoTitle}</a>{" "}
+      <span aria-hidden="true">/</span>{" "}
+      <a href={`${demoPath(lang, demo.slug)}#account`}>{ui.account}</a>
+    </p>
+    <p class="eyebrow">{ui.theory}: {demoTitle}</p>
+    <h1>{frontmatter.title}</h1>
+    <p class="hero-copy">{frontmatter.description}</p>
+
+    {sections.length > 0 && (
+      <nav class="theory-contents" aria-labelledby="contents-title">
+        <p id="contents-title" class="eyebrow">{ui.contents}</p>
+        <ol>
+          {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+
+    <article class="demo-writeup">
+      <Content />
+    </article>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

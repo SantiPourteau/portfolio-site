@@ -3,14 +3,14 @@ import { siteContent, type Locale } from "../content/site";
 
 interface Props {
   lang: Locale;
-  /** Path after the locale, such as "demos/rl-racing/". Empty on the home page. */
-  pagePath?: string;
+  /** The page in each language, such as "/en/demos/rl-racing/". Omitted on the home page. */
+  paths?: Record<Locale, string>;
 }
 
-const { lang, pagePath = "" } = Astro.props;
+const { lang, paths } = Astro.props;
 const content = siteContent[lang];
 // Section links are anchors on the home page, so any other page has to point back to it.
-const sectionBase = pagePath ? `/${lang}/` : "";
+const sectionBase = paths ? `/${lang}/` : "";
 ---
 
 <header class="site-header">
@@ -26,14 +26,14 @@ const sectionBase = pagePath ? `/${lang}/` : "";
 
   <nav class="language-switcher" aria-label={content.accessibility.languageSwitcher}>
     <a
-      href={`/en/${pagePath}`}
+      href={paths?.en ?? "/en/"}
       lang="en"
       hreflang="en"
       aria-current={lang === "en" ? "page" : undefined}
     >EN</a>
     <span aria-hidden="true">/</span>
     <a
-      href={`/es/${pagePath}`}
+      href={paths?.es ?? "/es/"}
       lang="es"
       hreflang="es"
       aria-current={lang === "es" ? "page" : undefined}
