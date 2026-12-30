@@ -92,7 +92,6 @@ export const demos: Demo[] = [
     // with Brotli). The other files add about 0.3 MB.
     downloadMb: 15,
     frameFitsContent: true,
-    listed: false,
     copy: {
       en: {
         title: "Sketch to landscape",
