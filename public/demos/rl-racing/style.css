@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  --bg: #16181b;
+  --panel: #202327;
+  --line: #363b41;
+  --text: #eceef0;
+  --muted: #a3abb3;
+  --accent: #ffffff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; height: 100vh; min-height: 560px; display: flex; flex-direction: column;
+  font: 14px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--text);
+}
+header { display: flex; align-items: center; gap: 24px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 16px; margin: 0; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+nav { display: flex; }
+nav button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 12px 14px; color: var(--muted); }
+nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+main { flex: 1; min-height: 0; }
+footer { padding: 5px 16px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+button, select {
+  font: inherit; color: var(--text); background: #2c3036; border: 1px solid #474d55; border-radius: 6px; padding: 5px 12px;
+}
+button { cursor: pointer; }
+button:hover { background: #383d44; }
+button[aria-pressed="true"] { background: var(--text); color: #16181b; }
+nav button:hover { background: #24282c; }
+:focus-visible { outline: 2px solid #8cc4ff; outline-offset: -2px; }
+.note { color: var(--muted); font-size: 12px; margin: 6px 0; }
+.error { max-width: 760px; margin: 48px auto; padding: 20px 24px; background: var(--panel); border-left: 4px solid #ff6b5e; }
+.error pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, monospace; margin: 8px 0 0; }
+
+.empty { margin: 48px auto; color: var(--muted); }
+
+.view { display: flex; height: 100%; }
+.stage { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.screen { flex: 1; min-height: 0; position: relative; }
+.screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.side { width: 320px; flex: none; padding: 12px 14px; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); }
+.side.wide { width: 420px; }
+.controls { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel); border-top: 1px solid var(--line); }
+.controls .clock { margin-left: auto; }
+.num, .clock { font-variant-numeric: tabular-nums; }
+
+.hud { position: absolute; top: 12px; left: 12px; padding: 8px 12px; background: #101214cc; border-radius: 8px; pointer-events: none; }
+.hud .time { font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hud .grass { color: #ffd166; font-weight: 600; }
+.count { position: absolute; inset: 0 0 45% 0; display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 700; text-shadow: 0 2px 14px #000; pointer-events: none; }
+.box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 94%; max-height: 94%; overflow: auto; padding: 16px 20px; background: #101214f2; border: 1px solid #4a5058; border-radius: 10px; }
+.box.low { top: auto; bottom: 8%; transform: translateX(-50%); }
+.box h2 { font-size: 18px; }
+.box .actions { margin-top: 12px; }
+
+table { border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 500; color: var(--muted); }
+th, td { padding: 3px 10px 3px 0; white-space: nowrap; }
+th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; }
+tr.you td { font-weight: 700; }
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; border: 1px solid #0008; }
+
+.ghost { padding: 8px 0; border-top: 1px solid var(--line); }
+.ghost label.name { display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.ghost label.name input { margin: 0 8px 0 0; }
+.ghost .median { margin-left: auto; }
+.ghost .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.ghost input[type="range"] { width: 100%; margin: 3px 0 0; display: block; accent-color: #b9c0c7; }
+.pick { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.legend { width: 100%; margin-bottom: 14px; }
+.legend th, .legend td { padding-top: 1px; padding-bottom: 1px; }
+.chart { height: 250px; position: relative; margin-top: 4px; }
+.chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.readout { min-height: 36px; }
+.about { font-size: 13px; margin: 0 0 8px; }

@@ -1,0 +1,209 @@
+{
+  "bundle": {
+    "budget": 2000000,
+    "code_versions": [
+      {
+        "commit": "2a0c35912b99f7a51b0fb6b3f41d7695921ef997",
+        "dirty": false
+      },
+      {
+        "commit": "d56a842632bc3ed7da15f8213c9e4fe08f368538",
+        "dirty": false
+      }
+    ],
+    "gallery": {
+      "budget": 1000000,
+      "code_versions": [
+        {
+          "commit": "03070b38135bfac594caf61133ac9f750598686f",
+          "dirty": false
+        }
+      ],
+      "early_step": 100000,
+      "method": "ppo",
+      "rewards": [
+        "speed",
+        "checkpoints",
+        "stay_on_track",
+        "progress"
+      ],
+      "seeds": [
+        2000,
+        2001,
+        2002
+      ]
+    },
+    "methods": [
+      "random",
+      "heuristic",
+      "qlearning",
+      "cem",
+      "dqn",
+      "ppo"
+    ],
+    "params_hash": "8094d41e0592",
+    "reward": "intended",
+    "seeds": [
+      3000,
+      3001,
+      3002,
+      3003,
+      3004
+    ],
+    "track_id": "track01",
+    "version": 1
+  },
+  "files": [
+    {
+      "path": "export/site/curves.json",
+      "sha256": "fa1ad39aea52b332316785c57462e5cdac31aa1d60f195e4df85f0c8f4d8a72f",
+      "size": 15007
+    },
+    {
+      "path": "export/site/gallery.json",
+      "sha256": "94dd5b1392af89115b507a30e0d6019f6d4232d5041610a28c9ba4cea7f9a1f2",
+      "size": 873657
+    },
+    {
+      "path": "export/site/ghosts/cem.json",
+      "sha256": "8899e852bdaa54028ba2e7c4590d8fb6bd669e6cd4dc1352e8c998d138550b46",
+      "size": 346688
+    },
+    {
+      "path": "export/site/ghosts/dqn.json",
+      "sha256": "634106946912dbacd3091e876373f9fcf29e262b446ed5a5e03efc9e1488b7e6",
+      "size": 357135
+    },
+    {
+      "path": "export/site/ghosts/heuristic.json",
+      "sha256": "9a95a6f70647d4c45e917efd7e47fefed06e57c47a615da2a00d24c28739ad60",
+      "size": 365087
+    },
+    {
+      "path": "export/site/ghosts/ppo.json",
+      "sha256": "4619c8f8bfe9aaf6982375e357717de4ffced3038f76a477187cb5510a5f9de4",
+      "size": 361136
+    },
+    {
+      "path": "export/site/ghosts/qlearning.json",
+      "sha256": "444f802d57682608c50007cf1f24986d8752abf2c2479226d6a26ebc01b50d02",
+      "size": 346437
+    },
+    {
+      "path": "export/site/ghosts/random.json",
+      "sha256": "a72bcc7b9c1f148f4c12aff00639a2f17a05ea3cf1adb10e48de34817bbe5b34",
+      "size": 333264
+    },
+    {
+      "path": "export/site/leaderboard.json",
+      "sha256": "90a3ff009156b8850998e66e6ee6766753209d802aaf79bb7810aa1be03f51de",
+      "size": 6849
+    },
+    {
+      "path": "export/site/manifest.json",
+      "sha256": "28d732db6a04bc7eb0789cb177f45aa6ea91d3423792b1768d5d7545a0982fff",
+      "size": 1967
+    },
+    {
+      "path": "index.html",
+      "sha256": "b7b8690e725aa4289ad1d93483db4eb01b9e7fdb37223f0dbaed2197263128a2",
+      "size": 523
+    },
+    {
+      "path": "js/race/chart.js",
+      "sha256": "1b6dbca58ce39a61a534043bbccb4da4f0684fbb56c7f9756d239c9d05bd92bc",
+      "size": 3638
+    },
+    {
+      "path": "js/race/data.js",
+      "sha256": "bbeabf52bc908fda9168f9986e6efe89a032fb0cd24ed5d3d07b2ffc765f3e1e",
+      "size": 10141
+    },
+    {
+      "path": "js/race/dom.js",
+      "sha256": "33554d9a4fcc5bc24ef9db7a59174f3239039a85e1bbdb253deee80b86f4c41f",
+      "size": 1655
+    },
+    {
+      "path": "js/race/format.js",
+      "sha256": "751e7630669b67c010cb57c7a38b87deb029c527dce6b5074df8307d7f7634aa",
+      "size": 1306
+    },
+    {
+      "path": "js/race/galleryView.js",
+      "sha256": "28e6f4aafce36eb715497e81f5d2aef565fba9694ba4d5e014945d12928b67f4",
+      "size": 4608
+    },
+    {
+      "path": "js/race/main.js",
+      "sha256": "b719dc012fc8829e3a966bb681ee752ba2622658a89279a1a8cc92206ea6748c",
+      "size": 3970
+    },
+    {
+      "path": "js/race/playback.js",
+      "sha256": "6b149f1e699a1ce5206b97cbc595280368f8b21a7fff71f91c248cddeb604276",
+      "size": 944
+    },
+    {
+      "path": "js/race/progress.js",
+      "sha256": "d61094291b3e43d8988eccbf416e7ba0846a0fc9a7d7c32686627e33367da342",
+      "size": 2493
+    },
+    {
+      "path": "js/race/raceView.js",
+      "sha256": "182deb0a2a45ff3e94ebb4062dbc17a86cade5e8052f4d34c5209dfa8eb522ea",
+      "size": 12098
+    },
+    {
+      "path": "js/race/ranking.js",
+      "sha256": "15a6a8c310dfcebf9f392cc5fe80b1ee860f5463368a8ceafc38be763498a7a8",
+      "size": 584
+    },
+    {
+      "path": "js/race/render.js",
+      "sha256": "54eacf0bfa98f29def232374f98350c43f14bc0fb498babd06b0fc4cf28c5fcb",
+      "size": 8461
+    },
+    {
+      "path": "js/race/stage.js",
+      "sha256": "db8ed86efde12cfc6765790570da8385ac545d050b8d488a3b077f08b1cf8801",
+      "size": 2936
+    },
+    {
+      "path": "js/race/theme.js",
+      "sha256": "9457950c51c58b6212f07fc83e7d065910096a4f664351ff87fc1d96018a652b",
+      "size": 8772
+    },
+    {
+      "path": "js/race/trainingView.js",
+      "sha256": "bcbfb3690a7af7abbeba49ab03ba0be905bd88847320e6a3279f1174c55f2480",
+      "size": 4124
+    },
+    {
+      "path": "js/src/sim.js",
+      "sha256": "e180350977a712cb4f408cf1d7570fb7622cc7962d4d443db36a6c2345189f00",
+      "size": 7555
+    },
+    {
+      "path": "params.json",
+      "sha256": "01c24324021fc97145311eaf2286341fee042acc6ff7c5b1832bf80aed47a5ee",
+      "size": 297
+    },
+    {
+      "path": "style.css",
+      "sha256": "be7af212430967c22ea364c91da227e724d12af75f314b13022bac4e2d15a8ce",
+      "size": 4484
+    },
+    {
+      "path": "tracks/track01.compiled.json",
+      "sha256": "5d186f6b4d8f2a7ed43ebe0647913fb4029c5fc07f05fd9b58b012f9deeb68b3",
+      "size": 73446
+    }
+  ],
+  "generator": "scripts/package_demo.py",
+  "source": {
+    "commit": "d4980d1bd7ec383414c1102b2d0afa68cf287e9e",
+    "dirty": false
+  },
+  "total_size": 3159262
+}
