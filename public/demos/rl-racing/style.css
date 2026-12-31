@@ -61,6 +61,7 @@ th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; }
 tr.you td { font-weight: 700; }
 .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; border: 1px solid #0008; }
 
+.top { margin-bottom: 14px; }
 .ghost { padding: 8px 0; border-top: 1px solid var(--line); }
 .ghost label.name { display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .ghost label.name input { margin: 0 8px 0 0; }

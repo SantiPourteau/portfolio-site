@@ -10,32 +10,31 @@ import { CreditMeter, creditedUpTo } from "./progress.js";
 import { ranked } from "./ranking.js";
 import { drawCars, drawGate, drawMinimap, drawTrack, followCamera } from "./render.js";
 import { categorical, methodName, PLAYER_COLOR } from "./theme.js";
+import { addResult, parseTop } from "./topThree.js";
 const FOLLOW_PPM = 8; // pixels per metre
 const COUNTDOWN_S = 3;
 const GO_S = 0.7; // how long "GO" stays on screen
 const EYE_RATE = 5; // 1/s: how fast the spectator camera closes on the car it follows
 const DRIVE_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d"]);
 const START_KEYS = new Set([" ", "Enter"]);
-/** The best lap is kept per track and physics version. Storage may be blocked: then it is not kept. */
-function bestLapStore(key) {
-    let best = null;
+/** The player's three best races, kept in this browser. Storage may be blocked: then they last until the page closes. */
+function topStore(key) {
+    let top = [];
     try {
-        const v = Number(localStorage.getItem(key));
-        if (Number.isFinite(v) && v > 0)
-            best = v;
+        top = parseTop(localStorage.getItem(key));
     }
     catch (e) {
-        console.warn("best lap not readable", e);
+        console.warn("best races not readable", e);
     }
     return {
-        get: () => best,
-        set(v) {
-            best = v;
+        get: () => top,
+        add(r) {
+            top = addResult(top, r);
             try {
-                localStorage.setItem(key, String(v));
+                localStorage.setItem(key, JSON.stringify(top));
             }
             catch (e) {
-                console.warn("best lap not saved", e);
+                console.warn("best races not saved", e);
             }
         },
     };
@@ -43,7 +42,8 @@ function bestLapStore(key) {
 /** `limit` (s) ends the race early; it is the full time limit outside tests. `watch`: spectator mode. */
 export function createRaceView({ params, track, bundle }, art, limit, watch = false) {
     const { manifest, leaderboard } = bundle;
-    const store = bestLapStore(`rl-racing:best-lap:${track.id}:${manifest.params_hash}`);
+    // Races on another track, with other physics or with another time limit are not comparable.
+    const store = topStore(`rl-racing:top-three:v1:${track.id}:${manifest.params_hash}:${limit}`);
     const ghosts = leaderboard.map(({ method }) => {
         const checkpoints = bundle.ghosts.get(method);
         return { method, name: methodName(method), color: categorical(manifest.methods.indexOf(method)), checkpoints, index: checkpoints.length - 1, visible: true };
@@ -69,7 +69,8 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
     const best = h("div", { className: "num" });
     const count = h("div", { className: "count" });
     const box = h("div", { className: "box" });
-    const root = h("div", { className: "view" }, h("section", { className: "stage" }, h("div", { className: "screen" }, canvas, h("div", { className: "hud" }, time, speed, best), count, box)), h("aside", { className: "side" }, h("h2", {}, t().ghosts), h("p", { className: "note" }, t().ghostsNote), ...ghosts.map((g, i) => ghostPanel(g, i))));
+    const topList = h("section", { className: "top" });
+    const root = h("div", { className: "view" }, h("section", { className: "stage" }, h("div", { className: "screen" }, canvas, h("div", { className: "hud" }, time, speed, best), count, box)), h("aside", { className: "side" }, topList, h("h2", {}, t().ghosts), h("p", { className: "note" }, t().ghostsNote), ...ghosts.map((g, i) => ghostPanel(g, i))));
     function ghostPanel(g, i) {
         const entry = leaderboard[i];
         const check = h("input", { type: "checkbox" });
@@ -122,14 +123,11 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
             reset("countdown");
     }
     function finish(lapTime) {
-        const previous = store.get();
-        const newBest = lapTime !== null && (previous === null || lapTime < previous);
-        if (newBest)
-            store.set(lapTime);
         phase = "finished";
         clock = sim.time;
         before = sim.state;
-        outcome = { result: { lapTime, metres: meter.credited }, time: sim.time, newBest };
+        outcome = { result: { lapTime, metres: meter.credited }, time: sim.time };
+        store.add(outcome.result);
         showBox();
     }
     function tick() {
@@ -160,7 +158,7 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
             clock = Math.min(clock + dt, end);
             if (clock >= end) {
                 phase = "finished";
-                outcome = { result: { lapTime: null, metres: 0 }, time: clock, newBest: false }; // no player: only `time` is read
+                outcome = { result: { lapTime: null, metres: 0 }, time: clock }; // no player: only `time` is read
                 showBox();
             }
         }
@@ -230,7 +228,18 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
         const lapTime = c.result.lapTime !== null && c.result.lapTime <= limit ? c.result.lapTime : null;
         return { lapTime, metres: creditedUpTo(c, sim.prepared, params, limit) };
     }
+    /** The player's best races in the side panel, with the one that just ended marked. Hidden while there are none. */
+    function showTop() {
+        const top = store.get();
+        topList.hidden = watch || top.length === 0;
+        if (topList.hidden)
+            return;
+        const results = table([{ text: "" }, { text: t().colResult, right: true }, { text: "" }], top.map((r, i) => [[String(i + 1)], [fmtResult(r)], [r === outcome?.result ? t().topThisRace : ""]]));
+        top.forEach((r, i) => results.tBodies[0].rows[i].classList.toggle("you", r === outcome?.result));
+        topList.replaceChildren(h("h2", {}, t().topTitle), results);
+    }
     function showBox() {
+        showTop();
         box.hidden = phase === "countdown" || phase === "running";
         if (box.hidden)
             return;
@@ -241,7 +250,9 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
             box.replaceChildren(h("h2", {}, t().startTitle), h("div", {}, t().startDrive), h("div", {}, fill(t().startLimit, { limit })), h("div", { className: "actions" }, button(t().start, start)));
             return;
         }
-        const { result, time: stopped, newBest } = outcome;
+        const { result, time: stopped } = outcome;
+        const topPlace = store.get().indexOf(result) + 1; // 0: not among the three best
+        const newBest = topPlace === 1 && result.lapTime !== null;
         const you = { name: t().you, color: PLAYER_COLOR, steps: "", result, gap: "" };
         const entries = ranked([you, ...ghosts.filter((g) => g.visible).map((g) => {
                 const c = g.checkpoints[g.index];
@@ -251,7 +262,7 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
         const place = entries.indexOf(you) + 1;
         const results = table([{ text: "" }, { text: "" }, { text: t().colTrained, right: true }, { text: t().colResult, right: true }, { text: t().colGap, right: true }], entries.map((e, i) => [[String(i + 1)], [swatch(e.color), e.name], [e.steps], [fmtResult(e.result)], [e.gap]]));
         results.tBodies[0].rows[place - 1].className = "you";
-        box.replaceChildren(h("h2", {}, result.lapTime === null ? fill(t().timeUp, { result: fmtResult(result) }) : `${fill(t().lapDone, { result: fmtResult(result) })}${newBest ? t().newBest : ""}`), h("p", {}, fill(t().place, { place, n: entries.length })), results, h("div", { className: "actions" }, button(t().again, start)));
+        box.replaceChildren(h("h2", {}, result.lapTime === null ? fill(t().timeUp, { result: fmtResult(result) }) : `${fill(t().lapDone, { result: fmtResult(result) })}${newBest ? t().newBest : ""}`), h("p", {}, fill(t().place, { place, n: entries.length }), ...(topPlace ? [` ${fill(t().topEntered, { place: topPlace })}`] : [])), results, h("div", { className: "actions" }, button(t().again, start)));
     }
     function showHud() {
         const shown = outcome ? (outcome.result.lapTime ?? outcome.time) : clock;
@@ -264,7 +275,7 @@ export function createRaceView({ params, track, bundle }, art, limit, watch = fa
         else {
             speed.textContent = `${kmh(sim.state.speed)}${sim.onTrack ? "" : `  ${t().grass}`}`;
             speed.classList.toggle("grass", !sim.onTrack);
-            const b = store.get();
+            const b = store.get()[0]?.lapTime ?? null; // laps rank above partial races
             best.textContent = fill(t().bestLap, { t: b === null ? "-" : fmtSeconds(b) });
         }
         count.textContent = phase === "countdown" ? String(Math.ceil(countdown)) : phase === "running" && clock < GO_S ? t().go : "";
