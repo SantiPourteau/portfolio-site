@@ -1,7 +1,6 @@
 import type { ImageMetadata } from "astro";
 import rlRacingPoster from "../assets/demos/rl-racing.jpg";
 import sketch2landscapePoster from "../assets/demos/sketch2landscape.jpg";
-import webcamRestylePoster from "../assets/demos/webcam-restyle.jpg";
 import type { Locale } from "./site";
 
 type DemoCopy = {
@@ -53,34 +52,6 @@ export const demos: Demo[] = [
           "Una vuelta contra seis autos fantasma, uno por método, desde una política aleatoria hasta PPO. Cada fantasma repite la corrida mediana de cinco semillas de su método, no la mejor.",
         requirement: "Para manejar hace falta un teclado. En un teléfono los fantasmas corren solos.",
         posterAlt: "Vista desde arriba de la pista con seis autos en la línea de largada y la lista de fantasmas.",
-      },
-    },
-  },
-  {
-    slug: "webcam-restyle",
-    poster: webcamRestylePoster,
-    // The model file (7.8 MB) plus the runtime's WebGPU binary (7.1 MB compressed).
-    downloadMb: 15,
-    frameAllow: "camera",
-    frameFitsContent: true,
-    copy: {
-      en: {
-        title: "Webcam restyle",
-        category: "Distillation: a small network that runs in the browser",
-        summary:
-          "A 1.9-million-parameter network redraws the webcam image in a chosen style, entirely on the device. It learned by copying a teacher's drawings, and it falls short of them: the page tells where and why.",
-        requirement: "The image never leaves the device. A sample clip stands in for a camera.",
-        posterAlt:
-          "The demo restyling a sample clip: a synthetic portrait on the left and the same portrait drawn in neon lines on the right.",
-      },
-      es: {
-        title: "Webcam restyle",
-        category: "Destilación: una red chica que corre en el navegador",
-        summary:
-          "Una red de 1,9 millones de parámetros redibuja la imagen de la webcam en el estilo elegido, entera en el dispositivo. Aprendió copiando los dibujos de un maestro, y no los alcanza: la página cuenta dónde y por qué.",
-        requirement: "La imagen no sale del dispositivo. Un clip de ejemplo reemplaza a la cámara.",
-        posterAlt:
-          "La demo aplicando un estilo a un clip de ejemplo: un retrato sintético a la izquierda y el mismo retrato dibujado con líneas de neón a la derecha.",
       },
     },
   },

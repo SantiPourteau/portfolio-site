@@ -1,24 +1,4 @@
-# The webcam restyle demo needs cross-origin isolation for its WebAssembly threads, and a
-# policy that blocks connections to other origins. The values copy the demo's own server.mjs.
-# The folder is embedded by the site's demo pages, so it stays out of search results itself.
-/demos/webcam-restyle/*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'
-  X-Content-Type-Options: nosniff
-  X-Robots-Tag: noindex
-
-# A frame is only cross-origin isolated if the page that holds it is too, so the two pages that
-# embed the demo send the same pair. They load nothing from other origins.
-/en/demos/webcam-restyle/*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-
-/es/demos/webcam-restyle/*
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-
-# Sketch to landscape runs on one thread and needs no isolation. Like the folder above, it is
-# embedded by the site's demo pages and stays out of search results itself.
+# Sketch to landscape is embedded by the site's demo pages, so the folder stays out of search
+# results itself.
 /demos/sketch2landscape/*
   X-Robots-Tag: noindex

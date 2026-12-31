@@ -205,8 +205,8 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
   performance claim that was not measured.
 
 - A demo that needs response headers gets one block in `public/_headers`, scoped
-  to its own paths. Webcam restyle needs cross-origin isolation on its folder and
-  on the two pages that embed it.
+  to its own paths. A demo that needs cross-origin isolation (WebAssembly threads)
+  needs it on its folder and on the pages that embed it.
 
 ### Theory pages
 
@@ -233,8 +233,9 @@ behind the demo from intuition to formalism; the account keeps the numbers.
   `<figcaption>`, each separated by blank lines.
 - Both languages carry the same facts, numbers, boxes, figures and references.
 
-Status: RL racing and webcam restyle are in place in both languages, awaiting
-Santiago's review of the copy. Sketch to landscape is listed on the home page
+Status: RL racing is in place in both languages. Webcam restyle was archived on
+2026-12-31 at Santiago's decision (he judged it weak); its pages, package and
+headers were removed and can be recovered from commit `63ad2ab`. Sketch to landscape is listed on the home page
 at Santiago's request, with its hands-on test, the confirmation of its licences and
 the approval of its texts still pending before the merge to main. A demo can be
 held back with `listed: false` in `src/content/demos.ts` (no home-page card,
