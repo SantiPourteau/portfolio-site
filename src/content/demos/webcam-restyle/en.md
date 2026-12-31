@@ -2,7 +2,7 @@
 
 Restyle a webcam feed inside the visitor's browser, with a network small enough to download and run there. Large image models can redraw a photo in a style, but they are far too heavy for a web page. So the approach is distillation: a large model works offline as a teacher, and a small student network learns to copy its drawings.
 
-I find the current model weak. This page is as much about why as about the demo.
+I find the current model weak; the reasons are further down.
 
 ## Privacy
 
@@ -34,7 +34,31 @@ The comparison point is the teacher: how close the student gets to the drawing i
 | Pop art | 0.0452 | 0.85 |
 | Blueprint | 0.0397 | 0.86 |
 
+<figure>
+
+![Two synthetic validation portraits and, below them, six rows, one per style: neon, marble, charcoal, cartoon, pop art and blueprint. In each row, for each portrait, the teacher's drawing on the left and the student's on the right.](./figures/compare-current.en.jpg)
+
+<figcaption>
+
+The current model against its teacher. These are the first two validation portraits in file order, not hand-picked.
+
+</figcaption>
+</figure>
+
 A low error does not mean the style looks good. Cartoon has the lowest error and is the weakest to the eye: the student copies its teacher well, and the teacher is poor.
+
+The smaller student draws four other styles, so it cannot be compared with the current one style by style. It is shown against its own teacher, with the first two portraits of its validation set:
+
+<figure>
+
+![Two synthetic portraits and, below them, four rows: pencil sketch, anime, pixel art and comic. In each row, for each portrait, the teacher's drawing on the left and the smaller student's on the right.](./figures/compare-small.en.jpg)
+
+<figcaption>
+
+The smaller student against its teacher, in its four styles.
+
+</figcaption>
+</figure>
 
 ## What limits it
 
@@ -43,8 +67,6 @@ There are two different ceilings, and each style hits one or both.
 - **The student falls short of the teacher.** Neon changes the photo the most, but its lines are duller and blurrier than the teacher's. Blueprint has softer lines too, and reads as neon in another colour. Marble comes out as white stone with relief but reads as plaster, and the eyes and glasses stay those of the photo.
 - **The teacher itself is the limit.** Charcoal is almost equal to its teacher, and under the hatching it is still a black and white photo. Cartoon is a smoothed photo with a dark outline. The marble teacher is uneven: it sometimes changes the face.
 - **Pop art**, to the eye, is close to its teacher and the second most accomplished.
-
-The style-by-style reading above is a visual judgement, not a measurement.
 
 Known failures:
 

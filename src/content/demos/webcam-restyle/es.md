@@ -2,7 +2,7 @@
 
 Cambiarle el estilo a la imagen de una webcam dentro del navegador de quien visita la página, con una red lo bastante chica como para bajarla y correrla ahí. Los modelos grandes de imágenes pueden redibujar una foto en un estilo, pero son demasiado pesados para una página web. El camino es destilar: un modelo grande trabaja fuera de línea como maestro, y una red chica, el alumno, aprende a copiar sus dibujos.
 
-El modelo actual me parece flojo. Esta página trata tanto del porqué como de la demo.
+El modelo actual me parece flojo; más abajo está el porqué.
 
 ## Privacidad
 
@@ -34,7 +34,31 @@ El punto de comparación es el maestro: qué tan cerca queda el alumno del dibuj
 | Pop art | 0,0452 | 0,85 |
 | Plano | 0,0397 | 0,86 |
 
+<figure>
+
+![Dos retratos sintéticos de validación y, debajo, seis filas, una por estilo: neón, mármol, carbonilla, cartoon, pop art y plano. En cada fila, para cada retrato, el dibujo del maestro a la izquierda y el del alumno a la derecha.](./figures/compare-current.es.jpg)
+
+<figcaption>
+
+El modelo actual contra su maestro. Son los dos primeros retratos de validación por orden de archivo, sin elegir a mano.
+
+</figcaption>
+</figure>
+
 Un error bajo no quiere decir que el estilo se vea bien. Cartoon tiene el error más bajo y es el más flojo a la vista: el alumno copia bien a su maestro, y el maestro es pobre.
+
+El alumno más chico dibuja otros cuatro estilos, así que no se puede comparar con el actual estilo por estilo. Va contra su propio maestro, con los dos primeros retratos de su validación:
+
+<figure>
+
+![Dos retratos sintéticos y, debajo, cuatro filas: boceto a lápiz, anime, pixel art y cómic. En cada fila, para cada retrato, el dibujo del maestro a la izquierda y el del alumno chico a la derecha.](./figures/compare-small.es.jpg)
+
+<figcaption>
+
+El alumno chico contra su maestro, en sus cuatro estilos.
+
+</figcaption>
+</figure>
 
 ## Qué lo limita
 
@@ -43,8 +67,6 @@ Hay dos techos distintos, y cada estilo choca con uno o con los dos.
 - **El alumno no llega al maestro.** Neón es el que más cambia la foto, pero sus líneas son más apagadas y borrosas que las del maestro. Plano también tiene líneas más blandas, y se lee como un neón en otro color. Mármol sale como piedra blanca con relieve pero se lee como yeso, y los ojos y los anteojos siguen siendo los de la foto.
 - **El límite es el maestro.** Carbonilla es casi igual a su maestro, y debajo del rayado sigue siendo una foto en blanco y negro. Cartoon es una foto alisada con contorno oscuro. El maestro de mármol es desparejo: a veces cambia la cara.
 - **Pop art**, a la vista, queda cerca de su maestro y es el segundo más logrado.
-
-Esa lectura estilo por estilo es un juicio visual, no una medición.
 
 Fallas conocidas:
 
