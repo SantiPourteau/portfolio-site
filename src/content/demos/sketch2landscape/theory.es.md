@@ -253,15 +253,13 @@ Ejemplo: ocurre en 6 de 100 vistas y en 5 de 100 no vistas. La diferencia es 1 p
 
 ### Resultados de la demo
 
-El publicado es el estudiante, de 5,79 millones de parámetros. El KID se da multiplicado por 1000 (menos es mejor) y se calcula con la red Inception del paquete `pytorch-fid` (Apache-2.0). El acierto lo lee un segmentador propio; DETR fue un segundo juez en algunas mediciones. Ninguno de esos modelos de terceros forma parte de lo publicado.
+El publicado es el estudiante, de 5,79 millones de parámetros. El KID se da multiplicado por 1000 (menos es mejor) y se calcula con la red Inception del paquete `pytorch-fid` (Apache-2.0). El acierto lo lee un segmentador propio; DETR dio una segunda lectura en algunas mediciones. Ninguno de esos modelos de terceros forma parte de lo publicado.
 
 - **500 mapas de prueba de COCO**, degradados y con una sola semilla: acierto 0,899 y KID 78,5 ± 3,3. El segmentador acierta 0,799 sobre fotos reales con sus mapas limpios, y 0,697 si a esas fotos se les piden los mapas degradados.
-- **24 bocetos escritos por un agente**: acierto 0,729 y 0,768 con dos ruidos, contra 0,768 y 0,772 del maestro como corría en la página. El publicado respeta peor esos mapas. No hay una referencia medida, porque no existen fotos que les correspondan.
+- **24 bocetos sintéticos**: acierto 0,729 y 0,768 con dos ruidos, contra 0,768 y 0,772 del maestro como corría en la página. El publicado respeta peor esos mapas. No hay una referencia medida, porque no existen fotos que les correspondan.
 - **Líneas de base**, en la primera ronda y con 500 mapas: KID 16,6 ± 1,7 del vecino más cercano, 99,9 ± 3,9 del modelo de entonces, de 64 píxeles, y 175,2 ± 3,1 de una regresión de un paso. Entre fotos reales da −0,07 ± 0,18. No se repitió con el modelo publicado.
-- **Pista de color**: el modelo que la recibió midió peor contra fotos reales que el que estaba en la página, con KID 83,6 ± 3,6 contra 73,6 ± 3,3, aunque los jueces de IA vieron un cambio notorio.
+- **Pista de color**: el modelo que la recibió midió peor contra fotos reales que el que estaba en la página, con KID 83,6 ± 3,6 contra 73,6 ± 3,3.
 - **Más fotos**: el paso de 5.245 a 25.142, con la red de entonces, mejoró el KID y empeoró el acierto.
-- **Estudiante contra maestro**: dos jueces de IA, a ciegas y con una paleta anterior, lo vieron más nítido y claramente mejor que el maestro como corría en la página. El estudiante estuvo siempre en la primera columna, y eso pudo influir.
-- **Guía variable**: cuatro jueces de IA vieron a otro estudiante, destilado con ella, igual al publicado.
 - **Memorización**: el control cumplió las condiciones fijadas de antemano, pero no prueba que el modelo no memorice. La prueba contra el maestro tuvo cerca de la mitad de la sensibilidad de controles previos, y quedó una duda abierta en mapas con nieve.
 
 ## Muestreo en el navegador

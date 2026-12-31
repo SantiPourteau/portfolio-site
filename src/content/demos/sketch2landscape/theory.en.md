@@ -248,15 +248,13 @@ Example: it happens in 6 of 100 seen and in 5 of 100 unseen. The difference is 1
 
 ### Results of the demo
 
-The published model is the student, with 5.79 million parameters. KID is given multiplied by 1000 (lower is better) and is computed with the Inception network from the `pytorch-fid` package (Apache-2.0). Accuracy is read by the project's own segmenter; DETR was a second judge in some measurements. None of those third-party models is part of what is published.
+The published model is the student, with 5.79 million parameters. KID is given multiplied by 1000 (lower is better) and is computed with the Inception network from the `pytorch-fid` package (Apache-2.0). Accuracy is read by the project's own segmenter; DETR gave a second reading in some measurements. None of those third-party models is part of what is published.
 
 - **500 COCO test maps**, degraded and with a single seed: accuracy 0.899 and KID 78.5 ± 3.3. The segmenter's accuracy is 0.799 on real photos with their clean maps, and 0.697 if those photos are held to the degraded maps.
-- **24 sketches written by an agent**: accuracy 0.729 and 0.768 with two noise seeds, against 0.768 and 0.772 for the teacher as it ran on the page. The published model follows those maps less closely. There is no measured reference, because no photos correspond to them.
+- **24 synthetic sketches**: accuracy 0.729 and 0.768 with two noise seeds, against 0.768 and 0.772 for the teacher as it ran on the page. The published model follows those maps less closely. There is no measured reference, because no photos correspond to them.
 - **Baselines**, in the first round and over 500 maps: KID 16.6 ± 1.7 for the nearest neighbor, 99.9 ± 3.9 for the model of that time, at 64 pixels, and 175.2 ± 3.1 for a one-step regression. Between real photos it is −0.07 ± 0.18. This was not repeated with the published model.
-- **Color hint**: the model that received it measured worse against real photos than the one then on the page, with KID 83.6 ± 3.6 against 73.6 ± 3.3, although the AI judges saw a plain change.
+- **Color hint**: the model that received it measured worse against real photos than the one then on the page, with KID 83.6 ± 3.6 against 73.6 ± 3.3.
 - **More photos**: going from 5,245 to 25,142, with the network of that time, improved KID and worsened accuracy.
-- **Student against teacher**: two AI judges, in a blind comparison and with an earlier palette, saw it as sharper and clearly better than the teacher as it ran on the page. The student was always in the first column, which may have had an influence.
-- **Variable guidance**: four AI judges saw another student, distilled with it, as equal to the published one.
 - **Memorization**: the check met the conditions set in advance, but it does not prove that the model does not memorize. The test against the teacher had about half the sensitivity of earlier checks, and an open question remains on maps with snow.
 
 ## Sampling in the browser
