@@ -3,7 +3,7 @@ title: "The theory behind the sketch to landscape demo"
 description: "How a network learns to carry noise to a landscape that follows a painted map, why a few steps are enough after distilling it, and how what it generates is evaluated."
 ---
 
-**What you will be able to explain after reading this.** Why generating an image is not predicting it. What a network learns with flow matching. Why fewer integration steps give more error, and what distillation does about it. What the guidance scale controls. And what KID and a segmenter measure. The project's decisions and results are in [the write-up](/en/demos/sketch2landscape/#account).
+**What you will be able to explain after reading this.** Why generating an image is not predicting it. What a network learns with flow matching. Why fewer integration steps give more error, and what distillation does about it. What the guidance scale controls. And what KID and a segmenter measure. What the goal was, how it was done and within which limits is told in [the write-up](/en/demos/sketch2landscape/#account); the data and the evaluation figures are also here.
 
 ## Generating is not predicting
 
@@ -207,6 +207,14 @@ Configuration of the demo. The labels have two origins: COCO annotations and map
 </figcaption>
 </figure>
 
+### The demo photos and their licenses
+
+The base network and the teacher were trained on 42,991 photos: 37,746 from Open Images (CC BY 2.0) and 5,245 from COCO 2017 (3,487 CC BY 2.0, 1,700 CC BY-SA 2.0 and 58 with no known copyright restrictions). In the base COCO set, about two thirds of the photos have at least one person, small; in the rest this was not measured. They fall into an “other” class, which has no brush.
+
+The COCO maps come from its annotations; the Open Images maps were made offline by a third-party model, DETR (`facebook/detr-resnet-50-panoptic`, Apache-2.0). The annotations of both datasets are CC BY 4.0 (COCO Consortium and Google). The [COCO](/demos/sketch2landscape/credits/coco_landscape_manifest_land60.csv) and [Open Images](/demos/sketch2landscape/credits/openimages_pc_manifest.csv) manifests list the origin and license of the training and test photos (`split` column); the COCO one also includes 191 excluded photos, with that column empty.
+
+The published student was not tuned on those photos, but on 40,000 images that the teacher generated from their maps and, in 45.4% of cases, also from their mean colors. Its weights are published under CC BY-SA 4.0.
+
 ### Two pieces of the training
 
 - **AdamW** is Adam with weight decay applied separately from the gradient (Loshchilov and Hutter, 2019).
@@ -238,6 +246,19 @@ A generative model can return photos from its training; Carlini et al. (2023) ex
 
 Example: it happens in 6 of 100 seen and in 5 of 100 unseen. The difference is 1 point, with a standard error of 3.2. Nothing is detected, but a difference of several points is not ruled out either. The demo's model went through a check of this kind.
 
+### Results of the demo
+
+The published model is the student, with 5.79 million parameters. KID is given multiplied by 1000 (lower is better) and is computed with the Inception network from the `pytorch-fid` package (Apache-2.0). Accuracy is read by the project's own segmenter; DETR was a second judge in some measurements. None of those third-party models is part of what is published.
+
+- **500 COCO test maps**, degraded and with a single seed: accuracy 0.899 and KID 78.5 ± 3.3. The segmenter's accuracy is 0.799 on real photos with their clean maps, and 0.697 if those photos are held to the degraded maps.
+- **24 sketches written by an agent**: accuracy 0.729 and 0.768 with two noise seeds, against 0.768 and 0.772 for the teacher as it ran on the page. The published model follows those maps less closely. There is no measured reference, because no photos correspond to them.
+- **Baselines**, in the first round and over 500 maps: KID 16.6 ± 1.7 for the nearest neighbor, 99.9 ± 3.9 for the model of that time, at 64 pixels, and 175.2 ± 3.1 for a one-step regression. Between real photos it is −0.07 ± 0.18. This was not repeated with the published model.
+- **Color hint**: the model that received it measured worse against real photos than the one then on the page, with KID 83.6 ± 3.6 against 73.6 ± 3.3, although the AI judges saw a plain change.
+- **More photos**: going from 5,245 to 25,142, with the network of that time, improved KID and worsened accuracy.
+- **Student against teacher**: two AI judges, in a blind comparison and with an earlier palette, saw it as sharper and clearly better than the teacher as it ran on the page. The student was always in the first column, which may have had an influence.
+- **Variable guidance**: four AI judges saw another student, distilled with it, as equal to the published one.
+- **Memorization**: the check met the conditions set in advance, but it does not prove that the model does not memorize. The test against the teacher had about half the sensitivity of earlier checks, and an open question remains on maps with snow.
+
 ## Sampling in the browser
 
 Solving the equation on the visitor's machine requires an engine for networks. **ONNX Runtime Web** runs models from JavaScript and, on the CPU, uses WebAssembly. It splits the work across several threads only if the page is isolated from other origins (official documentation).
@@ -245,6 +266,8 @@ Solving the equation on the visitor's machine requires an engine for networks. *
 With Euler there is no randomness after the start. The same noise, the same map and the same model give the same image, up to rounding. Changing only the map shows its effect; changing only the noise, another sample of the same condition.
 
 **Bicubic** enlargement computes each new pixel from its neighbors and a cubic kernel (Keys, 1981). The **unsharp mask** adds the difference from a blurred copy: if the pixel is worth 0.6 and its blurred copy 0.5, it becomes 0.7. It emphasizes edges; it adds no information. The demo enlarges the image and sharpens it only when drawing it on screen.
+
+The demo runs on ONNX Runtime Web, on one thread. Emulating a phone on a PC, it took 0.69 to 0.95 s per image; this is not a benchmark or a real-phone test.
 
 ## References
 

@@ -1,43 +1,43 @@
-## The problem
+## What the goal was
 
-The visitor paints a rough map with seven brushes, and a small model generates, in their browser, a landscape that tries to follow it.
+The idea is to draw a landscape without knowing how to draw. You paint a rough map with seven brushes (sky, mountain, water, trees, grass, snow, and sand or dirt), and a small model invents an image that tries to follow it.
 
-## The data
+A map like that says very little: where the water goes, but not whether there are waves or what the light is like that day. Many different photos fit it, and the model has to choose one. Everything also had to run in the visitor's browser, with no server doing the heavy work.
 
-The published model derives from one trained on 42,991 photos: 37,746 from Open Images (CC BY 2.0) and 5,245 from COCO 2017 (3,487 CC BY 2.0, 1,700 CC BY-SA 2.0 and 58 with no known copyright restrictions). The datasets declare this; each photo's license was not verified on Flickr. In the base COCO set, about two thirds of the photos have at least one person, small; in the rest this was not measured. They fall into an “other” class, which has no brush.
+## The central idea
 
-The COCO maps come from its annotations; the Open Images maps were made offline by a third-party model, DETR (`facebook/detr-resnet-50-panoptic`, Apache-2.0). The annotations of both datasets are CC BY 4.0 (COCO Consortium and Google). The [COCO](/demos/sketch2landscape/credits/coco_landscape_manifest_land60.csv) and [Open Images](/demos/sketch2landscape/credits/openimages_pc_manifest.csv) manifests list the origin and license of the training and test photos (`split` column); the COCO one also includes 191 excluded photos, with that column empty.
+The model uses **flow matching**, a current technique for generating images, related to diffusion. It starts from noise, like the static on a television with no signal. During training, the network sees mixtures of noise and photo in different proportions and learns which way to move each pixel to get closer to the photo. To generate, it starts from pure noise and follows those directions in a few steps. Different noise gives a different landscape for the same map.
 
-## The model
+Each step means querying the network, and that is what keeps the visitor waiting. To take fewer steps, the project used **distillation**: an already trained model, the teacher, generates thousands of images, and another, the student, learns to reach those results in fewer steps. The student queries the network 4 times per image; the teacher, as it used to run on this page, 16.
 
-It is a U-Net with 5.79 million parameters that carries noise to an image through flow matching. It receives the map and one fixed color per brush. It is a distilled student: it starts from an earlier model's weights and was tuned on 40,000 images which that model generated from the maps of those same photos and, in 45.4% of cases, also from their mean colors. It uses 4 network evaluations per image; the earlier one, 16.
+## How it was done
 
-It runs on ONNX Runtime Web and weighs 11.8 MB. It generates 128 × 128 pixels, which the page doubles in size and sharpens. Emulating a phone on a PC, with one thread, it took 0.69 to 0.95 s per image; this is not a benchmark or a real-phone test. The weights are published under CC BY-SA 4.0.
+First, a network was trained on landscape photos, each paired with a map that says what is in each area. Three out of four maps were distorted on purpose, so that they looked more like a sketch. Where the photos and maps come from, with their licenses, is in [the theory](/en/demos/sketch2landscape/theory/#data-and-labels).
 
-## The baseline
+Then the network was given a color hint: besides knowing that an area is water, it receives a color for it. When generating, each brush has its own fixed color. To the AI judges that compared the images the change was plain to see, although the measured similarity to real photos got worse. That model was the teacher, and the published one was distilled from it.
 
-The nearest neighbor returns the training photo whose map best matches the requested one. **It wins on realism.** In the first round, over 500 maps, its KID ×1000 (distance to real photos; lower is better) was 16.6 ± 1.7, against 99.9 ± 3.9 for the model of that time, at 64 pixels, and 175.2 ± 3.1 for a one-step regression. Between real photos it is −0.07 ± 0.18. It wins by construction, but does not compose what is painted. This comparison was not repeated with the published model.
+## What works and what does not
 
-## What was tried and did not work
+With maps taken from photos, the landscape usually follows the request: another network, which reads the generated image, agrees with the map on almost nine out of ten pixels. Two AI judges, in a blind comparison and with an earlier color palette, saw the student as sharper and clearly better than the teacher as it ran on the page. With rough sketches, however, it follows the map somewhat less closely than the teacher.
 
-- A network with four times the parameters: without the color hint, two AI judges saw it as slightly better, but a visitor would notice barely or not at all.
-- Going from 5,245 to 25,142 photos with the network of that time: KID improved and map adherence got worse. I preferred that model, but it was not published. The current one comes from another network, the one trained on 42,991.
-- Generating directly at 256 pixels: finer texture and less coherent scenes. It was an uneven pilot (4 times fewer steps, 8 times fewer photos), read by eye by an agent, with no verifier.
-- A second network to enlarge the image, rougher training maps or stronger guidance: nothing justified the change.
-- Another student, with variable guidance: four AI judges saw it as equal to the published one.
+It is not photorealistic. According to AI judges, waterfalls come out as light blue bands, rivers as ribbons, small objects look pasted on, some trunks are deformed and part of the snow looks like sand. A map that is not a landscape gives a collage.
 
-What changed the image most, according to AI judges, was giving the network the color of each region. Against real photos it measured worse than the model then on the page: KID ×1000 83.6 ± 3.6 against 73.6 ± 3.3.
+A much simpler method, the nearest neighbor, finds the training photo whose map best matches the painted one and returns it. It wins on realism, because it returns real photos, but it does not compose what was painted. It was measured against a model from the first round, not against the published one.
 
-## Evaluation
+There is no evaluation with maps drawn by people: the test sketches were written by an agent. And a check looked for signs that the model copies training photos; it passed, but that does not prove that it does not memorize, and an open question remains on maps with snow. The figures are in [the results in the theory](/en/demos/sketch2landscape/theory/#results-of-the-demo).
 
-Map adherence is measured by the project's own segmenter: a network that looks at the generated image and says which class it sees in each area; accuracy is the fraction that matches the painted map. KID is computed with the Inception network from the `pytorch-fid` package (Apache-2.0), and DETR was also used as a second judge in some measurements. None of those third-party models is part of what is published. Its reference ceiling, 0.799, is its accuracy on real photos with their clean maps; a generated image can exceed it because it is easier to read.
+## The limits of the environment
 
-- On 500 COCO test maps, degraded and with a single seed: accuracy 0.899 (ceiling 0.799; real photos, against those maps, give 0.697) and KID ×1000 78.5 ± 3.3.
-- On 24 sketches written by an agent: 0.729 and 0.768 with two noise seeds. There is no measured ceiling for sketches: no photos correspond to them. The previous model gave 0.768 and 0.772: the published one follows those maps less closely.
-- Two AI judges, in a blind comparison and with an earlier palette, saw it as sharper and clearly better than the previous model.
+The browser shapes almost everything. The model is downloaded, so it has to be light: it weighs 11.8 MB. The visitor's processor runs it, on a single thread, so every query to the network counts. Emulating a phone on a PC, it took less than a second per image; this is not a benchmark or a real-phone test.
 
-The project also checked whether the model copies training photos instead of composing. That check met the conditions set in advance, but it does not prove that the model does not memorize: the test against the previous model had about half the sensitivity of earlier checks, and an open question remains on maps with snow.
+The image is generated at 128 × 128 pixels. The page doubles its size and sharpens it, which emphasizes edges but adds no detail. The published model and its teacher were trained on a single 12 GB graphics card, shared with other jobs.
 
-## Known limits
+## What could be tried in another environment
 
-According to AI judges, waterfalls come out as light blue bands, rivers as ribbons, small objects look pasted on, some trunks are deformed and part of the snow turns into sand; maps that are not landscapes give collages. It is not photorealistic. There is no recorded evaluation with maps drawn by people.
+A server with a GPU would allow a larger network, more queries per image and more resolution, in exchange for the map leaving the device. It is the first thing to try when looking for more detail, but the tests so far do not allow a promise that scaling up is enough:
+
+- **A larger network.** With four times the parameters, and without the color hint, two AI judges saw a slight improvement that a visitor would notice barely or not at all.
+- **More resolution.** A pilot at 256 pixels gave finer textures and less coherent scenes. It was an uneven comparison, with four times fewer training steps and eight times fewer photos, viewed by an agent. With more compute it would be worth repeating on equal terms.
+- **More photos.** With the network of an earlier round, using almost five times as many improved the measured realism and worsened map adherence. I preferred that model, but it was not published: the current one comes from another network, trained on even more photos.
+
+A second network to enlarge the image, rougher training maps and pushing harder on map adherence did not justify the change either. Generating in a compressed version of the image, as latent diffusion models do, instead of pixel by pixel, was left untried. It requires training another model to compress and decompress.

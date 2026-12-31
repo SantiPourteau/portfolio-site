@@ -1,43 +1,43 @@
-## El problema
+## Qué se quiso hacer
 
-El visitante pinta un mapa tosco con siete pinceles y un modelo chico genera, en su navegador, un paisaje que intenta seguirlo.
+La idea es dibujar un paisaje sin saber dibujar. Se pinta un mapa tosco con siete pinceles (cielo, montaña, agua, árboles, pasto, nieve y arena o tierra) y un modelo chico inventa una imagen que intenta seguirlo.
 
-## Los datos
+Un mapa así dice muy poco: dónde va el agua, pero no si hay olas ni qué luz tiene el día. Muchas fotos distintas le corresponden, y el modelo tiene que elegir una. Además, todo debía correr en el navegador de quien visita la página, sin un servidor que haga el trabajo pesado.
 
-El modelo del que deriva el publicado se entrenó con 42.991 fotos: 37.746 de Open Images (CC BY 2.0) y 5.245 de COCO 2017 (3.487 CC BY 2.0, 1.700 CC BY-SA 2.0 y 58 sin restricciones de copyright conocidas). Así lo declaran los conjuntos; la licencia de cada foto no se verificó en Flickr. En el conjunto base de COCO, cerca de dos tercios de las fotos tienen alguna persona, chica; en el resto no se midió. Entran en una clase «otro», que no tiene pincel.
+## La idea central
 
-Los mapas de COCO salen de sus anotaciones; los de Open Images los hizo sin conexión un modelo de terceros, DETR (`facebook/detr-resnet-50-panoptic`, Apache-2.0). Las anotaciones de ambos conjuntos son CC BY 4.0 (COCO Consortium y Google). Los manifiestos de [COCO](/demos/sketch2landscape/credits/coco_landscape_manifest_land60.csv) y de [Open Images](/demos/sketch2landscape/credits/openimages_pc_manifest.csv) listan origen y licencia de las fotos de entrenamiento y de prueba (columna `split`); el de COCO incluye además 191 excluidas, con esa columna vacía.
+El modelo usa **flow matching**, una técnica actual para generar imágenes, emparentada con la difusión. Se parte de ruido, como la nieve de un televisor sin señal. Durante el entrenamiento, la red ve mezclas de ruido y foto en distintas proporciones y aprende hacia dónde mover cada píxel para acercarse a la foto. Para generar, se empieza con ruido puro y se siguen esas indicaciones en unos pocos pasos. Otro ruido da otro paisaje para el mismo mapa.
 
-## El modelo
+Cada paso obliga a consultar la red, y eso es lo que hace esperar al visitante. Para dar menos pasos se usó **destilación**: un modelo ya entrenado, el maestro, genera miles de imágenes, y otro, el estudiante, aprende a llegar a esos resultados en menos pasos. El estudiante consulta la red 4 veces por imagen; el maestro, tal como corría antes en esta página, 16.
 
-Es una U-Net de 5,79 millones de parámetros que, con flow matching, lleva ruido hasta una imagen. Recibe el mapa y un color fijo por pincel. Es un estudiante destilado: parte de los pesos de un modelo anterior y se ajustó con 40.000 imágenes que ese modelo generó a partir de los mapas de esas mismas fotos y, en el 45,4 % de los casos, también de sus colores medios. Usa 4 evaluaciones de la red por imagen; el anterior, 16.
+## Cómo se hizo
 
-Corre con ONNX Runtime Web y pesa 11,8 MB. Genera 128 × 128 píxeles, que la página amplía al doble y enfoca. Emulando un teléfono en una PC, con un hilo, tardó de 0,69 a 0,95 s por imagen; no es un benchmark ni una prueba en un teléfono real. Los pesos se publican bajo CC BY-SA 4.0.
+Primero se entrenó una red con fotos de paisajes, cada una acompañada por un mapa que dice qué hay en cada zona. Tres de cada cuatro mapas se deformaron a propósito, para que se parecieran más a un boceto. De dónde salen las fotos y los mapas, con sus licencias, está en [la teoría](/es/demos/sketch2landscape/teoria/#datos-y-etiquetas).
 
-## La línea de base
+Después se le dio a la red una pista de color: además de saber que una zona es agua, recibe un color para ella. Al generar, cada pincel tiene el suyo, fijo. Para los jueces de IA que compararon las imágenes el cambio fue notorio, aunque al medir el parecido con fotos reales el resultado empeoró. Ese modelo fue el maestro, y de él se destiló el que está publicado.
 
-El vecino más cercano devuelve la foto de entrenamiento cuyo mapa más se parece al pedido. **Gana en realismo.** En la primera ronda, con 500 mapas, su KID ×1000 (distancia a las fotos reales; menos es mejor) fue 16,6 ± 1,7, contra 99,9 ± 3,9 del modelo de entonces, de 64 píxeles, y 175,2 ± 3,1 de una regresión de un paso. Entre fotos reales da −0,07 ± 0,18. Gana por construcción, pero no compone lo pintado. Esta comparación no se repitió con el modelo publicado.
+## Qué sale bien y qué sale mal
 
-## Qué se probó y no funcionó
+Con mapas sacados de fotos, el paisaje suele seguir lo pedido: otra red, que lee la imagen generada, coincide con el mapa en casi nueve de cada diez píxeles. Dos jueces de IA, a ciegas y con una paleta de colores anterior, vieron al estudiante más nítido y claramente mejor que el maestro como corría en la página. En cambio, con bocetos toscos respeta el mapa algo peor que él.
 
-- Una red con cuatro veces los parámetros: sin pista de color, dos jueces de IA la vieron algo mejor, pero un visitante lo notaría apenas o nada.
-- Pasar de 5.245 a 25.142 fotos con la red de entonces: mejoró el KID y empeoró el respeto del mapa. Yo preferí ese modelo, pero no se publicó. El actual viene de otra red, la entrenada con 42.991.
-- Generar directamente a 256 píxeles: textura más fina y escenas menos coherentes. Fue un piloto desparejo (4 veces menos pasos, 8 veces menos fotos), leído a ojo por un agente, sin verificador.
-- Una segunda red para ampliar la imagen, mapas de entrenamiento más toscos o más guía: nada justificó el cambio.
-- Otro estudiante, con guía variable: cuatro jueces de IA lo vieron igual al publicado.
+No es fotorrealista. Según jueces de IA, las cascadas salen como bandas celestes, los ríos como cintas, los objetos chicos parecen pegados, algunos troncos se deforman y parte de la nieve parece arena. Un mapa que no es un paisaje da un collage.
 
-Lo que más cambió la imagen, según jueces de IA, fue darle a la red el color de cada zona. Contra fotos reales midió peor que el modelo que estaba en la página: KID ×1000 83,6 ± 3,6 contra 73,6 ± 3,3.
+Un método mucho más simple, el vecino más cercano, busca la foto de entrenamiento cuyo mapa más se parece al pintado y la devuelve. Gana en realismo, porque devuelve fotos reales, pero no compone lo que se pintó. Se midió contra un modelo de la primera ronda, no contra el publicado.
 
-## Evaluación
+No hay una evaluación con mapas dibujados por personas: los bocetos de prueba los escribió un agente. Y un control buscó si el modelo copia fotos de entrenamiento; lo pasó, pero eso no prueba que no memorice, y quedó una pregunta abierta en mapas con nieve. Las cifras están en [los resultados de la teoría](/es/demos/sketch2landscape/teoria/#resultados-de-la-demo).
 
-El respeto del mapa lo mide un segmentador propio: una red que mira la imagen generada y dice qué clase ve en cada zona; el acierto es la fracción que coincide con el mapa pintado. El KID se calcula con la red Inception del paquete `pytorch-fid` (Apache-2.0), y DETR se usó además como segundo juez en algunas mediciones. Ninguno de esos modelos de terceros forma parte de lo publicado. Su techo de referencia, 0,799, es lo que acierta sobre fotos reales con sus mapas limpios; una imagen generada puede superarlo porque se lee más fácil.
+## Los límites del entorno
 
-- En 500 mapas de prueba de COCO, degradados y con una sola semilla: acierto 0,899 (techo 0,799; las fotos reales, contra esos mapas, dan 0,697) y KID ×1000 78,5 ± 3,3.
-- En 24 bocetos escritos por un agente: 0,729 y 0,768 con dos ruidos. Para bocetos no hay un techo medido: no existen fotos que les correspondan. El modelo anterior daba 0,768 y 0,772: el publicado respeta peor esos mapas.
-- Dos jueces de IA, a ciegas y con una paleta anterior, lo vieron más nítido y claramente mejor que el modelo previo.
+El navegador condiciona casi todo. El modelo se descarga, así que tiene que pesar poco: son 11,8 MB. Lo calcula el procesador del visitante, en un solo hilo, así que cada consulta a la red cuenta. Emulando un teléfono en una PC tardó menos de un segundo por imagen; no es un benchmark ni una prueba en un teléfono real.
 
-También se buscó si el modelo copia fotos de entrenamiento en vez de componer. Ese control cumplió las condiciones fijadas de antemano, pero no prueba que el modelo no memorice: la prueba contra el modelo anterior tuvo cerca de la mitad de la sensibilidad de controles previos, y quedó una duda abierta en mapas con nieve.
+La imagen se genera a 128 × 128 píxeles. La página la amplía al doble y la enfoca, lo que marca los bordes pero no agrega detalle. El modelo publicado y su maestro se entrenaron en una sola placa de video de 12 GB, compartida con otros trabajos.
 
-## Límites conocidos
+## Qué se podría probar en otro entorno
 
-Según jueces de IA, las cascadas salen como bandas celestes, los ríos como cintas, los objetos chicos pegados, algunos troncos deformados y parte de la nieve como arena; los mapas que no son paisajes dan collages. No es fotorrealista. No hay evaluación registrada con mapas dibujados por personas.
+Un servidor con GPU permitiría una red más grande, más consultas por imagen y más resolución, a cambio de que el mapa salga del dispositivo. Es lo primero que cabría probar para buscar más detalle, pero los ensayos hechos no permiten prometer que baste con agrandar:
+
+- **Una red más grande.** Con cuatro veces los parámetros, y sin la pista de color, dos jueces de IA vieron una mejora leve que un visitante notaría apenas o nada.
+- **Más resolución.** Un piloto a 256 píxeles dio texturas más finas y escenas menos coherentes. Fue una comparación despareja, con cuatro veces menos pasos de entrenamiento y ocho veces menos fotos, mirada por un agente. Con más cómputo valdría la pena repetirla en igualdad de condiciones.
+- **Más fotos.** Con la red de una ronda anterior, casi quintuplicarlas mejoró el realismo medido y empeoró el respeto del mapa. Yo preferí ese modelo, pero no se publicó: el actual viene de otra red, entrenada con más fotos todavía.
+
+Tampoco justificaron el cambio una segunda red para ampliar la imagen, mapas de entrenamiento más toscos ni forzar más el seguimiento del mapa. Quedó sin probar generar en una versión comprimida de la imagen, como hacen los modelos de difusión latente, en vez de píxel por píxel. Exige entrenar otro modelo que comprima y descomprima.

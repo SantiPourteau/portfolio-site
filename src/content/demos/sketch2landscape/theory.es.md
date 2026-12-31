@@ -3,7 +3,7 @@ title: "La teoría detrás del boceto al paisaje"
 description: "Cómo una red aprende a llevar ruido hasta un paisaje que sigue un mapa pintado, por qué bastan pocos pasos después de destilarla, y cómo se evalúa lo que genera."
 ---
 
-**Qué vas a poder explicar después de leer esto.** Por qué generar una imagen no es predecirla. Qué aprende una red con flow matching. Por qué menos pasos de integración dan más error, y qué hace la destilación con eso. Qué controla la escala de guía. Y qué miden el KID y un segmentador. Las decisiones y los resultados del proyecto están en [el relato](/es/demos/sketch2landscape/#account).
+**Qué vas a poder explicar después de leer esto.** Por qué generar una imagen no es predecirla. Qué aprende una red con flow matching. Por qué menos pasos de integración dan más error, y qué hace la destilación con eso. Qué controla la escala de guía. Y qué miden el KID y un segmentador. Qué se quiso hacer, cómo y con qué límites se cuenta en [el relato](/es/demos/sketch2landscape/#account); acá están además los datos y las cifras de la evaluación.
 
 ## Generar no es predecir
 
@@ -212,6 +212,14 @@ Configuración de la demo. Las etiquetas tienen dos orígenes: anotaciones de CO
 
 </figure>
 
+### Las fotos de la demo y sus licencias
+
+La red base y el maestro se entrenaron con 42.991 fotos: 37.746 de Open Images (CC BY 2.0) y 5.245 de COCO 2017 (3.487 CC BY 2.0, 1.700 CC BY-SA 2.0 y 58 sin restricciones de copyright conocidas). En el conjunto base de COCO, cerca de dos tercios de las fotos tienen alguna persona, chica; en el resto no se midió. Entran en una clase «otro», que no tiene pincel.
+
+Los mapas de COCO salen de sus anotaciones; los de Open Images los hizo sin conexión un modelo de terceros, DETR (`facebook/detr-resnet-50-panoptic`, Apache-2.0). Las anotaciones de ambos conjuntos son CC BY 4.0 (COCO Consortium y Google). Los manifiestos de [COCO](/demos/sketch2landscape/credits/coco_landscape_manifest_land60.csv) y de [Open Images](/demos/sketch2landscape/credits/openimages_pc_manifest.csv) listan origen y licencia de las fotos de entrenamiento y de prueba (columna `split`); el de COCO incluye además 191 excluidas, con esa columna vacía.
+
+El estudiante publicado no se ajustó con esas fotos, sino con 40.000 imágenes que el maestro generó a partir de sus mapas y, en el 45,4 % de los casos, también de sus colores medios. Sus pesos se publican bajo CC BY-SA 4.0.
+
 ### Dos piezas del entrenamiento
 
 - **AdamW** es Adam con el decaimiento de pesos aplicado aparte del gradiente (Loshchilov y Hutter, 2019).
@@ -243,6 +251,19 @@ Un modelo generativo puede devolver fotos de su entrenamiento; Carlini et al. (2
 
 Ejemplo: ocurre en 6 de 100 vistas y en 5 de 100 no vistas. La diferencia es 1 punto, con un error estándar de 3,2. No se detecta nada, pero tampoco se descarta una diferencia de varios puntos. El modelo de la demo pasó por un control de este tipo.
 
+### Resultados de la demo
+
+El publicado es el estudiante, de 5,79 millones de parámetros. El KID se da multiplicado por 1000 (menos es mejor) y se calcula con la red Inception del paquete `pytorch-fid` (Apache-2.0). El acierto lo lee un segmentador propio; DETR fue un segundo juez en algunas mediciones. Ninguno de esos modelos de terceros forma parte de lo publicado.
+
+- **500 mapas de prueba de COCO**, degradados y con una sola semilla: acierto 0,899 y KID 78,5 ± 3,3. El segmentador acierta 0,799 sobre fotos reales con sus mapas limpios, y 0,697 si a esas fotos se les piden los mapas degradados.
+- **24 bocetos escritos por un agente**: acierto 0,729 y 0,768 con dos ruidos, contra 0,768 y 0,772 del maestro como corría en la página. El publicado respeta peor esos mapas. No hay una referencia medida, porque no existen fotos que les correspondan.
+- **Líneas de base**, en la primera ronda y con 500 mapas: KID 16,6 ± 1,7 del vecino más cercano, 99,9 ± 3,9 del modelo de entonces, de 64 píxeles, y 175,2 ± 3,1 de una regresión de un paso. Entre fotos reales da −0,07 ± 0,18. No se repitió con el modelo publicado.
+- **Pista de color**: el modelo que la recibió midió peor contra fotos reales que el que estaba en la página, con KID 83,6 ± 3,6 contra 73,6 ± 3,3, aunque los jueces de IA vieron un cambio notorio.
+- **Más fotos**: el paso de 5.245 a 25.142, con la red de entonces, mejoró el KID y empeoró el acierto.
+- **Estudiante contra maestro**: dos jueces de IA, a ciegas y con una paleta anterior, lo vieron más nítido y claramente mejor que el maestro como corría en la página. El estudiante estuvo siempre en la primera columna, y eso pudo influir.
+- **Guía variable**: cuatro jueces de IA vieron a otro estudiante, destilado con ella, igual al publicado.
+- **Memorización**: el control cumplió las condiciones fijadas de antemano, pero no prueba que el modelo no memorice. La prueba contra el maestro tuvo cerca de la mitad de la sensibilidad de controles previos, y quedó una duda abierta en mapas con nieve.
+
 ## Muestreo en el navegador
 
 Resolver la ecuación en la máquina del visitante exige un motor de redes. **ONNX Runtime Web** ejecuta modelos desde JavaScript y, en CPU, usa WebAssembly. Solo reparte el trabajo en varios hilos si la página está aislada de otros orígenes (documentación oficial).
@@ -250,6 +271,8 @@ Resolver la ecuación en la máquina del visitante exige un motor de redes. **ON
 Con Euler no hay azar después del comienzo. El mismo ruido, el mismo mapa y el mismo modelo dan la misma imagen, salvo redondeo. Cambiar solo el mapa muestra su efecto; cambiar solo el ruido, otra muestra de la misma condición.
 
 La ampliación **bicúbica** calcula cada píxel nuevo con sus vecinos y un núcleo cúbico (Keys, 1981). La **máscara de enfoque** suma la diferencia con una copia borrosa: si el píxel vale 0,6 y su copia borrosa 0,5, queda en 0,7. Marca bordes; no agrega información. La demo amplía la imagen y la enfoca solo al dibujarla en pantalla.
+
+La demo corre con ONNX Runtime Web, en un hilo. Emulando un teléfono en una PC tardó de 0,69 a 0,95 s por imagen; no es un benchmark ni una prueba en un teléfono real.
 
 ## Referencias
 

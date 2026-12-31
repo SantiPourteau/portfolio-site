@@ -194,8 +194,10 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
   The folder is packaged from the demo's own repository and is never edited by
   hand.
 - The "how it was built" account is `src/content/demos/<name>/<locale>.md`:
-  problem, data, baseline, what failed, evaluation with numbers, and who wrote
-  what, in both languages with the same facts.
+  what was meant, the central idea in plain words, how it was built, what works
+  and what fails, the limits of the environment and what could be tried
+  elsewhere, in both languages with the same facts. It is high-level prose with
+  few numbers; data, licences and evaluation figures go on the theory page.
 - Authorship is stated as it is. Where the code was written by AI coding agents
   and Santiago has not reviewed it, the page says so. The AI coding assistants
   that wrote the code are not named; methods, architectures, third-party models
@@ -212,7 +214,7 @@ locale at `/en/demos/<name>/` and `/es/demos/<name>/`.
 
 A demo can have a theory page per locale, at `/en/demos/<name>/theory/` and
 `/es/demos/<name>/teoria/`, linked from its demo page. It explains the ideas
-behind the demo from intuition to formalism; the account keeps the numbers.
+behind the demo from intuition to formalism.
 
 - The file is `src/content/demos/<name>/theory.<en|es>.md`, with `title` and
   `description` in its frontmatter (the build fails without them). The body
@@ -220,7 +222,9 @@ behind the demo from intuition to formalism; the account keeps the numbers.
 - The page is general theory of what the demo uses, for a reader who already
   knows the basics of the field. It does not cite the code, file names, the
   project's documents or implementation values, and it does not speak of
-  Santiago in the third person. Decisions and results live in the account.
+  Santiago in the third person. Decisions live in the account.
+- Two subsections are the exception and carry project facts: the data with its
+  licences and manifests, and the results of the demo with their figures.
 - A section may say in one sentence, without numbers, which of the options the
   demo uses. Every reference was checked against its source.
 - Formulas are TeX, `$x$` inline and `$$x$$` on their own paragraph, rendered
